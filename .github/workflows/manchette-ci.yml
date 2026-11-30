@@ -1,0 +1,68 @@
+name: Manchette – vérifications
+
+on:
+  pull_request:
+    paths:
+      - 'manchette/**'
+      - '.github/workflows/manchette-*.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'manchette/**'
+      - '.github/workflows/manchette-*.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manchette-ci-${{ github.ref }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    working-directory: manchette
+
+jobs:
+  verifier:
+    name: Tests, typage, lint et compilation
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: manchette/package-lock.json
+
+      - run: npm ci
+
+      - name: Tests du lecteur FFVB
+        run: npm test
+
+      - name: Typage
+        run: npx tsc --noEmit
+
+      - name: Lint
+        run: npx expo lint
+
+      - name: Compilation (version web, vérifie que tout s'assemble)
+        run: npx expo export --platform web --output-dir "$RUNNER_TEMP/web"
+
+  site-ffvb:
+    name: Lecture du site FFVB en direct
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: manchette/package-lock.json
+
+      - run: npm ci
+
+      - run: npm run check:ffvb

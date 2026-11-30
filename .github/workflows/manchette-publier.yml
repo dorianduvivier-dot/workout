@@ -1,0 +1,85 @@
+name: Manchette – publier sur l'App Store
+
+# Bouton « Run workflow » dans l'onglet Actions de GitHub : compile l'app iOS
+# sur les serveurs d'Expo (EAS) puis l'envoie à App Store Connect (TestFlight).
+# Secrets à créer avant (voir manchette/README.md, « Publier depuis le navigateur ») :
+#   EXPO_TOKEN                      jeton d'accès Expo (obligatoire)
+#   ASC_API_KEY_P8                  contenu du fichier .p8 de la clé API App Store Connect
+#   ASC_KEY_ID, ASC_ISSUER_ID       identifiants de cette clé
+#   APPLE_TEAM_ID                   identifiant d'équipe Apple Developer (10 caractères)
+#   ASC_APP_ID                      identifiant Apple de l'app (App Store Connect → Informations sur l'app)
+on:
+  workflow_dispatch:
+    inputs:
+      envoyer:
+        description: "Envoyer la compilation à App Store Connect (TestFlight) une fois terminée"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: manchette-publier
+  cancel-in-progress: false
+
+jobs:
+  publier:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: manchette
+    env:
+      EXPO_TOKEN: ${{ secrets.EXPO_TOKEN }}
+      ASC_API_KEY_P8: ${{ secrets.ASC_API_KEY_P8 }}
+      EXPO_ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
+      EXPO_ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
+      EXPO_APPLE_TEAM_ID: ${{ secrets.APPLE_TEAM_ID }}
+      EXPO_APPLE_TEAM_TYPE: INDIVIDUAL
+      ASC_APP_ID: ${{ secrets.ASC_APP_ID }}
+    steps:
+      - name: Vérifier les secrets
+        working-directory: .
+        run: |
+          missing=""
+          [ -n "$EXPO_TOKEN" ] || missing="$missing EXPO_TOKEN"
+          [ -n "$ASC_API_KEY_P8" ] || missing="$missing ASC_API_KEY_P8"
+          [ -n "$EXPO_ASC_KEY_ID" ] || missing="$missing ASC_KEY_ID"
+          [ -n "$EXPO_ASC_ISSUER_ID" ] || missing="$missing ASC_ISSUER_ID"
+          [ -n "$EXPO_APPLE_TEAM_ID" ] || missing="$missing APPLE_TEAM_ID"
+          if [ "${{ inputs.envoyer }}" = "true" ] && [ -z "$ASC_APP_ID" ]; then missing="$missing ASC_APP_ID"; fi
+          if [ -n "$missing" ]; then
+            echo "::error::Secrets manquants :$missing (voir manchette/README.md)"
+            exit 1
+          fi
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: manchette/package-lock.json
+
+      - run: npm ci
+
+      - name: Clé App Store Connect
+        run: |
+          printf '%s\n' "$ASC_API_KEY_P8" > "$RUNNER_TEMP/asc-api-key.p8"
+          echo "EXPO_ASC_API_KEY_PATH=$RUNNER_TEMP/asc-api-key.p8" >> "$GITHUB_ENV"
+          # Paramètres d'envoi à App Store Connect, ajoutés pour cette compilation uniquement.
+          jq --arg app "$ASC_APP_ID" --arg key "$RUNNER_TEMP/asc-api-key.p8" \
+             --arg kid "$EXPO_ASC_KEY_ID" --arg iss "$EXPO_ASC_ISSUER_ID" \
+             '.submit.production.ios = {ascAppId: $app, ascApiKeyPath: $key, ascApiKeyId: $kid, ascApiKeyIssuerId: $iss}' \
+             eas.json > "$RUNNER_TEMP/eas.json" && mv "$RUNNER_TEMP/eas.json" eas.json
+
+      - name: Relier le projet à votre compte Expo
+        run: npx --yes eas-cli@latest init --non-interactive --force
+
+      - name: Compiler l'app iOS (et l'envoyer)
+        run: |
+          extra=""
+          if [ "${{ inputs.envoyer }}" = "true" ]; then extra="--auto-submit"; fi
+          npx --yes eas-cli@latest build --platform ios --profile production --non-interactive --no-wait $extra
+          echo "Suivez la compilation sur https://expo.dev (rubrique Builds)." >> "$GITHUB_STEP_SUMMARY"

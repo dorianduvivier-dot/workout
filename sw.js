@@ -14,7 +14,10 @@ self.addEventListener('activate', e => {
 
 // Réseau d'abord (pour recevoir les mises à jour), cache en secours.
 self.addEventListener('fetch', e => {
-  if (e.request.method !== 'GET' || new URL(e.request.url).origin !== location.origin) return;
+  const url = new URL(e.request.url);
+  if (e.request.method !== 'GET' || url.origin !== location.origin) return;
+  // /volley/ est une autre appli (Manchette) : elle gère son propre chargement.
+  if (url.pathname.includes('/volley/')) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return res; })

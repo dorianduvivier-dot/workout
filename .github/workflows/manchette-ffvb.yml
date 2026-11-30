@@ -1,0 +1,70 @@
+name: Manchette – contrôle quotidien du site FFVB
+
+# Chaque matin, vérifie que l'app sait toujours lire le site de la FFVB.
+# Si la fédération change ses pages, un ticket est ouvert automatiquement.
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch: {}
+
+permissions:
+  actions: write   # pour garder le planning actif (GitHub le coupe après 60 jours sans activité)
+  contents: read
+  issues: write
+
+concurrency:
+  group: manchette-ffvb
+  cancel-in-progress: false
+
+jobs:
+  controle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: manchette
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: manchette/package-lock.json
+
+      - run: npm ci
+
+      - name: Lire le site FFVB
+        id: check
+        run: |
+          set -o pipefail
+          npm run --silent check:ffvb 2>&1 | tee "$RUNNER_TEMP/check.txt"
+
+      - name: Ouvrir ou compléter un ticket en cas de problème
+        if: failure() && steps.check.outcome == 'failure'
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          title="Manchette : le site de la FFVB n'est plus lu correctement"
+          run_url="$GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID"
+          {
+            echo "Le contrôle quotidien a échoué ($run_url)."
+            echo
+            echo '```'
+            tail -n 40 "$RUNNER_TEMP/check.txt"
+            echo '```'
+            echo
+            echo "Si l'erreur persiste plusieurs jours, la FFVB a probablement modifié ses pages : il faut adapter \`manchette/src/ffvb/parse.ts\` (les tests \`npm test\` aident à voir ce qui change) puis publier une mise à jour de l'app."
+          } > "$RUNNER_TEMP/body.md"
+          existing=$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$title\" in:title" --json number --jq '.[0].number // empty')
+          if [ -n "$existing" ]; then
+            gh issue comment "$existing" --repo "$GITHUB_REPOSITORY" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$title" --body-file "$RUNNER_TEMP/body.md"
+          fi
+
+      - name: Garder le planning actif
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X PUT "repos/$GITHUB_REPOSITORY/actions/workflows/manchette-ffvb.yml/enable" || true
