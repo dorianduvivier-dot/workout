@@ -1,0 +1,473 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html> 
+<head> 
+<title>FFvolley - Gestion Sportive</title> 
+<link href="../ffvb_sportive_fond.css" rel="stylesheet" type="text/css">
+
+<script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript">
+        $(function() {
+          if ($.browser.msie && $.browser.version.substr(0,1)<7)
+          {
+                $('li').has('ul').mouseover(function(){
+                        $(this).children('ul').show();
+                        }).mouseout(function(){
+                        $(this).children('ul').hide();
+                        })
+          }
+        });
+</script>
+
+<style>
+.titreblanc {
+	COLOR: #FFFFFF; FONT-FAMILY: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif; FONT-SIZE: 12pt; FONT-WEIGHT: bold
+}
+
+/* Principal */
+#menu
+{
+	width: 100%;
+	margin: 0;
+	padding: 10px 0 0 0;
+	list-style: none;  
+	background: #CC0000;
+	background: -moz-linear-gradient(#CC0000, #111); 
+    background: -webkit-gradient(linear,left bottom,left top,color-stop(0, #111),color-stop(1, #CC0000));	
+	background: -webkit-linear-gradient(#CC0000, #111);	
+	background: -o-linear-gradient(#CC0000, #111);
+	background: -ms-linear-gradient(#CC0000, #111);
+	background: linear-gradient(#CC0000, #111);
+	-moz-border-radius: 50px;
+	border-radius: 50px;
+	-moz-box-shadow: 0 2px 1px #9c9c9c;
+	-webkit-box-shadow: 0 2px 1px #9c9c9c;
+	box-shadow: 0 2px 1px #9c9c9c;
+}
+
+#menu li
+{
+	float: left;
+	padding: 0 0 10px 0;
+	position: relative;
+	line-height: 0;
+}
+
+#menu a 
+{
+	float: left;
+	height: 25px;
+	padding: 0 25px;
+	color: #999;
+	text-transform: uppercase;
+	font: bold 12px/25px Arial, Helvetica;
+	text-decoration: none;
+	text-shadow: 0 1px 0 #000;
+}
+
+#menu li:hover > a
+{
+	color: #fafafa;
+}
+
+*html #menu li a:hover /* IE6 */
+{
+	color: #fafafa;
+}
+
+#menu li:hover > ul
+{
+	display: block;
+}
+
+/* Sub-menu */
+
+#menu ul
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;    
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    z-index: 99999;    
+    background: #990000;
+    background: -moz-linear-gradient(#CC0000, #111);
+    background: -webkit-gradient(linear,left bottom,left top,color-stop(0, #111),color-stop(1, #CC0000));
+    background: -webkit-linear-gradient(#CC0000, #111);    
+    background: -o-linear-gradient(#CC0000, #111);	
+    background: -ms-linear-gradient(#CC0000, #111);	
+    background: linear-gradient(#CC0000, #111);
+    -moz-box-shadow: 0 0 2px rgba(255,255,255,.5);
+    -webkit-box-shadow: 0 0 2px rgba(255,255,255,.5);
+    box-shadow: 0 0 2px rgba(255,255,255,.5);	
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+#menu ul ul
+{
+  top: 0;
+  left: 100px;
+}
+
+#menu ul li
+{
+    float: none;
+    margin: 0;
+    padding: 0;
+    display: block;  
+    -moz-box-shadow: 0 1px 0 #111111, 0 2px 0 #777777;
+    -webkit-box-shadow: 0 1px 0 #111111, 0 2px 0 #777777;
+    box-shadow: 0 1px 0 #111111, 0 2px 0 #777777;
+}
+
+#menu ul li:last-child
+{   
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;    
+}
+
+#menu ul a
+{    
+    padding: 10px;
+	height: auto;
+    line-height: 1;
+    display: block;
+    white-space: nowrap;
+    float: none;
+	text-transform: none;
+}
+
+*html #menu ul a /* IE6 */
+{    
+	height: 10px;
+}
+
+*:first-child+html #menu ul a /* IE7 */
+{    
+	height: 10px;
+}
+
+#menu ul a:hover
+{
+    background: #0186ba;
+	background: -moz-linear-gradient(#04acec,  #0186ba);	
+	background: -webkit-gradient(linear, left top, left bottom, from(#04acec), to(#0186ba));
+	background: -webkit-linear-gradient(#04acec,  #0186ba);
+	background: -o-linear-gradient(#04acec,  #0186ba);
+	background: -ms-linear-gradient(#04acec,  #0186ba);
+	background: linear-gradient(#04acec,  #0186ba);
+}
+
+#menu ul li:first-child > a
+{
+    -moz-border-radius: 5px 5px 0 0;
+    border-radius: 5px 5px 0 0;
+}
+
+#menu ul li:first-child > a:after
+{
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: -8px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid #CC0000;
+}
+
+#menu ul ul li:first-child a:after
+{
+    left: -8px;
+    top: 12px;
+    width: 0;
+    height: 0;
+    border-left: 0;	
+    border-bottom: 5px solid transparent;
+    border-top: 5px solid transparent;
+    border-right: 8px solid #CC0000;
+}
+
+#menu ul li:first-child a:hover:after
+{
+    border-bottom-color: #04acec; 
+}
+
+#menu ul ul li:first-child a:hover:after
+{
+    border-right-color: #04acec; 
+    border-bottom-color: transparent; 	
+}
+
+
+#menu ul li:last-child > a
+{
+    -moz-border-radius: 0 0 5px 5px;
+    border-radius: 0 0 5px 5px;
+}
+
+/* Clear floated elements */
+#menu:after 
+{
+	visibility: hidden;
+	display: block;
+	font-size: 0;
+	content: " ";
+	clear: both;
+	height: 0;
+}
+
+* html #menu             { zoom: 1; } /* IE6 */
+*:first-child+html #menu { zoom: 1; } /* IE7 */
+</style>
+
+<!-- AdPacks -->
+<style>
+#adpacks-wrapper{font-family: Arial, Helvetica;width:280px;position: fixed;_position:absolute;bottom: 0;right: 20px;z-index: 9999;background: #eaeaea;padding: 10px;-moz-box-shadow: 0 0 15px #444;-webkit-box-shadow: 0 0 15px #444;box-shadow: 0 0 15px #444;}
+body .adpacks{background:#fff;padding:15px;margin:15px 0 0;border:3px solid #eee;}
+body .one .bsa_it_ad{background:transparent;border:none;font-family:inherit;padding:0;margin:0;}
+body .one .bsa_it_ad .bsa_it_i{display:block;padding:0;float:left;margin:0 10px 0 0;}
+body .one .bsa_it_ad .bsa_it_i img{padding:0;border:none;}
+body .one .bsa_it_ad .bsa_it_t{padding: 0 0 6px 0; font-size: 11px;}
+body .one .bsa_it_p{display:none;}
+body #bsap_aplink,body #bsap_aplink:hover{display:block;font-size:9px;margin: -15px 0 0 0;text-align:right;}
+body .one .bsa_it_ad .bsa_it_d{font-size: 11px;}
+body .one{overflow: hidden}
+</style>
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-2021377-60']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G41692G2SG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G41692G2SG');
+</script>
+
+</head> 
+<body> 
+<TABLE border='0' align='center' cellpadding='0' cellspacing='0' bordercolor='#FFFFFF' bgcolor='#E4E4E4'>
+<tr>
+<td><div align="center">
+<p align='center'>
+</p>
+</div></td>
+</tr>
+</TABLE>
+<TABLE border='0' align='center' cellpadding='3' cellspacing='0' bordercolor='#FFFFFF' bgcolor='#E4E4E4'><tr><td bgcolor='#FFFFFF'><div align='center'><IMG SRC='../images/resu_2627.jpg' WIDTH=0500 HEIGHT=0032></div></td></tr><TR><td background='../images/bkrg.gif' class='titreblanc' align='center'>Compétitions Nationales SENIORS</td></TR></TABLE><br><ul id="menu">
+<li><a href="http://www.ffvb.org/">FFvolley</a></li>
+<li>
+<a href="#">Compétitions</a>
+<ul>
+<li>
+<a href="#">MATCHES INTERNATIONAUX</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=INT' target='_parent'>INT MATCHES INTERNATIONAUX</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE DE FRANCE FEMININE PRO</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=CNF' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> COUPE DE FRANCE FEMININE PRO</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE DE FRANCE MASCULINE PRO</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=CNM' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> COUPE DE FRANCE MASCULINE PRO</a></li>
+</ul>
+</li>
+<li>
+<a href="#">ELITE FEMININE POULE A</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFA' target='_parent'>EFA ELITE FEMININE - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFC' target='_parent'>EFC ELITE FEMININE - POULE HAUTE A1 - PHASE 2</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFD' target='_parent'>EFD ELITE FEMININE - POULE HAUTE A2 - PHASE 2</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFE' target='_parent'>EFE ELITE FEMININE - POULE BASSE B1 - PHASE 2</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFF' target='_parent'>EFF ELITE FEMININE - POULE BASSE B2 - PHASE 2</a></li>
+</ul>
+</li>
+<li>
+<a href="#">ELITE FEMININE POULE B</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFB' target='_parent'>EFB ELITE FEMININE - POULE B</a></li>
+</ul>
+</li>
+<li>
+<a href="#">ELITE MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMA' target='_parent'>EMA ELITE MASCULINE - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMB' target='_parent'>EMB ELITE MASCULINE - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMC' target='_parent'>EMC ELITE MASCULINE - PLAY-OFF</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMD' target='_parent'>EMD ELITE MASCULINE - PLAY-DOWN 1</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EME' target='_parent'>EME ELITE MASCULINE - PLAY-DOWN 2</a></li>
+</ul>
+</li>
+<li>
+<a href="#">ELITE AVENIR MASCULIN</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAA' target='_parent'>EAA ELITE AVENIR MASCULINE - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAB' target='_parent'>EAB ELITE AVENIR MASCULINE - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAC' target='_parent'>EAC ELITE AVENIR MASCULINE - BARRAGES</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAD' target='_parent'>EAD ELITE AVENIR MASCULINE - POULE D</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAE' target='_parent'>EAE ELITE AVENIR MASCULINE - BARRAGES</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAF' target='_parent'>EAF ELITE AVENIR MASCULINE - ZONE NORD - POULE HAUTE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAG' target='_parent'>EAG ELITE AVENIR MASCULINE - ZONE NORD - POULE BASSE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAH' target='_parent'>EAH ELITE AVENIR MASCULINE - ZONE SUD - POULE HAUTE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAI' target='_parent'>EAI ELITE AVENIR MASCULINE - ZONE SUD - POULE BASSE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAJ' target='_parent'>EAJ ELITE AVENIR MASCULINE - BARRAGES POULES HAUTES</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAK' target='_parent'>EAK ELITE AVENIR MASCULINE - BARRAGES POULES BASSES</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAX' target='_parent'>EAX ELITE AVENIR MASCULINE - Délégations</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPA' target='_parent'>EPA ELITE AVENIR MASCULINE - PHASE FINALE - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPB' target='_parent'>EPB ELITE AVENIR MASCULINE - PHASE FINALE - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPC' target='_parent'>EPC ELITE AVENIR MASCULINE - PHASE FINALE - POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPD' target='_parent'>EPD ELITE AVENIR MASCULINE - PHASE FINALE - POULE D</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPE' target='_parent'>EPE ELITE AVENIR MASCULINE - PHASE FINALE - POULE E</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPF' target='_parent'>EPF ELITE AVENIR MASCULINE - PHASE FINALE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPG' target='_parent'>EPG ELITE AVENIR MASCULINE - CLASSEMENT 9-11</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPH' target='_parent'>EPH ELITE AVENIR MASCULINE - PHASE FINALE</a></li>
+</ul>
+</li>
+<li>
+<a href="#">NATIONALE 2 FÉMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FA' target='_parent'>2FA NATIONALE 2 FEMININE - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FB' target='_parent'>2FB NATIONALE 2 FEMININE - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FC' target='_parent'>2FC NATIONALE 2 FEMININE - POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FD' target='_parent'>2FD NATIONALE 2 FEMININE - POULE D</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FE' target='_parent'>2FE NATIONALE 2 FEMININE - FINAL FOUR</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FF' target='_parent'>2FF NATIONALE 2 FEMININE - BARRAGE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FG' target='_parent'>2FG NATIONALE 2 FEMININE - FINAL FOUR</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FN' target='_parent'>2FN POULE FINALE N2F/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FU' target='_parent'>2FU FINALE N2F/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FX' target='_parent'>2FX NATIONALE 2 FEMININE - Délégations</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2A' target='_parent'>F2A FINALE N2F/ULTRAMARIN - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2B' target='_parent'>F2B FINALE N2F/ULTRAMARIN - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2F' target='_parent'>F2F FINALE N2F/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2X' target='_parent'>F2X FINALE N2F/ULTRAMARIN - Délégations</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=FUA' target='_parent'>FUA POULE FINALE FEMININE ULTRAMARINE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=FUF' target='_parent'>FUF FINALE FEMININE ULTRAMARINE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=FUX' target='_parent'>FUX POULE FINALE FEMININE ULTRAMARINE - Délégations</a></li>
+</ul>
+</li>
+<li>
+<a href="#">NATIONALE 2 MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MA' target='_parent'>2MA NATIONALE 2 MASCULINE - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MB' target='_parent'>2MB NATIONALE 2 MASCULINE - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MC' target='_parent'>2MC NATIONALE 2 MASCULINE - POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MD' target='_parent'>2MD NATIONALE 2 MASCULINE - POULE D</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2ME' target='_parent'>2ME NATIONALE 2 MASCULINE - FINAL FOUR</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MN' target='_parent'>2MN POULE FINALE N2M/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MU' target='_parent'>2MU FINALE N2M/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MX' target='_parent'>2MX NATIONALE 2 MASCULINE - Délégations</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2A' target='_parent'>M2A FINALE N2M/ULTRAMARIN - POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2B' target='_parent'>M2B FINALE N2M/ULTRAMARIN - POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2F' target='_parent'>M2F FINALE N2M/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2X' target='_parent'>M2X FINALE N2M/ULTRAMARIN - Délégations</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=MUA' target='_parent'>MUA POULE FINALE MASCULINE ULTRAMARINE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=MUF' target='_parent'>MUF FINALE MASCULINE ULTRAMARINE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=MUX' target='_parent'>MUX POULE FINALE MASCULINE ULTRAMARINE - Délégations</a></li>
+</ul>
+</li>
+<li>
+<a href="#">NATIONALE 3 FÉMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F3A' target='_parent'>F3A POULE FINALE N3F/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F3F' target='_parent'>F3F NATIONALE 3 FEMININE - PHASE FINALE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FA' target='_parent'>3FA NATIONALE 3 FEMININE POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FB' target='_parent'>3FB NATIONALE 3 FEMININE POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FC' target='_parent'>3FC NATIONALE 3 FEMININE POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FD' target='_parent'>3FD NATIONALE 3 FEMININE POULE D</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FE' target='_parent'>3FE NATIONALE 3 FEMININE POULE E</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FF' target='_parent'>3FF NATIONALE 3 FEMININE POULE F</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FG' target='_parent'>3FG NATIONALE 3 FEMININE POULE G</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FH' target='_parent'>3FH NATIONALE 3 FEMININE POULE H</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FI' target='_parent'>3FI QUALIFICATIONS PHASE FINALE NATIONALE 3 FEMININE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FJ' target='_parent'>3FJ NATIONALE 3 FEMININE - FINAL FOUR</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FK' target='_parent'>3FK BARRAGES MAINTIEN NATIONALE 3 FEMININE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FT' target='_parent'>3FT TOURNOI D'ACCESSION EN N2F</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FX' target='_parent'>3FX POULE FINALE NATIONALE 3 FEMININE - Délégations</a></li>
+</ul>
+</li>
+<li>
+<a href="#">NATIONALE 3 MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3A' target='_parent'>M3A POULE FINALE N3M/ULTRAMARIN - Poule A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3B' target='_parent'>M3B POULE FINALE N3M/ULTRAMARIN - Poule B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3C' target='_parent'>M3C POULE FINALE N3M/ULTRAMARIN - Poule C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3D' target='_parent'>M3D POULE FINALE N3M/ULTRAMARIN</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3F' target='_parent'>M3F NATIONALE 3 MASCULINE - PHASE FINALE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MA' target='_parent'>3MA NATIONALE 3 MASCULINE POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MB' target='_parent'>3MB NATIONALE 3 MASCULINE POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MC' target='_parent'>3MC NATIONALE 3 MASCULINE POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MD' target='_parent'>3MD NATIONALE 3 MASCULINE POULE D</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3ME' target='_parent'>3ME NATIONALE 3 MASCULINE POULE E</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MF' target='_parent'>3MF NATIONALE 3 MASCULINE POULE F</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MG' target='_parent'>3MG NATIONALE 3 MASCULINE POULE G</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MH' target='_parent'>3MH NATIONALE 3 MASCULINE POULE H</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MI' target='_parent'>3MI QUALIFICATIONS PHASE FINALE NATIONALE 3 MASCULINE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MJ' target='_parent'>3MJ NATIONALE 3 MASCULINE - FINAL FOUR</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MK' target='_parent'>3MK BARRAGES MAINTIEN NATIONALE 3 MASCULINE</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MT' target='_parent'>3MT TOURNOI D'ACCESSION EN N2M</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MX' target='_parent'>3MX POULE FINALE NATIONALE 3 MASCULINE - Délégations</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE DE FRANCE FEDERALE FEMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=COF' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> COUPE DE FRANCE FEDERALE FEMININE</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE DE FRANCE FEDERALE MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=COM' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> COUPE DE FRANCE FEDERALE MASCULINE</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<a href="#">Adressiers</a>
+<ul>
+<li>
+<a href='../adressier/adressier.php?codent=ABCCS' target='_blank'>Adressier PDF des équipes par poule</a>
+</li>
+<li>
+<a href='../adressier/adressier.php?codent=ABCCS&typ_edition=E' target='_blank'>Adressier Excel des équipes par poule</a>
+</li>
+<li>
+<a href='../adressier/engag_division.php?codent=ABCCS' target='_blank'>Liste des Engagements</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#">Contacts</a>
+<ul>
+</ul>
+</li>
+</ul>
+<table border="0" align="center" cellpadding="1" cellspacing="1" bordercolor="#FFFFFF" bgcolor="#FFFFFF"><tr><td align="center"><div style="text-align: center; ">&nbsp;<a target="_blank" href="https://boutique.ffvolley.org"><img border="0" align="absMiddle" alt="" src="https://www.ffvbbeach.org/ffvbapp/images/ffvolley_boutique_250919.jpg" title="La Boutique Officielle de la FFvolley" WIDTH=0260 HEIGHT=0108/></a></div></td></tr><tr></tr></table>
+<table border='0' align='center' cellpadding='0' cellspacing='1'><tr><td valign='top'><TABLE CELLSPACING=1 CELLPADDING=2 BORDER=0 ALIGN='center' style='text-align: right' bgcolor='#EEEEF8'><tr><td background='../images/bkrg.gif' class='lienblanc' align='left'><img src='../images/favorites.png' align='absmiddle' border='0'> Accès direct aux Compétitions de la Ligue Régionale</td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>MATCHES INTERNATIONAUX</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=INT' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> INT MATCHES INTERNATIONAUX</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE DE FRANCE FEMININE PRO</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=CNF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> COUPE DE FRANCE FEMININE PRO</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE DE FRANCE MASCULINE PRO</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=CNM' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> COUPE DE FRANCE MASCULINE PRO</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>ELITE FEMININE POULE A</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EFA ELITE FEMININE - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EFC ELITE FEMININE - POULE HAUTE A1 - PHASE 2</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EFD ELITE FEMININE - POULE HAUTE A2 - PHASE 2</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFE' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EFE ELITE FEMININE - POULE BASSE B1 - PHASE 2</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EFF ELITE FEMININE - POULE BASSE B2 - PHASE 2</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>ELITE FEMININE POULE B</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EFB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EFB ELITE FEMININE - POULE B</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>ELITE MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EMA ELITE MASCULINE - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EMB ELITE MASCULINE - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EMC ELITE MASCULINE - PLAY-OFF</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EMD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EMD ELITE MASCULINE - PLAY-DOWN 1</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EME' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EME ELITE MASCULINE - PLAY-DOWN 2</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>ELITE AVENIR MASCULIN</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAA ELITE AVENIR MASCULINE - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAB ELITE AVENIR MASCULINE - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAC ELITE AVENIR MASCULINE - BARRAGES</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAD ELITE AVENIR MASCULINE - POULE D</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAE' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAE ELITE AVENIR MASCULINE - BARRAGES</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAF ELITE AVENIR MASCULINE - ZONE NORD - POULE HAUTE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAG' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAG ELITE AVENIR MASCULINE - ZONE NORD - POULE BASSE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAH' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAH ELITE AVENIR MASCULINE - ZONE SUD - POULE HAUTE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAI' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAI ELITE AVENIR MASCULINE - ZONE SUD - POULE BASSE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAJ' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAJ ELITE AVENIR MASCULINE - BARRAGES POULES HAUTES</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAK' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAK ELITE AVENIR MASCULINE - BARRAGES POULES BASSES</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EAX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EAX ELITE AVENIR MASCULINE - Délégations</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPA ELITE AVENIR MASCULINE - PHASE FINALE - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPB ELITE AVENIR MASCULINE - PHASE FINALE - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPC ELITE AVENIR MASCULINE - PHASE FINALE - POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPD ELITE AVENIR MASCULINE - PHASE FINALE - POULE D</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPE' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPE ELITE AVENIR MASCULINE - PHASE FINALE - POULE E</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPF ELITE AVENIR MASCULINE - PHASE FINALE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPG' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPG ELITE AVENIR MASCULINE - CLASSEMENT 9-11</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=EPH' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> EPH ELITE AVENIR MASCULINE - PHASE FINALE</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>NATIONALE 2 FÉMININE</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FA NATIONALE 2 FEMININE - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FB NATIONALE 2 FEMININE - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FC NATIONALE 2 FEMININE - POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FD NATIONALE 2 FEMININE - POULE D</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FE' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FE NATIONALE 2 FEMININE - FINAL FOUR</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FF NATIONALE 2 FEMININE - BARRAGE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FG' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FG NATIONALE 2 FEMININE - FINAL FOUR</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FN' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FN POULE FINALE N2F/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FU' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FU FINALE N2F/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2FX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FX NATIONALE 2 FEMININE - Délégations</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2A' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> F2A FINALE N2F/ULTRAMARIN - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2B' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> F2B FINALE N2F/ULTRAMARIN - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2F' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> F2F FINALE N2F/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F2X' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> F2X FINALE N2F/ULTRAMARIN - Délégations</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=FUA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FUA POULE FINALE FEMININE ULTRAMARINE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=FUF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FUF FINALE FEMININE ULTRAMARINE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=FUX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FUX POULE FINALE FEMININE ULTRAMARINE - Délégations</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>NATIONALE 2 MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MA NATIONALE 2 MASCULINE - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MB NATIONALE 2 MASCULINE - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MC NATIONALE 2 MASCULINE - POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MD NATIONALE 2 MASCULINE - POULE D</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2ME' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2ME NATIONALE 2 MASCULINE - FINAL FOUR</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MN' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MN POULE FINALE N2M/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MU' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MU FINALE N2M/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=2MX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MX NATIONALE 2 MASCULINE - Délégations</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2A' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M2A FINALE N2M/ULTRAMARIN - POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2B' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M2B FINALE N2M/ULTRAMARIN - POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2F' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M2F FINALE N2M/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M2X' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M2X FINALE N2M/ULTRAMARIN - Délégations</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=MUA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MUA POULE FINALE MASCULINE ULTRAMARINE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=MUF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MUF FINALE MASCULINE ULTRAMARINE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=MUX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MUX POULE FINALE MASCULINE ULTRAMARINE - Délégations</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>NATIONALE 3 FÉMININE</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F3A' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> F3A POULE FINALE N3F/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=F3F' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> F3F NATIONALE 3 FEMININE - PHASE FINALE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FA NATIONALE 3 FEMININE POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FB NATIONALE 3 FEMININE POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FC NATIONALE 3 FEMININE POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FD NATIONALE 3 FEMININE POULE D</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FE' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FE NATIONALE 3 FEMININE POULE E</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FF NATIONALE 3 FEMININE POULE F</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FG' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FG NATIONALE 3 FEMININE POULE G</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FH' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FH NATIONALE 3 FEMININE POULE H</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FI' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FI QUALIFICATIONS PHASE FINALE NATIONALE 3 FEMININE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FJ' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FJ NATIONALE 3 FEMININE - FINAL FOUR</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FK' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FK BARRAGES MAINTIEN NATIONALE 3 FEMININE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FT' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FT TOURNOI D'ACCESSION EN N2F</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3FX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3FX POULE FINALE NATIONALE 3 FEMININE - Délégations</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>NATIONALE 3 MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3A' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M3A POULE FINALE N3M/ULTRAMARIN - Poule A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3B' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M3B POULE FINALE N3M/ULTRAMARIN - Poule B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3C' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M3C POULE FINALE N3M/ULTRAMARIN - Poule C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3D' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M3D POULE FINALE N3M/ULTRAMARIN</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=M3F' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> M3F NATIONALE 3 MASCULINE - PHASE FINALE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MA NATIONALE 3 MASCULINE POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MB NATIONALE 3 MASCULINE POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MC NATIONALE 3 MASCULINE POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MD NATIONALE 3 MASCULINE POULE D</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3ME' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3ME NATIONALE 3 MASCULINE POULE E</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MF NATIONALE 3 MASCULINE POULE F</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MG' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MG NATIONALE 3 MASCULINE POULE G</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MH' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MH NATIONALE 3 MASCULINE POULE H</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MI' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MI QUALIFICATIONS PHASE FINALE NATIONALE 3 MASCULINE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MJ' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MJ NATIONALE 3 MASCULINE - FINAL FOUR</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MK' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MK BARRAGES MAINTIEN NATIONALE 3 MASCULINE</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MT' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MT TOURNOI D'ACCESSION EN N2M</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&poule=3MX' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 3MX POULE FINALE NATIONALE 3 MASCULINE - Délégations</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE DE FRANCE FEDERALE FEMININE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=COF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> COUPE DE FRANCE FEDERALE FEMININE</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE DE FRANCE FEDERALE MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=ABCCS&division=COM' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> COUPE DE FRANCE FEDERALE MASCULINE</a></td></tr></table></td><td valign='top'><TABLE CELLSPACING=1 CELLPADDING=2 BORDER=0 ALIGN='center' style='text-align: right' bgcolor='#CCCCCC'><tr><td background='../images/bkrg.gif' class='lienblanc' align='left'><img src='../images/favorites.png' align='absmiddle' border='0'>  Les Contacts de la Ligue Régionale</td></tr><tr><tr><td background='../images/bkrg.gif' class='lienblanc' align='left'><img src='../images/favorites.png' align='absmiddle' border='0'>  Les Contacts des Equipes</td></tr><tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='../adressier/adressier.php?codent=ABCCS' target='_blank' class='liensuite4'><img src='../images/beachcard.gif' align='absmiddle'> Adressier PDF des équipes par poule</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='../adressier/adressier.php?codent=ABCCS&typ_edition=E' target='_blank' class='liensuite4'><img src='../images/ico_spo_excel.png' width='20' height='20' align='absmiddle'> Adressier Excel des équipes par poule</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='../adressier/engag_division.php?codent=ABCCS' target='_blank' class='liensuite4'><img src='../images/func.gif' align='absmiddle'> Liste des Engagements</a></td></tr></table></td></tr></td></tr></TABLE><p></p>
+</body> 
+</html> 

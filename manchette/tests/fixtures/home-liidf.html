@@ -1,0 +1,510 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN"
+"http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html> 
+<head> 
+<title>FFvolley - Gestion Sportive</title> 
+<link href="../ffvb_sportive_fond.css" rel="stylesheet" type="text/css">
+
+<script type="text/javascript" src="http://code.jquery.com/jquery-latest.min.js"></script>
+<script type="text/javascript">
+        $(function() {
+          if ($.browser.msie && $.browser.version.substr(0,1)<7)
+          {
+                $('li').has('ul').mouseover(function(){
+                        $(this).children('ul').show();
+                        }).mouseout(function(){
+                        $(this).children('ul').hide();
+                        })
+          }
+        });
+</script>
+
+<style>
+.titreblanc {
+	COLOR: #FFFFFF; FONT-FAMILY: "Trebuchet MS", Verdana, Arial, Helvetica, sans-serif; FONT-SIZE: 12pt; FONT-WEIGHT: bold
+}
+
+/* Principal */
+#menu
+{
+	width: 100%;
+	margin: 0;
+	padding: 10px 0 0 0;
+	list-style: none;  
+	background: #CC0000;
+	background: -moz-linear-gradient(#CC0000, #111); 
+    background: -webkit-gradient(linear,left bottom,left top,color-stop(0, #111),color-stop(1, #CC0000));	
+	background: -webkit-linear-gradient(#CC0000, #111);	
+	background: -o-linear-gradient(#CC0000, #111);
+	background: -ms-linear-gradient(#CC0000, #111);
+	background: linear-gradient(#CC0000, #111);
+	-moz-border-radius: 50px;
+	border-radius: 50px;
+	-moz-box-shadow: 0 2px 1px #9c9c9c;
+	-webkit-box-shadow: 0 2px 1px #9c9c9c;
+	box-shadow: 0 2px 1px #9c9c9c;
+}
+
+#menu li
+{
+	float: left;
+	padding: 0 0 10px 0;
+	position: relative;
+	line-height: 0;
+}
+
+#menu a 
+{
+	float: left;
+	height: 25px;
+	padding: 0 25px;
+	color: #999;
+	text-transform: uppercase;
+	font: bold 12px/25px Arial, Helvetica;
+	text-decoration: none;
+	text-shadow: 0 1px 0 #000;
+}
+
+#menu li:hover > a
+{
+	color: #fafafa;
+}
+
+*html #menu li a:hover /* IE6 */
+{
+	color: #fafafa;
+}
+
+#menu li:hover > ul
+{
+	display: block;
+}
+
+/* Sub-menu */
+
+#menu ul
+{
+    list-style: none;
+    margin: 0;
+    padding: 0;    
+    display: none;
+    position: absolute;
+    top: 35px;
+    left: 0;
+    z-index: 99999;    
+    background: #990000;
+    background: -moz-linear-gradient(#CC0000, #111);
+    background: -webkit-gradient(linear,left bottom,left top,color-stop(0, #111),color-stop(1, #CC0000));
+    background: -webkit-linear-gradient(#CC0000, #111);    
+    background: -o-linear-gradient(#CC0000, #111);	
+    background: -ms-linear-gradient(#CC0000, #111);	
+    background: linear-gradient(#CC0000, #111);
+    -moz-box-shadow: 0 0 2px rgba(255,255,255,.5);
+    -webkit-box-shadow: 0 0 2px rgba(255,255,255,.5);
+    box-shadow: 0 0 2px rgba(255,255,255,.5);	
+    -moz-border-radius: 5px;
+    border-radius: 5px;
+}
+
+#menu ul ul
+{
+  top: 0;
+  left: 100px;
+}
+
+#menu ul li
+{
+    float: none;
+    margin: 0;
+    padding: 0;
+    display: block;  
+    -moz-box-shadow: 0 1px 0 #111111, 0 2px 0 #777777;
+    -webkit-box-shadow: 0 1px 0 #111111, 0 2px 0 #777777;
+    box-shadow: 0 1px 0 #111111, 0 2px 0 #777777;
+}
+
+#menu ul li:last-child
+{   
+    -moz-box-shadow: none;
+    -webkit-box-shadow: none;
+    box-shadow: none;    
+}
+
+#menu ul a
+{    
+    padding: 10px;
+	height: auto;
+    line-height: 1;
+    display: block;
+    white-space: nowrap;
+    float: none;
+	text-transform: none;
+}
+
+*html #menu ul a /* IE6 */
+{    
+	height: 10px;
+}
+
+*:first-child+html #menu ul a /* IE7 */
+{    
+	height: 10px;
+}
+
+#menu ul a:hover
+{
+    background: #0186ba;
+	background: -moz-linear-gradient(#04acec,  #0186ba);	
+	background: -webkit-gradient(linear, left top, left bottom, from(#04acec), to(#0186ba));
+	background: -webkit-linear-gradient(#04acec,  #0186ba);
+	background: -o-linear-gradient(#04acec,  #0186ba);
+	background: -ms-linear-gradient(#04acec,  #0186ba);
+	background: linear-gradient(#04acec,  #0186ba);
+}
+
+#menu ul li:first-child > a
+{
+    -moz-border-radius: 5px 5px 0 0;
+    border-radius: 5px 5px 0 0;
+}
+
+#menu ul li:first-child > a:after
+{
+    content: '';
+    position: absolute;
+    left: 30px;
+    top: -8px;
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 8px solid #CC0000;
+}
+
+#menu ul ul li:first-child a:after
+{
+    left: -8px;
+    top: 12px;
+    width: 0;
+    height: 0;
+    border-left: 0;	
+    border-bottom: 5px solid transparent;
+    border-top: 5px solid transparent;
+    border-right: 8px solid #CC0000;
+}
+
+#menu ul li:first-child a:hover:after
+{
+    border-bottom-color: #04acec; 
+}
+
+#menu ul ul li:first-child a:hover:after
+{
+    border-right-color: #04acec; 
+    border-bottom-color: transparent; 	
+}
+
+
+#menu ul li:last-child > a
+{
+    -moz-border-radius: 0 0 5px 5px;
+    border-radius: 0 0 5px 5px;
+}
+
+/* Clear floated elements */
+#menu:after 
+{
+	visibility: hidden;
+	display: block;
+	font-size: 0;
+	content: " ";
+	clear: both;
+	height: 0;
+}
+
+* html #menu             { zoom: 1; } /* IE6 */
+*:first-child+html #menu { zoom: 1; } /* IE7 */
+</style>
+
+<!-- AdPacks -->
+<style>
+#adpacks-wrapper{font-family: Arial, Helvetica;width:280px;position: fixed;_position:absolute;bottom: 0;right: 20px;z-index: 9999;background: #eaeaea;padding: 10px;-moz-box-shadow: 0 0 15px #444;-webkit-box-shadow: 0 0 15px #444;box-shadow: 0 0 15px #444;}
+body .adpacks{background:#fff;padding:15px;margin:15px 0 0;border:3px solid #eee;}
+body .one .bsa_it_ad{background:transparent;border:none;font-family:inherit;padding:0;margin:0;}
+body .one .bsa_it_ad .bsa_it_i{display:block;padding:0;float:left;margin:0 10px 0 0;}
+body .one .bsa_it_ad .bsa_it_i img{padding:0;border:none;}
+body .one .bsa_it_ad .bsa_it_t{padding: 0 0 6px 0; font-size: 11px;}
+body .one .bsa_it_p{display:none;}
+body #bsap_aplink,body #bsap_aplink:hover{display:block;font-size:9px;margin: -15px 0 0 0;text-align:right;}
+body .one .bsa_it_ad .bsa_it_d{font-size: 11px;}
+body .one{overflow: hidden}
+</style>
+
+<script type="text/javascript">
+
+  var _gaq = _gaq || [];
+  _gaq.push(['_setAccount', 'UA-2021377-60']);
+  _gaq.push(['_trackPageview']);
+
+  (function() {
+    var ga = document.createElement('script'); ga.type = 'text/javascript'; ga.async = true;
+    ga.src = ('https:' == document.location.protocol ? 'https://ssl' : 'http://www') + '.google-analytics.com/ga.js';
+    var s = document.getElementsByTagName('script')[0]; s.parentNode.insertBefore(ga, s);
+  })();
+
+</script>
+
+<!-- Global site tag (gtag.js) - Google Analytics -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-G41692G2SG"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-G41692G2SG');
+</script>
+
+</head> 
+<body> 
+<TABLE border='0' align='center' cellpadding='0' cellspacing='0' bordercolor='#FFFFFF' bgcolor='#E4E4E4'>
+<tr>
+<td><div align="center">
+<p align='center'>
+</p>
+</div></td>
+</tr>
+</TABLE>
+<TABLE border='0' align='center' cellpadding='3' cellspacing='0' bordercolor='#FFFFFF' bgcolor='#E4E4E4'><tr><td bgcolor='#FFFFFF'><div align='center'><IMG SRC='../images/resu_2627.jpg' WIDTH=0500 HEIGHT=0032></div></td></tr><TR><td background='../images/bkrg.gif' class='titreblanc' align='center'>Ligue ILE-DE-FRANCE</td></TR></TABLE><br><ul id="menu">
+<li><a href="http://www.ffvb.org/">FFvolley</a></li>
+<li>
+<a href="#">Compétitions</a>
+<ul>
+<li>
+<a href="#">CHAMPIONNAT PRE-NATIONAL SENIOR FEMININ</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PFA' target='_parent'>PFA CHAMPIONNAT PRE-NATIONAL SENIOR FEMININ : POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PFB' target='_parent'>PFB CHAMPIONNAT PRE-NATIONAL SENIOR FEMININ : POULE B</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT PRE-NATIONAL SENIOR MASCULIN</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PMA' target='_parent'>PMA CHAMPIONNAT PRE-NATIONAL SENIOR MASCULIN : POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PMB' target='_parent'>PMB CHAMPIONNAT PRE-NATIONAL SENIOR MASCULIN : POULE B</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL 1 SENIOR FEMININ</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1FA' target='_parent'>1FA CHAMPIONNAT REGIONAL 1 SENIOR FEMININ : POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1FB' target='_parent'>1FB CHAMPIONNAT REGIONAL 1 SENIOR FEMININ : POULE B</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL 1 SENIOR MASCULIN</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1MA' target='_parent'>1MA CHAMPIONNAT REGIONAL 1 SENIOR MASCULIN : POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1MB' target='_parent'>1MB CHAMPIONNAT REGIONAL 1 SENIOR MASCULIN : POULE B</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL 2 SENIOR FEMININ</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FA' target='_parent'>2FA CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FB' target='_parent'>2FB CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FC' target='_parent'>2FC CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FD' target='_parent'>2FD CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE D</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MA' target='_parent'>2MA CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE A</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MB' target='_parent'>2MB CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE B</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MC' target='_parent'>2MC CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE C</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MD' target='_parent'>2MD CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE D</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL : M13 FEMININ 4X4</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=03' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 03</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL : M13 MASCULIN 4X4</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBM&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBM&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBM&tour=03' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 03</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL : M15 FEMININ 6X6</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMF&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMF&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT REGIONAL : M15 MASCULIN 6X6</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMM&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMM&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT RÉGIONAL : M18 FÉMININ 6X6</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FOR' target='_parent'>FOR CHAMPIONNAT RÉGIONAL "OR" : M18 FÉMININ 6X6</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FAR' target='_parent'>FAR CHAMPIONNAT RÉGIONAL "ARGENT" : M18 FÉMININ 6X6</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FBR' target='_parent'>FBR CHAMPIONNAT RÉGIONAL "BRONZE" : M18 FÉMININ 6X6</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FCR' target='_parent'>FCR CHAMPIONNAT RÉGIONAL "CUIVRE" : M18 FÉMININ 6X6</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT RÉGIONAL : M18 MASCULIN 6X6</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MOR' target='_parent'>MOR CHAMPIONNAT RÉGIONAL "OR" : M18 MASCULIN 6X6</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MAR' target='_parent'>MAR CHAMPIONNAT RÉGIONAL "ARGENT" : M18 MASCULIN 6X6</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MBR' target='_parent'>MBR CHAMPIONNAT RÉGIONAL "BRONZE" : M18 MASCULIN 6X6</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MCR' target='_parent'>MCR CHAMPIONNAT RÉGIONAL "CUIVRE" : M18 MASCULIN 6X6</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT RÉGIONAL : M21 MASCULIN 6X6</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=RMJ' target='_parent'>RMJ CHAMPIONNAT RÉGIONAL : M21 MASCULIN 6X6</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M13 FÉMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBF&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBF&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBF&tour=03' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 03</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M13 MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBM&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBM&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBM&tour=03' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 03</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M15 FÉMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMF&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMF&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M15 MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMM&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMM&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M18 FÉMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCF&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCF&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCF&tour=03' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 03</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M18 MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCM&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCM&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M21 FÉMININE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJF&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJF&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">COUPE IDF : M21 MASCULINE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJM&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJM&tour=02' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 02</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT RÉG DE BEACH VOLLEY D'HIVER-SENIOR FÉM</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BBF' target='_parent'>BBF CHAMPIONNAT REG DE BEACH VOLLEY DHIVER-SENIOR F : RÉGIONALE 1</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BBG' target='_parent'>BBG CHAMPIONNAT REG DE BEACH VOLLEY DHIVER-SENIOR F : RÉGIONALE 2</a></li>
+</ul>
+</li>
+<li>
+<a href="#">CHAMPIONNAT RÉG DE BEACH VOLLEY D'HIVER-SENIOR MAS</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BRM' target='_parent'>BRM CHAMPIONNAT REG DE BEACH VOLLEY D'HIVER-SENIOR M : RÉGIONALE 1</a></li>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BRN' target='_parent'>BRN CHAMPIONNAT REG DE BEACH VOLLEY D'HIVER-SENIOR M : RÉGIONALE 2</a></li>
+</ul>
+</li>
+<li>
+<a href="#">VSGC S2 - 250 MASCULIN</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2F&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+</ul>
+</li>
+<li>
+<a href="#">SSA S2 - 1000 MIXTE</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2L&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+</ul>
+</li>
+<li>
+<a href="#">VSGC S2 - 1000 FEMININ</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2N&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+</ul>
+</li>
+<li>
+<a href="#">VSGC S2 - 1000 MASCULIN</a>
+<ul>
+<li><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2O&tour=01' target='_parent' class='liensuite4'><img src='../images/url.png' align='absmiddle'> Tour 01</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li>
+<a href="#">Adressiers</a>
+<ul>
+<li>
+<a href='../adressier/adressier.php?codent=LIIDF' target='_blank'>Adressier PDF des équipes par poule</a>
+</li>
+<li>
+<a href='../adressier/adressier.php?codent=LIIDF&typ_edition=E' target='_blank'>Adressier Excel des équipes par poule</a>
+</li>
+<li>
+<a href='../adressier/engag_division.php?codent=LIIDF' target='_blank'>Liste des Engagements</a>
+</li>
+</ul>
+</li>
+<li>
+<a href="#">Contacts</a>
+<ul>
+<li>
+<a href='http://www.volleyidf.org/' target='_blank'>Site Web : http://www.volleyidf.org/</a>
+</li>
+<li>
+<a href='mailto:ligue@volleyidf.org'>Envoyer un mail : ligue@volleyidf.org</a>
+</li>
+</ul>
+</li>
+</ul>
+<table border="0" align="center" cellpadding="1" cellspacing="1" bordercolor="#FFFFFF" bgcolor="#FFFFFF"><tr><td align="center"><div style="text-align: center; ">&nbsp;<a target="_blank" href="https://boutique.ffvolley.org"><img border="0" align="absMiddle" alt="" src="https://www.ffvbbeach.org/ffvbapp/images/ffvolley_boutique_250919.jpg" title="La Boutique Officielle de la FFvolley" WIDTH=0260 HEIGHT=0108/></a></div></td></tr><tr></tr></table>
+<table border='0' align='center' cellpadding='0' cellspacing='1'><tr><td valign='top'><TABLE CELLSPACING=1 CELLPADDING=2 BORDER=0 ALIGN='center' style='text-align: right' bgcolor='#EEEEF8'><tr><td background='../images/bkrg.gif' class='lienblanc' align='left'><img src='../images/favorites.png' align='absmiddle' border='0'> Accès direct aux Compétitions de la Ligue Régionale</td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT PRE-NATIONAL SENIOR FEMININ</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PFA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> PFA CHAMPIONNAT PRE-NATIONAL SENIOR FEMININ : POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PFB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> PFB CHAMPIONNAT PRE-NATIONAL SENIOR FEMININ : POULE B</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT PRE-NATIONAL SENIOR MASCULIN</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PMA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> PMA CHAMPIONNAT PRE-NATIONAL SENIOR MASCULIN : POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PMB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> PMB CHAMPIONNAT PRE-NATIONAL SENIOR MASCULIN : POULE B</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL 1 SENIOR FEMININ</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1FA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 1FA CHAMPIONNAT REGIONAL 1 SENIOR FEMININ : POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1FB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 1FB CHAMPIONNAT REGIONAL 1 SENIOR FEMININ : POULE B</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL 1 SENIOR MASCULIN</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1MA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 1MA CHAMPIONNAT REGIONAL 1 SENIOR MASCULIN : POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=1MB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 1MB CHAMPIONNAT REGIONAL 1 SENIOR MASCULIN : POULE B</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL 2 SENIOR FEMININ</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FA CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FB CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FC CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2FD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2FD CHAMPIONNAT REGIONAL 2 SENIOR FEMININ : POULE D</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MA' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MA CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE A</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MB' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MB CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE B</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MC' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MC CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE C</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=2MD' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> 2MD CHAMPIONNAT REGIONAL 2 SENIOR MASCULIN : POULE D</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL : M13 FEMININ 4X4</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=03' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 03</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL : M13 MASCULIN 4X4</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBM&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBM&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBM&tour=03' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 03</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL : M15 FEMININ 6X6</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMF&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMF&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT REGIONAL : M15 MASCULIN 6X6</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMM&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EMM&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT RÉGIONAL : M18 FÉMININ 6X6</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FOR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FOR CHAMPIONNAT RÉGIONAL "OR" : M18 FÉMININ 6X6</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FAR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FAR CHAMPIONNAT RÉGIONAL "ARGENT" : M18 FÉMININ 6X6</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FBR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FBR CHAMPIONNAT RÉGIONAL "BRONZE" : M18 FÉMININ 6X6</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=FCR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> FCR CHAMPIONNAT RÉGIONAL "CUIVRE" : M18 FÉMININ 6X6</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT RÉGIONAL : M18 MASCULIN 6X6</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MOR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MOR CHAMPIONNAT RÉGIONAL "OR" : M18 MASCULIN 6X6</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MAR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MAR CHAMPIONNAT RÉGIONAL "ARGENT" : M18 MASCULIN 6X6</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MBR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MBR CHAMPIONNAT RÉGIONAL "BRONZE" : M18 MASCULIN 6X6</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=MCR' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> MCR CHAMPIONNAT RÉGIONAL "CUIVRE" : M18 MASCULIN 6X6</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT RÉGIONAL : M21 MASCULIN 6X6</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=RMJ' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> RMJ CHAMPIONNAT RÉGIONAL : M21 MASCULIN 6X6</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M13 FÉMININE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBF&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBF&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBF&tour=03' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 03</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M13 MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBM&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBM&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CBM&tour=03' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 03</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M15 FÉMININE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMF&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMF&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M15 MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMM&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CMM&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M18 FÉMININE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCF&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCF&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCF&tour=03' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 03</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M18 MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCM&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CCM&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M21 FÉMININE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJF&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJF&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>COUPE IDF : M21 MASCULINE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJM&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=CJM&tour=02' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 02</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT RÉG DE BEACH VOLLEY D'HIVER-SENIOR FÉM</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BBF' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> BBF CHAMPIONNAT REG DE BEACH VOLLEY DHIVER-SENIOR F : RÉGIONALE 1</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BBG' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> BBG CHAMPIONNAT REG DE BEACH VOLLEY DHIVER-SENIOR F : RÉGIONALE 2</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>CHAMPIONNAT RÉG DE BEACH VOLLEY D'HIVER-SENIOR MAS</td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BRM' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> BRM CHAMPIONNAT REG DE BEACH VOLLEY D'HIVER-SENIOR M : RÉGIONALE 1</a></td></tr><tr><td bgcolor='#EEEEF8' class='liengris' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=BRN' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> BRN CHAMPIONNAT REG DE BEACH VOLLEY D'HIVER-SENIOR M : RÉGIONALE 2</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>VSGC S2 - 250 MASCULIN</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2F&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>SSA S2 - 1000 MIXTE</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2L&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>VSGC S2 - 1000 FEMININ</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2N&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr><tr><td bgcolor='#E4E4E4' class='liengris' align='left'>VSGC S2 - 1000 MASCULIN</td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=S2O&tour=01' target='_parent' class='liensuite4'><img src='../images/ballon_volley.jpg' align='absmiddle'> Tour 01</a></td></tr></table></td><td valign='top'><TABLE CELLSPACING=1 CELLPADDING=2 BORDER=0 ALIGN='center' style='text-align: right' bgcolor='#CCCCCC'><tr><td background='../images/bkrg.gif' class='lienblanc' align='left'><img src='../images/favorites.png' align='absmiddle' border='0'>  Les Contacts de la Ligue Régionale</td></tr><tr><tr><td bgcolor='#EEEEF8' align='left'><a href='http://www.volleyidf.org/' target='_blank' class='lienquestion'><img src='../images/http.jpg' width='17' height='11' align='absmiddle' border='0'> http://www.volleyidf.org/</a></td></tr><tr><td bgcolor='#EEEEF8' align='left'><a href='mailto:ligue@volleyidf.org' class='lienquestion'><img border='0' src='../images/composemail.gif' title='Envoyer un mél' align='absmiddle'>ligue@volleyidf.org</a></td></tr><tr><td background='../images/bkrg.gif' class='lienblanc' align='left'><img src='../images/favorites.png' align='absmiddle' border='0'>  Les Contacts des Equipes</td></tr><tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='../adressier/adressier.php?codent=LIIDF' target='_blank' class='liensuite4'><img src='../images/beachcard.gif' align='absmiddle'> Adressier PDF des équipes par poule</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='../adressier/adressier.php?codent=LIIDF&typ_edition=E' target='_blank' class='liensuite4'><img src='../images/ico_spo_excel.png' width='20' height='20' align='absmiddle'> Adressier Excel des équipes par poule</a></td></tr><tr><td bgcolor='#EEEEF8' class='rubrique1' align='left'><a href='../adressier/engag_division.php?codent=LIIDF' target='_blank' class='liensuite4'><img src='../images/func.gif' align='absmiddle'> Liste des Engagements</a></td></tr></table></td></tr></td></tr></TABLE><p></p>
+</body> 
+</html> 

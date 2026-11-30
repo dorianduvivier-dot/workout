@@ -39,3 +39,11 @@ Mise en place (une fois) :
 Les rappels peuvent arriver jusqu'à ~15 min après l'heure choisie (GitHub ne lance pas le robot à la seconde près).
 
 Autres options (dans *Autres options de rappel*) : les notifications du navigateur (seulement appli ouverte) et l'export des rappels vers le calendrier (heures fixes, sans tenir compte de la progression).
+
+## Manchette — appli de résultats de volley
+
+Le dossier [`manchette/`](manchette/) contient une application iPhone/Android
+(Expo / React Native) qui affiche les résultats, classements et calendriers du
+volley-ball français à partir de l'espace résultats public de la FFVB, et
+permet de suivre ses équipes. Mode d'emploi et guide de publication sur l'App
+Store : [`manchette/README.md`](manchette/README.md).
