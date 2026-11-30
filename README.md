@@ -47,3 +47,8 @@ Le dossier [`manchette/`](manchette/) contient une application iPhone/Android
 volley-ball français à partir de l'espace résultats public de la FFVB, et
 permet de suivre ses équipes. Mode d'emploi et guide de publication sur l'App
 Store : [`manchette/README.md`](manchette/README.md).
+
+Version web gratuite, installable sur iPhone depuis Safari (Partager → Sur
+l'écran d'accueil) : `https://dorianduvivier-dot.github.io/workout/volley/`
+(le dossier [`volley/`](volley/) est la version compilée, mise à jour
+automatiquement).
