@@ -1,11 +1,12 @@
-import { parseEntityHome, parsePlanning, parsePoulePage, seasonFor } from '@/ffvb/parse';
+import { parseEntityHome, parsePlanning, parsePoulePage } from '@/ffvb/parse';
 import type { EntityHome, PlanningPage, PoulePage, PouleRef } from '@/ffvb/types';
 import { type WeekStep, clubUrl, entityHomeUrl, pouleUrl, weekUrl } from '@/ffvb/urls';
 
 import { fetchHtml } from './http';
+import { currentSeason } from './season';
 import type { Resource } from './store';
 
-export const currentSeason = () => seasonFor();
+export { currentSeason };
 
 export function entityHomeResource(codent: string, saison = currentSeason()): Resource<EntityHome> {
   const url = entityHomeUrl(codent, saison);

@@ -3,6 +3,7 @@ import * as SplashScreen from 'expo-splash-screen';
 import { useEffect } from 'react';
 
 import { loadFollows, useFollowsLoaded } from '@/data/follows';
+import { detectSeason, loadSeason, useSeason } from '@/data/season';
 import { useColorScheme } from '@/hooks/use-color-scheme';
 import { palette } from '@/theme';
 
@@ -13,9 +14,13 @@ export default function RootLayout() {
   const c = scheme === 'dark' ? palette.dark : palette.light;
   const base = scheme === 'dark' ? DarkTheme : DefaultTheme;
   const loaded = useFollowsLoaded();
+  const season = useSeason();
 
   useEffect(() => {
-    void loadFollows();
+    void loadSeason().then(() => {
+      void loadFollows();
+      void detectSeason();
+    });
   }, []);
 
   useEffect(() => {
@@ -29,6 +34,8 @@ export default function RootLayout() {
         colors: { ...base.colors, primary: c.primary, background: c.bg, card: c.card, text: c.text, border: c.separator },
       }}>
       <Stack
+        // Rebuilds the screens when the FFVB opens a new season.
+        key={season}
         screenOptions={{
           headerBackButtonDisplayMode: 'minimal',
           headerTintColor: c.primary,

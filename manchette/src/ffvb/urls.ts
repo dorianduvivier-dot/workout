@@ -12,6 +12,8 @@ export function entityHomeUrl(codent: string, saison: string): string {
   return `${RESU_BASE}vbspo_home.php?${qs({ saison, codent })}`;
 }
 
+// `calend=COMPLET`: without it, national and pro poules only list the
+// recent rounds instead of the whole season.
 export function pouleUrl(ref: PouleRef): string {
   if (!ref.poule && ref.division) {
     return `${RESU_BASE}vbspo_calendrier.php?${qs({
@@ -19,12 +21,14 @@ export function pouleUrl(ref: PouleRef): string {
       codent: ref.codent,
       division: ref.division,
       tour: ref.tour ?? '',
+      calend: 'COMPLET',
     })}`;
   }
   return `${RESU_BASE}vbspo_calendrier.php?${qs({
     saison: ref.saison,
     codent: ref.codent,
     poule: ref.poule,
+    calend: 'COMPLET',
   })}`;
 }
 

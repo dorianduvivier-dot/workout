@@ -8,6 +8,11 @@ export function sameTeam(a: string, b: string): boolean {
   return normalizeTeam(a) === normalizeTeam(b);
 }
 
+/** "xxxxx" or "EXEMPT": the team has no opponent that day. */
+export function isBye(m: Match): boolean {
+  return [m.home, m.away].some((n) => /^(x{3,}|exempt)$/i.test(n.trim()));
+}
+
 export function involves(m: Match, team: string): boolean {
   return sameTeam(m.home, team) || sameTeam(m.away, team);
 }
@@ -83,13 +88,13 @@ function startOfToday(now: Date): number {
 /** Matches without a result, from today on (undated ones last). */
 export function upcoming(matches: Match[], now = new Date()): Match[] {
   const today = startOfToday(now);
-  return matches.filter((m) => !m.played && matchTime(m) >= today).sort(byDate);
+  return matches.filter((m) => !m.played && !isBye(m) && matchTime(m) >= today).sort(byDate);
 }
 
 /** Past matches without a result yet (e.g. score not entered). */
 export function awaitingResult(matches: Match[], now = new Date()): Match[] {
   const today = startOfToday(now);
-  return matches.filter((m) => !m.played && matchTime(m) < today).sort(byDate);
+  return matches.filter((m) => !m.played && !isBye(m) && matchTime(m) < today).sort(byDate);
 }
 
 export function results(matches: Match[]): Match[] {

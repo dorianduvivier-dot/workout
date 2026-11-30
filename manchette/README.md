@@ -122,8 +122,10 @@ Pas besoin de Mac : la compilation iOS se fait sur les serveurs d'Expo (EAS).
    npx eas-cli@latest init
    ```
 
-4. **Compiler** la version App Store. EAS demande vos identifiants Apple et
-   crée tout seul les certificats et profils de signature :
+4. **Compiler** la version App Store. Cette toute première compilation se lance
+   depuis un ordinateur (Windows, Linux ou Mac, avec [Node.js](https://nodejs.org)) :
+   EAS vous connecte à votre compte Apple et crée tout seul le certificat et le
+   profil de signature (répondez « oui » à ses questions) :
 
    ```bash
    npx eas-cli@latest build --platform ios --profile production
@@ -148,8 +150,38 @@ Pas besoin de Mac : la compilation iOS se fait sur les serveurs d'Expo (EAS).
    iPhone via TestFlight.
 8. **Soumettre pour vérification**. Apple répond en général sous 24 à 48 h.
 
-Pour les mises à jour suivantes : changez `version` dans `app.json`
-(ex. `1.0.1`), puis refaites les étapes 4 et 5.
+Après la première fois, `npx eas-cli@latest init` a ajouté l'identifiant du
+projet Expo dans `app.json` : enregistrez cette modification dans le dépôt.
+
+### Mises à jour suivantes, depuis le navigateur (téléphone compris)
+
+Une fois la première version publiée (les certificats Apple sont alors gardés
+par Expo), les mises à jour se lancent d'un bouton sur GitHub :
+
+1. Créez une fois pour toutes ces secrets dans GitHub, onglet **Settings →
+   Secrets and variables → Actions → New repository secret** :
+
+   | Secret | Où le trouver |
+   | --- | --- |
+   | `EXPO_TOKEN` | expo.dev → Account settings → Access tokens → Create |
+   | `ASC_API_KEY_P8`, `ASC_KEY_ID`, `ASC_ISSUER_ID` | App Store Connect → Utilisateurs et accès → Intégrations → Clés API d'App Store Connect → bouton « + » (accès « Gestionnaire d'apps ») ; collez le contenu du fichier `.p8` téléchargé dans `ASC_API_KEY_P8` |
+   | `APPLE_TEAM_ID` | developer.apple.com → Account → Membership details → Team ID |
+   | `ASC_APP_ID` | App Store Connect → votre app → Informations sur l'app → Identifiant Apple |
+
+2. Changez `version` dans `app.json` (ex. `1.0.1`).
+3. Onglet **Actions** du dépôt → **Manchette – publier sur l'App Store** →
+   **Run workflow**. La compilation part sur Expo, puis la nouvelle version
+   arrive dans TestFlight et App Store Connect, où il reste à la soumettre.
+
+Le numéro de compilation est incrémenté automatiquement à chaque fois.
+
+### Automatismes déjà en place sur GitHub
+
+- **Manchette – vérifications** : à chaque modification, lance les tests, le
+  typage, le lint, une compilation et une lecture en direct du site FFVB.
+- **Manchette – contrôle quotidien du site FFVB** : chaque matin, vérifie que
+  l'app lit toujours correctement le site. Si la FFVB modifie ses pages, un
+  ticket est ouvert automatiquement dans l'onglet *Issues* du dépôt.
 
 ### Points d'attention avant de publier
 
@@ -159,10 +191,13 @@ Pour les mises à jour suivantes : changez `version` dans `app.json`
   pour présenter l'app et obtenir son accord écrit, à joindre dans les notes de
   vérification. L'app n'utilise ni le nom ni le logo de la FFVB dans son nom ou
   son icône.
-- **Si le site FFVB change** : l'app lit les pages HTML du site. Si la
-  fédération modifie leur présentation, il faudra adapter `src/ffvb/parse.ts`
+- **Si le site FFVB change** : l'app lit les pages HTML du site. Le contrôle
+  quotidien ouvre alors un ticket ; il faudra adapter `src/ffvb/parse.ts`
   (les tests `npm test` montrent tout de suite ce qui ne passe plus) puis
   publier une mise à jour. Pour corriger sans repasser par la vérification
   d'Apple, vous pouvez activer les mises à jour à distance d'Expo :
   `npx expo install expo-updates` puis `npx eas-cli@latest update:configure`.
-- **Saison** : l'app passe automatiquement à la saison suivante au 1er août.
+- **Saison** : l'app lit sur le site de la FFVB la saison en cours et passe
+  d'elle-même à la nouvelle saison dès que la fédération l'ouvre. Les équipes
+  suivies d'une saison passée restent affichées avec leur saison ; il suffit
+  de suivre les nouvelles.

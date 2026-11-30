@@ -72,7 +72,7 @@ export default function EntityScreen() {
         <Empty
           icon="calendar"
           title="Aucune compétition publiée"
-          message="Cette structure n'a pas encore publié de compétition pour la saison en cours."
+          message="Cette structure ne publie pas (ou pas encore) ses compétitions sur l'espace résultats de la FFVB pour la saison en cours."
         />
       ) : null}
 

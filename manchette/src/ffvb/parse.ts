@@ -68,6 +68,13 @@ export function parseDate(text: string, ctx: DateContext = {}): string {
   if (m[3]) {
     y = parseInt(m[3], 10);
     if (y < 100) y += 2000;
+    if (ctx.saison && SEASON_RE.test(ctx.saison)) {
+      const start = parseInt(ctx.saison.slice(0, 4), 10);
+      // Placeholders such as "01/01/00" mean the date is not set yet.
+      if (y < start - 1 || y > start + 2) return '';
+      // Fix year typos ("07/03/26" in season 2026/2027 is March 2027).
+      y = mo >= 8 ? start : start + 1;
+    }
   } else if (ctx.from && ctx.to) {
     const fy = parseInt(ctx.from.slice(0, 4), 10);
     const fm = parseInt(ctx.from.slice(5, 7), 10);
@@ -486,4 +493,11 @@ export function parsePlanning(html: string): PlanningPage {
     }
   }
   return page;
+}
+
+/** Season currently published by the site ("2026/2027"), read from any page's forms. */
+export function parseSeason(html: string): string | null {
+  const re = /name=["']?(?:cal_saison|wss_saison|saison)["']?\s+value=["']?(\d{4}\/\d{4})/gi;
+  const m = re.exec(html);
+  return m ? m[1] : null;
 }

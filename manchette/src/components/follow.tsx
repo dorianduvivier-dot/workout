@@ -14,6 +14,7 @@ import {
   upcoming,
 } from '@/ffvb/team';
 import { pouleResource } from '@/data/api';
+import { useSeason } from '@/data/season';
 import { useResource } from '@/data/store';
 import { entityLabel } from '@/ffvb/entities';
 import { radius, space, useColors } from '@/theme';
@@ -75,6 +76,7 @@ export function FollowStar({ team }: { team: Omit<FollowedTeam, 'id' | 'addedAt'
 /** Home screen card: rank, next match, last result and shortcuts. */
 export function TeamCard({ followed }: { followed: FollowedTeam }) {
   const c = useColors();
+  const season = useSeason();
   const res = useResource(pouleResource(followed.ref));
   const page = res.data;
   const group = page ? findGroup(page, followed.team, followed.group) : undefined;
@@ -106,6 +108,7 @@ export function TeamCard({ followed }: { followed: FollowedTeam }) {
             </Txt>
             <Txt variant="footnote" tone="secondary" numberOfLines={2}>
               {niceTitle(followed.competition)} · {entityLabel(followed.ref.codent)}
+              {followed.ref.saison !== season ? ` · saison ${followed.ref.saison}` : ''}
             </Txt>
           </View>
           {standing ? (

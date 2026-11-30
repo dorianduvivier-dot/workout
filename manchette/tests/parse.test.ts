@@ -5,10 +5,11 @@ import { test } from 'node:test';
 
 import { decodeHtmlBytes } from '../src/ffvb/encoding';
 import { niceTitle } from '../src/ffvb/labels';
-import { absoluteUrl, parseEntityHome, parsePlanning, parsePoulePage } from '../src/ffvb/parse';
+import { absoluteUrl, parseDate, parseEntityHome, parsePlanning, parsePoulePage, parseSeason, seasonFor } from '../src/ffvb/parse';
 import {
   awaitingResult,
   currentRoundIndex,
+  isBye,
   findGroup,
   outcomeFor,
   results,
@@ -153,8 +154,10 @@ test('professional league poule (AALNV)', () => {
   const page = parsePoulePage(fixture('poule-aalnv-d1m.html'), '2026/2027');
   const g = page.groups[0];
   assert.equal(g.standings[0].team, 'AS CANNES Volley-Ball');
-  assert.ok(g.rounds.length >= 3);
-  assert.ok(g.rounds[0].matches.every((m) => m.poule === 'D1M'));
+  // Whole season (calend=COMPLET): 14 teams, 26 rounds of 7 matches.
+  assert.equal(g.rounds.length, 26);
+  assert.equal(g.rounds.reduce((n, r) => n + r.matches.length, 0), 182);
+  assert.ok(g.rounds.every((r) => r.matches.every((m) => m.poule === 'D1M')));
 });
 
 test('weekly national planning with results', () => {
@@ -221,11 +224,11 @@ test('club weekly planning', () => {
 test('urls', () => {
   assert.equal(
     pouleUrl({ saison: '2026/2027', codent: 'LIIDF', poule: 'PFA' }),
-    'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PFA',
+    'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&poule=PFA&calend=COMPLET',
   );
   assert.equal(
     pouleUrl({ saison: '2026/2027', codent: 'LIIDF', poule: '', division: 'EBF', tour: '01' }),
-    'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=01',
+    'https://www.ffvbbeach.org/ffvbapp/resu/vbspo_calendrier.php?saison=2026/2027&codent=LIIDF&division=EBF&tour=01&calend=COMPLET',
   );
   assert.match(weekUrl('ABCCS', '2026/2027', '1795993200', 'SUI'), /aff_semaine=SUI&aff_tri=MATCH&sel_entites=ABCCS&date_jour=1795993200$/);
   assert.match(clubUrl('0946784'), /planning_club\.php\?aff_semaine=&cnclub=0946784&saison=$/);
@@ -241,4 +244,29 @@ test('readable titles', () => {
   assert.equal(niceTitle('SAFORELLE VOLSTAR - 1ERE DIVISION FEMININE'), 'Saforelle Volstar - 1re division féminine');
   assert.equal(niceTitle('#VolleySourd - CHAMPIONNAT DE FRANCE FEMININ'), '#VolleySourd - Championnat de France féminin');
   assert.equal(niceTitle('Tour 01'), 'Tour 01');
+});
+
+test('current season', () => {
+  assert.equal(parseSeason(fixture('club-0946784.html')), '2026/2027');
+  assert.equal(parseSeason(fixture('poule-liidf-pfa.html')), '2026/2027');
+  assert.equal(parseSeason('<p>rien</p>'), null);
+  assert.equal(seasonFor(new Date(2026, 6, 31)), '2025/2026');
+  assert.equal(seasonFor(new Date(2026, 7, 1)), '2026/2027');
+});
+
+test('dates: placeholders and year typos from the site', () => {
+  const ctx = { saison: '2026/2027' };
+  assert.equal(parseDate('04/10/26', ctx), '2026-10-04');
+  assert.equal(parseDate('07/03/26', ctx), '2027-03-07');
+  assert.equal(parseDate('17/01/26', ctx), '2027-01-17');
+  assert.equal(parseDate('01/01/00', ctx), '');
+  assert.equal(parseDate('12/02/07', ctx), '');
+  assert.equal(parseDate('28/11', { from: '2026-11-27', to: '2026-12-03' }), '2026-11-28');
+  assert.equal(parseDate('02/01', { from: '2026-12-29', to: '2027-01-04' }), '2027-01-02');
+});
+
+test('byes are not upcoming matches', () => {
+  const bye = { code: '44C016', date: '2026-12-12', time: '19:30', home: 'SAINTES', away: 'xxxxx', played: false, sets: [] };
+  assert.equal(isBye(bye), true);
+  assert.deepEqual(upcoming([bye], new Date(2026, 10, 30)), []);
 });

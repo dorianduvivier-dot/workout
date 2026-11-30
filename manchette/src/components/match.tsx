@@ -61,7 +61,7 @@ export function MatchRow({
           tone={lost && !hl ? 'secondary' : 'primary'}
           style={[{ flex: 1 }, hl && { color: c.primary }]}
           numberOfLines={1}>
-          {name || '—'}
+          {/^x{3,}$/i.test(name.trim()) ? 'Exempt' : name || '—'}
         </Txt>
         {match.played ? (
           <>
