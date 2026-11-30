@@ -46,7 +46,7 @@ export function openTeam(
 }
 
 export function openEntity(code: string) {
-  router.push({ pathname: '/entite/[code]', params: { code } });
+  router.push({ pathname: '/entite', params: { code } });
 }
 
 export function openWeek(codent: string) {

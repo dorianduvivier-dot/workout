@@ -39,6 +39,30 @@ apparaît donc dans l'app au plus tard 10 minutes après (immédiatement après
 un « tirer pour actualiser »). La dernière version reste en mémoire sur le
 téléphone pour un affichage instantané, même hors connexion.
 
+## Version web gratuite (sans App Store)
+
+L'app est aussi publiée gratuitement sur le web, à partager par simple lien :
+
+**https://dorianduvivier-dot.github.io/workout/volley/**
+
+Pour l'installer sur iPhone comme une vraie app : ouvrir le lien dans
+**Safari** → bouton **Partager** → **Sur l'écran d'accueil** → **Ajouter**.
+L'icône Manchette apparaît et l'app s'ouvre en plein écran. Sur Android :
+Chrome → menu **⋮** → **Installer l'application**.
+
+Comment ça marche :
+
+- GitHub Pages publie le dossier `volley/` du dépôt (la version web compilée).
+  L'automatisation **Manchette – version web** la recompile toute seule à
+  chaque modification de l'app.
+- Un navigateur n'a pas le droit de lire directement le site de la FFVB : la
+  version web passe par un petit relais gratuit sur Cloudflare
+  ([`relay/worker.js`](relay/worker.js)), qui n'accepte que l'espace résultats
+  de la FFVB et garde chaque page 2 minutes en cache. Son adresse est dans
+  `.env.production`. L'app iPhone, elle, lit le site directement.
+- Différences avec l'app iPhone : pas de « tirer pour actualiser » (un lien
+  **Actualiser** le remplace), et l'app n'est pas dans l'App Store.
+
 ## Structure du code
 
 ```
@@ -54,6 +78,8 @@ src/
   app/         écrans (Expo Router)
 tests/         tests du lecteur sur de vraies pages FFVB enregistrées
 legal/         page confidentialité + assistance (pour l'App Store)
+relay/         relais Cloudflare de la version web
+public/        icônes et manifeste de la version web
 store/         textes de la fiche App Store et captures
 ```
 

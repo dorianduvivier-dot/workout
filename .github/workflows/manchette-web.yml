@@ -1,0 +1,62 @@
+name: Manchette – version web
+
+# Reconstruit la version web (dossier volley/, publié par GitHub Pages sur
+# https://dorianduvivier-dot.github.io/workout/volley/) quand l'app change.
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'manchette/**'
+      - '!manchette/store/**'
+      - '!manchette/legal/**'
+      - '!manchette/README.md'
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+concurrency:
+  group: manchette-web
+  cancel-in-progress: true
+
+jobs:
+  web:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: manchette/package-lock.json
+
+      - name: Installer
+        working-directory: manchette
+        run: npm ci
+
+      - name: Vérifier
+        working-directory: manchette
+        run: |
+          npm test
+          npx tsc --noEmit
+
+      - name: Compiler la version web
+        working-directory: manchette
+        # L'adresse du relais vient de manchette/.env.production
+        run: |
+          rm -rf ../volley
+          npx expo export --platform web --output-dir ../volley
+
+      - name: Publier si quelque chose a changé
+        run: |
+          git add -A volley
+          if git diff --cached --quiet; then
+            echo "Version web déjà à jour."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Manchette : mise à jour de la version web"
+          git push

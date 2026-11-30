@@ -3,7 +3,7 @@
 // relays them with CORS headers. Only FFVB hosts are relayed.
 //
 //   node scripts/ffvb-proxy.mjs                 → proxy on http://localhost:8787/?url=
-//   node scripts/ffvb-proxy.mjs --static dist   → also serves an exported web build
+//   node scripts/ffvb-proxy.mjs --static site   → also serves a folder like GitHub Pages
 //
 // Then start the web app with EXPO_PUBLIC_FFVB_PROXY="http://localhost:8787/?url=".
 import { createServer } from 'node:http';
@@ -23,15 +23,31 @@ const TYPES = {
   '.ico': 'image/x-icon',
   '.ttf': 'font/ttf',
   '.svg': 'image/svg+xml',
+  '.webmanifest': 'application/manifest+json',
 };
 
+async function isFile(path) {
+  try {
+    return (await stat(path)).isFile();
+  } catch {
+    return false;
+  }
+}
+
+// Same lookup as GitHub Pages: exact file, then ".html", then "index.html".
 async function serveStatic(pathname, res) {
   const safe = normalize(decodeURIComponent(pathname)).replace(/^(\.\.[/\\])+/, '');
-  let file = join(STATIC_DIR, safe);
-  try {
-    if ((await stat(file)).isDirectory()) file = join(file, 'index.html');
-  } catch {
-    file = join(STATIC_DIR, 'index.html'); // single-page app fallback
+  const base = join(STATIC_DIR, safe);
+  let file = null;
+  for (const candidate of [base, `${base}.html`, join(base, 'index.html')]) {
+    if (await isFile(candidate)) {
+      file = candidate;
+      break;
+    }
+  }
+  if (!file) {
+    res.writeHead(404, { 'content-type': 'text/plain; charset=utf-8' }).end('Page introuvable');
+    return;
   }
   const body = await readFile(file);
   res.writeHead(200, { 'content-type': TYPES[extname(file)] ?? 'application/octet-stream' });

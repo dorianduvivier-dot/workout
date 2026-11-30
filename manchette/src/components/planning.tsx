@@ -19,7 +19,7 @@ export function PlanningView({
   build,
 }: {
   heading?: (page: PlanningPage | undefined) => string;
-  build: (weekRef?: string, step?: WeekStep) => Resource<PlanningPage>;
+  build: (weekRef?: string, step?: WeekStep) => Resource<PlanningPage> | null;
 }) {
   const c = useColors();
   const [nav, setNav] = useState<{ weekRef?: string; step?: WeekStep }>({});
@@ -67,7 +67,7 @@ export function PlanningView({
           </Txt>
         </Pressable>
       ) : null}
-      <UpdatedLine at={res.at} loading={res.loading} error={res.error} />
+      <UpdatedLine at={res.at} loading={res.loading} error={res.error} onRefresh={res.refresh} />
 
       {res.loading && !page ? <Loading /> : null}
       {res.error && !page ? <ErrorState message={res.error} onRetry={res.refresh} /> : null}

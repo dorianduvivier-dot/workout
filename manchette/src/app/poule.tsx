@@ -29,7 +29,7 @@ type Params = {
 export default function PouleScreen() {
   const params = useLocalSearchParams<Params>();
   const ref = refFromParams(params);
-  const res = useResource(pouleResource(ref));
+  const res = useResource(ref.codent ? pouleResource(ref) : null);
   const pull = usePullToRefresh(res.refresh);
   const page = res.data;
 
@@ -67,7 +67,7 @@ export default function PouleScreen() {
           {entityLabel(ref.codent)} · Saison {ref.saison}
         </Txt>
       </View>
-      <UpdatedLine at={res.at} loading={res.loading} error={res.error} />
+      <UpdatedLine at={res.at} loading={res.loading} error={res.error} onRefresh={res.refresh} />
 
       {res.loading && !page ? <Loading /> : null}
       {res.error && !page ? <ErrorState message={res.error} onRetry={res.refresh} /> : null}

@@ -63,8 +63,8 @@ function Stat({ label, value, sub }: { label: string; value: string; sub?: strin
 export default function TeamScreen() {
   const params = useLocalSearchParams<Params>();
   const ref = refFromParams(params);
-  const team = params.team;
-  const res = useResource(pouleResource(ref));
+  const team = params.team ?? '';
+  const res = useResource(team && ref.codent ? pouleResource(ref) : null);
   const pull = usePullToRefresh(res.refresh);
   const page = res.data;
   const [tab, setTab] = useState<TeamTab>(params.tab ?? 'apercu');
@@ -98,10 +98,10 @@ export default function TeamScreen() {
           {niceTitle(competition)} · {entityLabel(ref.codent)}
         </Txt>
         <View style={{ flexDirection: 'row' }}>
-          <FollowButton team={followData} />
+          {team ? <FollowButton team={followData} /> : null}
         </View>
       </View>
-      <UpdatedLine at={res.at} loading={res.loading} error={res.error} />
+      <UpdatedLine at={res.at} loading={res.loading} error={res.error} onRefresh={res.refresh} />
 
       {res.loading && !page ? <Loading /> : null}
       {res.error && !page ? <ErrorState message={res.error} onRetry={res.refresh} /> : null}

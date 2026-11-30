@@ -45,7 +45,7 @@ export default function RootLayout() {
           contentStyle: { backgroundColor: c.bg },
         }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: 'Accueil' }} />
-        <Stack.Screen name="entite/[code]" options={{ title: '' }} />
+        <Stack.Screen name="entite" options={{ title: '' }} />
         <Stack.Screen name="poule" options={{ title: '' }} />
         <Stack.Screen name="equipe" options={{ title: '' }} />
         <Stack.Screen name="semaine" options={{ title: 'Programme de la semaine' }} />

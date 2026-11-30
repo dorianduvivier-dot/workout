@@ -56,7 +56,7 @@ export default function HomeScreen() {
       headerRight={<IconButton icon="info" label="À propos" onPress={() => router.push('/a-propos')} />}
       refreshing={refreshing}
       onRefresh={follows.length ? onRefresh : undefined}>
-      {follows.length ? <UpdatedLine at={oldest} loading={anyLoading && !refreshing} error={anyError} /> : null}
+      {follows.length ? <UpdatedLine at={oldest} loading={anyLoading && !refreshing} error={anyError} onRefresh={onRefresh} /> : null}
 
       {loaded && follows.length === 0 ? (
         <Card>

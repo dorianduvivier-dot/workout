@@ -32,9 +32,9 @@ function itemTitle(group: string, item: MenuItem): string {
 
 export default function EntityScreen() {
   const c = useColors();
-  const { code } = useLocalSearchParams<{ code: string }>();
+  const { code = '' } = useLocalSearchParams<{ code?: string }>();
   const entity = entityByCode(code);
-  const res = useResource(entityHomeResource(code));
+  const res = useResource(code ? entityHomeResource(code) : null);
   const pull = usePullToRefresh(res.refresh);
   const home = res.data;
   const comites = entity?.level === 'ligue' ? comitesOf(code) : [];
@@ -43,7 +43,7 @@ export default function EntityScreen() {
   return (
     <Screen {...pull}>
       <Stack.Screen options={{ title }} />
-      <UpdatedLine at={res.at} loading={res.loading} error={res.error} />
+      <UpdatedLine at={res.at} loading={res.loading} error={res.error} onRefresh={res.refresh} />
 
       <ListGroup>
         <ListRow

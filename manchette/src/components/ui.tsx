@@ -411,7 +411,18 @@ export function ErrorState({ message, onRetry }: { message: string; onRetry: () 
 }
 
 /** "Mis à jour il y a 3 min" plus a hint when the last refresh failed. */
-export function UpdatedLine({ at, loading, error }: { at?: number; loading?: boolean; error?: string }) {
+export function UpdatedLine({
+  at,
+  loading,
+  error,
+  onRefresh,
+}: {
+  at?: number;
+  loading?: boolean;
+  error?: string;
+  /** Shown as an "Actualiser" link on the web, where pull-to-refresh does not exist. */
+  onRefresh?: () => void;
+}) {
   const c = useColors();
   if (!at && !loading) return null;
   return (
@@ -421,6 +432,13 @@ export function UpdatedLine({ at, loading, error }: { at?: number; loading?: boo
         {loading && !at ? 'Chargement…' : updatedLabel(at)}
         {error && at ? ' · hors connexion, dernières données affichées' : ''}
       </Txt>
+      {Platform.OS === 'web' && onRefresh && !loading ? (
+        <Pressable onPress={onRefresh} accessibilityRole="button" hitSlop={8}>
+          <Txt variant="caption" tone="link" weight="600">
+            Actualiser
+          </Txt>
+        </Pressable>
+      ) : null}
     </View>
   );
 }

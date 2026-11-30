@@ -27,7 +27,7 @@
       "predictiveBackGestureEnabled": false
     },
     "web": {
-      "output": "single",
+      "output": "static",
       "favicon": "./assets/images/favicon.png",
       "name": "Manchette",
       "backgroundColor": "#F2F4F8"
@@ -50,7 +50,8 @@
     ],
     "experiments": {
       "typedRoutes": false,
-      "reactCompiler": true
+      "reactCompiler": true,
+      "baseUrl": "/workout/volley"
     },
     "description": "Résultats, classements et calendriers du volley-ball français. Suivez vos équipes."
   }
