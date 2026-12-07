@@ -2045,193 +2045,6 @@ COURS.si_c3 = {
   retenir: ["Maria : il manque un objectif complet, un but, l'espace, le temps, les critères et les variables", "ALFAC : natation 6-10 ans, tâches isolées (niveaux 1-5) puis enchaînement et décision", "Scallon 2007 : jugement sur des indicateurs pour décider", "Romainville 2017 : mesurer puis apprécier ; observation → analyse → décision", "Avant (diagnostique), pendant (formative), après (sommative) ; auto- et co-évaluation"]
 };
 
-/* Renforcement musculaire — L2 APAS (nouvelle enseignante) : CM 1, 2 et 3 (PDF envoyés par l'étudiant) */
-const RF_SRC = "Support « Renforcement musculaire — L2 APAS » 2026-2027 (CM 1 à 3), synthétisé et remis en forme.";
-
-CHAPTERS.push(
-  { id: "rf_c1", subj: "apsa", title: "Renfo · CM1 : force, hypertrophie, endurance", parts: 1, src: RF_SRC, files: [],
-    notions: ["Force maximale (1RM), puissance, endurance de force, hypertrophie", "Continuum des répétitions (Campos et al., 2002) et zones de charge NSCA / ACSM", "Débat : charge lourde ou effort proche de l'échec ?", "Adaptations nerveuses (Henneman) puis structurelles", "Variables : volume, fréquence, récupération, tempo, RIR", "Enjeux en APAS : OMS 2 jours par semaine"],
-    cards: [
-      ["Définis la force maximale et la façon de la mesurer en musculation.", "La force la plus élevée que le système neuromusculaire peut produire lors d'une contraction volontaire maximale ; on la mesure par la 1RM, la charge la plus lourde soulevée une seule fois."],
-      ["Qu'est-ce que la puissance ?", "La capacité à produire une force élevée rapidement : puissance = force × vitesse. Elle dépend de la force maximale et du taux de développement de la force."],
-      ["Pourquoi dit-on que l'hypertrophie n'est pas une qualité de performance ?", "C'est une adaptation structurelle : l'augmentation de la section transversale du muscle (taille des fibres), qui augmente le potentiel de force."],
-      ["Donne la zone de travail pour la force maximale.", "≥ 85 % de 1RM, ≤ 6 répétitions, 2 à 6 séries, 2 à 5 min de récupération, intention de vitesse maximale."],
-      ["Donne la zone de travail pour l'hypertrophie.", "65 à 85 % de 1RM, 6 à 12 répétitions, 3 à 6 séries, 1 à 3 min de récupération, exécution contrôlée (0,5 à 8 s par répétition)."],
-      ["Donne la zone de travail pour l'endurance de force.", "≤ 65 % de 1RM, ≥ 12 répétitions, 2 à 3 séries, ≤ 30 s de récupération, vitesse modérée."],
-      ["Quelles sont les 4 adaptations nerveuses des premières semaines ?", "Le recrutement de plus d'unités motrices, une fréquence de décharge plus élevée, la synchronisation des unités motrices, une meilleure coordination intermusculaire (moins de co-contraction des antagonistes)."],
-      ["Quels sont les 3 stimuli de l'hypertrophie selon Schoenfeld (2010) ?", "La tension mécanique (stimulus principal), le stress métabolique et les dommages musculaires (rôle secondaire)."],
-      ["Qu'est-ce que les RIR et pourquoi sont-ils utiles en APAS ?", "Les répétitions en réserve : « combien de répétitions aurais-tu encore pu faire ? ». On pilote l'effort sans tester la 1RM (Helms et al., 2016)."],
-      ["Comment choisir la charge pour une personne âgée fragile ou ostéoporotique ?", "Commencer léger pour apprendre et rassurer, puis progresser vers 70-85 % de 1RM sous supervision, s'arrêter 1 à 3 répétitions avant l'échec, travailler aussi la vitesse de montée : la bonne charge est la plus efficace tolérée en sécurité."],
-      { t: "qcm", q: "Dans l'étude de Campos et al. (2002), quel groupe a le plus progressé en endurance ?", o: ["3-5 RM", "9-11 RM", "20-28 RM", "Aucune différence"], a: 2, e: "Les gains de force maximale étaient, eux, décroissants du groupe 3-5 RM au groupe 20-28 RM." },
-      { t: "qcm", q: "D'où viennent surtout les gains de force des 4 à 8 premières semaines ?", o: ["De l'hypertrophie", "D'adaptations nerveuses", "De la densité mitochondriale", "De la souplesse"], a: 1, e: "Sale (1988), Folland et Williams (2007) : l'hypertrophie prend le relais vers 6 à 8 semaines." },
-      { t: "qcm", q: "Selon le principe de Henneman, quelles unités motrices sont recrutées en premier ?", o: ["Les grosses, fibres rapides (type II)", "Les petites, fibres lentes (type I)", "Toutes en même temps", "Les antagonistes"], a: 1, e: "Les grosses unités motrices ne sont recrutées que si la force demandée ou la fatigue augmente." },
-      { t: "qcm", q: "Quel est le stimulus principal de l'hypertrophie ?", o: ["Les dommages musculaires", "La tension mécanique", "La congestion", "La fréquence cardiaque"], a: 1, e: "Le stress métabolique compte aussi ; le rôle des dommages est jugé secondaire." },
-      { t: "qcm", q: "Quelle récupération entre séries pour la force maximale ?", o: ["≤ 30 s", "1 min", "2 à 5 min", "10 min"], a: 2, e: "≤ 30 s, c'est la zone d'endurance de force." },
-      { t: "qcm", q: "Quelle fréquence donne plus d'hypertrophie (Schoenfeld, Ogborn et Krieger, 2016) ?", o: ["1 fois par semaine", "Au moins 2 fois par semaine par muscle", "Tous les jours obligatoirement", "La fréquence ne compte pas"], a: 1, e: "À volume non égalisé." },
-      { t: "qcm", q: "Quelle durée de répétition est moins efficace pour l'hypertrophie ?", o: ["0,5 s", "2 s", "6 s", "Plus de 10 s"], a: 3, e: "De 0,5 à 8 s, l'hypertrophie est comparable (Schoenfeld, Ogborn et Krieger, 2015)." },
-      { t: "qcm", q: "L'entraînement en endurance de force améliore surtout :", o: ["La section des fibres", "La capillarisation et la densité mitochondriale", "La 1RM", "La souplesse"], a: 1, e: "Aussi les capacités tampons et l'utilisation des substrats énergétiques." },
-      { t: "vf", q: "Les zones force / hypertrophie / endurance sont des frontières étanches.", v: false, e: "Elles se chevauchent : le choix dépend de l'objectif, du public et de la tolérance." },
-      { t: "vf", q: "Des séries légères menées jusqu'à l'échec donnent une hypertrophie similaire aux charges lourdes.", v: true, e: "Méta-analyse de Schoenfeld, Grgic, Ogborn et Krieger (2017), Morton et al. (2016). Mais pour la 1RM, les charges lourdes restent supérieures." },
-      { t: "vf", q: "Avec une personne âgée fragile, il faut aller jusqu'à l'échec à chaque série.", v: false, e: "On s'arrête 1 à 3 répétitions avant : l'échec coûte en inconfort, en durée et en sécurité." },
-      { t: "vf", q: "L'OMS recommande du renforcement musculaire au moins 2 jours par semaine, y compris aux personnes avec une maladie chronique.", v: true, e: "Intensité modérée ou plus, principaux groupes musculaires (Bull et al., 2020)." },
-      { t: "vf", q: "La force est une qualité « mère ».", v: true, e: "L'améliorer améliore en général la puissance et l'endurance de force (Suchomel, Nimphius et Stone, 2016)." }
-    ] },
-  { id: "rf_c2", subj: "apsa", title: "Renfo · CM2 : régimes de contraction", parts: 1, src: RF_SRC, files: [],
-    notions: ["Concentrique, excentrique, isométrique : rapport force musculaire / résistance", "Cycle étirement-détente (pliométrie)", "Relation force-vitesse (Hill, 1938)", "Comparaison des régimes : force, coût, courbatures", "Pourquoi choisir chaque régime, et pour quel public", "Débat concentrique / excentrique, exercice nordique, isométrie et douleur"],
-    cards: [
-      ["Qu'est-ce qui détermine le régime de contraction ?", "Le rapport entre la force produite par le muscle et la résistance externe : force > résistance = concentrique, force < résistance = excentrique, force = résistance = isométrique."],
-      ["Lors de la descente contrôlée d'un curl biceps, quel muscle travaille et comment ?", "Les fléchisseurs du coude, en excentrique : ils freinent en s'allongeant. Le triceps ne travaille pas."],
-      ["Qu'est-ce que le cycle étirement-détente ?", "Une phase excentrique rapide immédiatement suivie d'une phase concentrique (saut, course, rebond) : plus de force et de puissance grâce à l'énergie élastique et au réflexe (Komi, 2000)."],
-      ["Que montre la relation force-vitesse de Hill (1938) ?", "En concentrique, la force diminue quand la vitesse augmente ; en excentrique, la force dépasse la force isométrique maximale et reste élevée quand la vitesse augmente."],
-      ["Pourquoi l'excentrique convient-il aux personnes âgées fragiles ou aux insuffisants cardiaques ?", "Il produit une force élevée pour un faible coût énergétique et cardiovasculaire : charge mécanique importante sans essoufflement (Isner-Horobeti et al., 2013 ; LaStayo et al., 2003)."],
-      ["Quelle précaution avec l'isométrique chez un public cardiovasculaire ?", "Éviter l'apnée (manœuvre de Valsalva) qui fait monter la pression artérielle : respiration continue et intensité modérée."],
-      ["Pourquoi la question « concentrique ou excentrique, lequel est le meilleur ? » est-elle mal posée ?", "La réponse dépend de l'objectif (force concentrique, hypertrophie, prévention), du public, de la tolérance aux courbatures et du matériel : les régimes sont complémentaires."],
-      { t: "qcm", q: "Dans quel régime le muscle produit-il la force la plus élevée ?", o: ["Concentrique", "Excentrique", "Isométrique", "Identique dans les trois"], a: 1, e: "Puis isométrique, puis concentrique." },
-      { t: "qcm", q: "Sur muscle isolé, la force excentrique peut atteindre :", o: ["0,5 fois la force isométrique", "1 fois", "1,5 à 2 fois", "5 fois"], a: 2, e: "Chez l'humain l'écart est plus faible, à cause d'une inhibition nerveuse protectrice." },
-      { t: "qcm", q: "Quel régime provoque le plus de courbatures chez un non habitué ?", o: ["Concentrique", "Excentrique", "Isométrique", "Aucun"], a: 1, e: "Elles diminuent fortement dès la 2e séance (effet de la séance répétée)." },
-      { t: "qcm", q: "Le protocole d'Alfredson et al. (1998) utilise l'excentrique pour :", o: ["La lombalgie", "Le tendon d'Achille", "L'épaule", "L'hypertension"], a: 1, e: "Rééducation des tendinopathies d'Achille." },
-      { t: "qcm", q: "Dans la méta-analyse d'Edwards et al. (2023), quel mode d'exercice baisse le plus la pression artérielle de repos ?", o: ["La course", "Le concentrique lourd", "L'isométrique (chaise contre le mur, handgrip)", "Le HIIT"], a: 2, e: "Intérêt dans l'hypertension, en évitant le blocage respiratoire." },
-      { t: "qcm", q: "Pour se lever d'une chaise ou monter des escaliers, quel régime est le plus spécifique ?", o: ["Concentrique", "Excentrique", "Isométrique", "Pliométrique"], a: 0, e: "Les tâches d'accélération (se lever, monter, pousser, sauter) sont concentriques (Roig et al., 2009)." },
-      { t: "qcm", q: "Descendre des escaliers ou s'asseoir lentement sollicite surtout :", o: ["Le concentrique", "L'excentrique", "L'isométrique", "Aucune contraction"], a: 1, e: "C'est du contrôle du freinage." },
-      { t: "qcm", q: "Les mécanismes de la force excentrique élevée sont surtout :", o: ["Métaboliques", "Mécaniques (ponts actine-myosine, titine)", "Hormonaux", "Psychologiques"], a: 1, e: "Herzog (2014)." },
-      { t: "qcm", q: "Qui juge l'effet de l'exercice nordique « non concluant » ?", o: ["van Dyk, Behan et Whiteley (2019)", "Impellizzeri, McCall et van Smeden (2021)", "van der Horst et al. (2015)", "Hill (1938)"], a: 1, e: "van Dyk et al. concluaient à une division par 2 des lésions des ischio-jambiers ; la ré-analyse pointe le faible nombre d'études et leurs biais." },
-      { t: "vf", q: "Lors du retour d'un exercice contre la gravité, c'est l'antagoniste qui travaille.", v: false, e: "C'est le même muscle, en excentrique." },
-      { t: "vf", q: "À force égale, l'excentrique coûte plusieurs fois moins d'oxygène que le concentrique.", v: true, e: "Faible coût énergétique et cardiovasculaire." },
-      { t: "vf", q: "Les gains de force en isométrique sont spécifiques à l'angle travaillé.", v: true, e: "Le transfert est meilleur en position muscle allongé (Oranchuk et al., 2019 ; Lum et Barbosa, 2019)." },
-      { t: "vf", q: "Selon Franchi et al. (2014), concentrique et excentrique font grossir le muscle par les mêmes voies.", v: false, e: "Par des voies différentes (pennation vs longueur des faisceaux) : ils sont complémentaires." },
-      { t: "vf", q: "L'effet antalgique immédiat de l'isométrie sur la douleur tendineuse (Rio et al., 2015) a été retrouvé par Holden et al. (2020).", v: false, e: "Holden et al. ne l'ont pas retrouvé sur un échantillon plus large : résultat discuté." }
-    ] },
-  { id: "rf_c3", subj: "apsa", title: "Renfo · CM3 : anatomie fonctionnelle appliquée", parts: 1, src: RF_SRC, files: [],
-    notions: ["Plans, axes et mouvements articulaires", "Rôles : agoniste, antagoniste, synergiste, stabilisateur", "Méthode d'analyse en 5 étapes et règle d'or", "Analyses : squat, pompe, curl, tirage vertical", "4 exercices par groupe musculaire (chaîne, régime, niveau)", "Pièges fréquents"],
-    cards: [
-      ["Quels mouvements se font dans le plan sagittal ?", "Flexion / extension (hanche, genou, coude, rachis), flexion dorsale / plantaire, antépulsion / rétropulsion de l'épaule, antéversion / rétroversion du bassin. Axe transversal."],
-      ["Quels mouvements se font dans le plan frontal ?", "Abduction / adduction, inclinaison latérale du rachis, élévation / abaissement de la scapula. Axe sagittal."],
-      ["Quels mouvements se font dans le plan transversal ?", "Rotations médiale / latérale, rotation du tronc, abduction / adduction horizontales de l'épaule, pronation / supination. Axe longitudinal."],
-      ["Quelles sont les 5 étapes de l'analyse d'un exercice ?", "1) Découper en phases ; 2) nommer le mouvement de chaque articulation ; 3) identifier la résistance et sa direction ; 4) trouver le muscle qui s'y oppose et son régime ; 5) repérer les stabilisateurs."],
-      ["Énonce la règle d'or de l'étape 4.", "Le muscle qui travaille est celui qui s'oppose à la résistance : il travaille en concentrique si le segment va contre la résistance, en excentrique s'il va dans son sens, en isométrique s'il n'y a pas de mouvement."],
-      ["Analyse la descente du squat au genou.", "La gravité fléchit le genou : le quadriceps freine en excentrique (ce ne sont pas les ischio-jambiers)."],
-      ["Au tirage vertical, quand la barre descend vers la poitrine, que fait le grand dorsal ?", "Il travaille en concentrique (adduction de l'épaule) contre le câble qui tire vers le haut ; quand la barre remonte, il travaille en excentrique."],
-      ["Pourquoi une rotation du tronc assis sans charge fait-elle travailler deux muscles opposés en concentrique ?", "Dans un plan horizontal, la gravité n'offre presque pas de résistance : l'aller et le retour sont deux concentriques de muscles opposés."],
-      ["Comment proposer 4 exercices différents pour un même groupe musculaire ?", "En variant la chaîne (ouverte / fermée), le matériel, le régime dominant, la position du muscle (court / allongé) et le niveau."],
-      ["Analyse le pont fessier (proposition).", "Montée : extension de hanche, grand fessier en concentrique (ischio-jambiers synergistes) ; maintien en isométrique ; descente : grand fessier en excentrique ; tronc gainé ; chaîne fermée (pieds au sol)."],
-      { t: "qcm", q: "Un muscle qui immobilise un segment pour offrir un point fixe est :", o: ["Agoniste", "Antagoniste", "Synergiste", "Stabilisateur (fixateur)"], a: 3, e: "Il travaille le plus souvent en isométrique." },
-      { t: "qcm", q: "Dans la pompe, le triceps brachial travaille :", o: ["En isométrique tout le temps", "En excentrique à la descente, concentrique à la remontée", "Seulement à la descente", "Il ne travaille pas"], a: 1, e: "Avec le grand pectoral et le deltoïde antérieur ; le tronc est gainé en isométrique." },
-      { t: "qcm", q: "Pendant le squat, les érecteurs du rachis et la sangle abdominale travaillent :", o: ["En concentrique", "En excentrique", "En isométrique (stabilisateurs)", "Pas du tout"], a: 2, e: "Le rachis reste neutre." },
-      { t: "qcm", q: "Quel exercice est le seul où le droit fémoral travaille hanche fléchie ?", o: ["Squat", "Fente", "Leg extension", "Chaise contre le mur"], a: 2, e: "Chaîne ouverte mono-articulaire ; utile en cas d'amyotrophie après chirurgie." },
-      { t: "qcm", q: "Pourquoi le leg curl assis donne-t-il plus d'hypertrophie des ischio-jambiers que couché ?", o: ["La charge est plus lourde", "Hanche fléchie : ischios en position allongée", "Il est en chaîne fermée", "Il est plus rapide"], a: 1, e: "Maeo et al. (2021)." },
-      { t: "qcm", q: "Extension des mollets assis, genoux fléchis : quel muscle travaille surtout ?", o: ["Les gastrocnémiens", "Le soléaire", "Le tibial antérieur", "Les ischio-jambiers"], a: 1, e: "Insuffisance active des gastrocnémiens (bi-articulaires) quand le genou est fléchi." },
-      { t: "qcm", q: "La planche ventrale est un exercice :", o: ["Anti-rotation", "Anti-inclinaison", "Anti-extension", "De flexion du rachis"], a: 2, e: "Gainage latéral = anti-inclinaison ; Pallof press = anti-rotation." },
-      { t: "qcm", q: "Pour le chef long du triceps, quel exercice donne nettement plus d'hypertrophie ?", o: ["Extension bras le long du corps", "Extension nuque (bras au-dessus de la tête)", "Pompes larges", "Curl marteau"], a: 1, e: "Chef long allongé (Maeo et al., 2023)." },
-      { t: "qcm", q: "L'adduction de Copenhague cible :", o: ["Le moyen fessier", "Les adducteurs", "Les ischio-jambiers", "Le grand dorsal"], a: 1, e: "Programme qui réduit les problèmes à l'aine chez les footballeurs (Harøy et al., 2019)." },
-      { t: "qcm", q: "Le curl marteau (prise neutre) met l'accent sur :", o: ["Le chef long du biceps", "Le brachio-radial et le brachial", "Le triceps", "Le deltoïde"], a: 1, e: "Le biceps est en position de force maximale en supination." },
-      { t: "vf", q: "Une activation EMG plus élevée prédit forcément plus d'hypertrophie.", v: false, e: "Vigotsky et al. (2018) : attention à l'interprétation de l'EMG (ex. hip thrust vs squat, Contreras et al., 2015)." },
-      { t: "vf", q: "Au curl biceps, le deltoïde antérieur et les fléchisseurs du poignet travaillent en isométrique.", v: true, e: "L'épaule et le poignet restent immobiles." },
-      { t: "vf", q: "Le squat est un exercice en chaîne cinétique fermée.", v: true, e: "Les pieds sont fixés au sol." },
-      { t: "vf", q: "L'élévation latérale d'haltères isole surtout le faisceau moyen du deltoïde.", v: true, e: "Chaîne ouverte mono-articulaire, charges légères." }
-    ] }
-);
-
-/* ---------- Cours au propre ---------- */
-COURS.rf_c1 = {
-  hook: "« Se renforcer », ça veut dire quoi ? Plus fort, plus gros ou plus endurant ? Chaque objectif a **sa zone de charge**, et chaque public **sa progression**.",
-  sections: [
-    { t: "Les 4 qualités musculaires", b: [
-      ["tab", ["Qualité", "Définition", "Exemple"], [["**Force maximale**", "Force la plus élevée produite lors d'une contraction volontaire maximale ; mesurée par la **1RM** (charge soulevée une seule fois)", "Soulever une valise lourde"], ["**Puissance**", "Produire une force élevée **rapidement** : puissance = force × vitesse ; dépend de la force max et du taux de développement de la force", "Se rattraper d'un déséquilibre, sauter, sprinter"], ["**Endurance de force**", "Maintenir ou répéter une force sous-maximale **le plus longtemps possible** en résistant à la fatigue", "Porter des courses, jardiner, tenir une posture"], ["**Hypertrophie**", "Pas une qualité de performance : **adaptation structurelle** (↑ section transversale des fibres) qui augmente le potentiel de force", "Lutter contre la sarcopénie, après immobilisation ou chimio"]]],
-      ["key", "La **force est une qualité « mère »** : l'améliorer améliore en général la puissance et l'endurance de force, et réduit le risque de blessure (Suchomel, Nimphius et Stone, 2016)."]
-    ]},
-    { t: "Le continuum des répétitions", b: [
-      ["p", "**Campos et al. (2002)** : 3 groupes à **3-5 RM, 9-11 RM et 20-28 RM** → gains de force maximale décroissants ; le groupe **20-28 RM** progresse le plus en **endurance**."],
-      ["tab", ["Objectif", "Charge", "Répétitions", "Séries", "Récupération", "Vitesse"], [["**Force maximale**", "≥ 85 % 1RM", "≤ 6", "2-6", "2-5 min", "Intention maximale"], ["**Puissance**", "0-60 % (balistique) ou 75-90 % (olympique)", "1-5", "3-5", "2-5 min", "Explosive"], ["**Hypertrophie**", "65-85 % 1RM", "6-12", "3-6", "1-3 min", "Contrôlée (0,5 à 8 s)"], ["**Endurance de force**", "≤ 65 % 1RM", "≥ 12", "2-3", "≤ 30 s", "Modérée"]]],
-      ["warn", "Les zones **se chevauchent** : ce ne sont pas des frontières étanches (NSCA : Haff et Triplett, 2016 ; ACSM, 2009). En APAS, on part en général de la zone d'**endurance de force** avant de progresser."]
-    ]},
-    { t: "Débat : faut-il soulever lourd pour grossir ?", b: [
-      ["cmp", [["« Oui, la charge compte »", ["ACSM (2009) : **67-85 % 1RM** pour l'hypertrophie", "Pour la **1RM**, les charges > 60 % restent supérieures (Schoenfeld, Grgic, Ogborn et Krieger, 2017)", "Principe de **spécificité**"]], ["« Non, c'est l'effort qui compte »", ["**Hypertrophie similaire** charges lourdes vs légères (≤ 60 %) si les séries vont **jusqu'à l'échec** (même méta-analyse)", "Morton et al. (2016) : même résultat chez des entraînés (8-12 vs 20-25 RM)", "Près de l'échec, **toutes les unités motrices** sont recrutées (Henneman)"]]]],
-      ["steps", ["Charges **légères au départ** : apprendre le geste, rassurer, habituer les tissus", "Elles **ne suffisent pas** à long terme : la force et l'os ont besoin de charges élevées", "Progresser vers **70-85 % 1RM**, graduellement et sous supervision", "**Pas besoin de l'échec** : s'arrêter 1 à 3 répétitions avant", "Travailler aussi la **vitesse de montée** (se lever vite d'une chaise) contre les chutes"]],
-      ["key", "Pour une personne âgée fragile ou ostéoporotique : la bonne charge est **la plus efficace qu'elle tolère en sécurité**, et elle évolue au fil du programme. Une série légère à l'échec coûte : inconfort, durée, moins de sécurité (apnée, équilibre, technique)."]
-    ]},
-    { t: "Les adaptations nerveuses", b: [
-      ["p", "Pendant les **4 à 8 premières semaines**, on devient plus fort **sans grossir** : le cerveau commande mieux les muscles (Sale, 1988 ; Folland et Williams, 2007). Unité motrice = un motoneurone + les fibres qu'il commande. Image : le muscle est une équipe de **rameurs**, le cerveau est le **barreur**."],
-      ["grid", [["1. Recrutement", "Plus d'unités motrices actives. **Principe de Henneman (1957)** : petites UM (fibres lentes, type I) d'abord, grosses (type II) seulement si l'effort est lourd ou la fatigue s'installe"], ["2. Fréquence de décharge", "Les motoneurones envoient des influx **plus rapprochés** (codage temporel)"], ["3. Synchronisation", "Les unités motrices se contractent **en même temps** : les forces s'additionnent"], ["4. Coordination intermusculaire", "Agonistes mieux activés, **moins de co-contraction des antagonistes** (fini le « frein à main »), meilleure technique"]]],
-      ["key", "Conséquence : **la force est spécifique**. S'entraîner au squat rend surtout fort au squat. Et il faut une charge lourde (ou une série proche de l'échec) pour faire travailler les grosses fibres."]
-    ]},
-    { t: "Hypertrophie et endurance", b: [
-      ["grid", [["Tension mécanique", "**Stimulus principal** de l'hypertrophie (Schoenfeld, 2010)"], ["Stress métabolique", "Accumulation de métabolites, « congestion »"], ["Dommages musculaires", "Rôle aujourd'hui jugé **secondaire**"]]],
-      ["p", "L'hypertrophie = surtout **↑ diamètre des fibres** par ajout de myofibrilles **en parallèle**, visible après quelques semaines ; l'architecture change aussi (longueur des faisceaux). Elle prend le relais des facteurs nerveux vers **6 à 8 semaines** (Sale, 1988)."],
-      ["p", "**Endurance de force** (charges légères, répétitions nombreuses) : ↑ **capillarisation**, **densité mitochondriale**, capacités **tampons**, utilisation des substrats (Campos et al., 2002)."]
-    ]},
-    { t: "Les variables de programmation", b: [
-      ["tab", ["Variable", "Ce que l'on sait", "Référence"], [["**Volume**", "Dose-réponse : plus de séries par semaine et par muscle = plus d'hypertrophie (au moins jusqu'à ≈ 10 séries/semaine)", "Schoenfeld, Ogborn et Krieger (2017)"], ["**Fréquence**", "**≥ 2 fois par semaine** par muscle > 1 fois (volume non égalisé)", "Schoenfeld, Ogborn et Krieger (2016)"], ["**Récupération**", "≈ **3 min** > 1 min chez les entraînés (on garde le volume)", "Schoenfeld et al. (2016) ; de Salles et al. (2009)"], ["**Tempo**", "**0,5 à 8 s** par répétition : hypertrophie comparable ; > 10 s moins efficace", "Schoenfeld, Ogborn et Krieger (2015)"], ["**Intensité de l'effort**", "Piloter par les **RIR** (répétitions en réserve) quand on ne peut pas tester la 1RM", "Helms et al. (2016)"]]]
-    ]},
-    { t: "Enjeux en APAS", b: [
-      ["stats", [["2 j/sem", "de renforcement au minimum pour les adultes, maladie chronique ou handicap compris (OMS, Bull et al., 2020)"], ["≥ modérée", "intensité, sur les principaux groupes musculaires"], ["NSCA", "renfo progressif et encadré, même intense, chez la personne âgée (Fragala et al., 2019)"], ["HAS 2022", "référentiels de prescription d'AP par pathologie"]]],
-      ["p", "Bénéfices (Westcott, 2012) : composition corporelle, **glycémie**, **pression artérielle**, **densité osseuse**, douleur lombaire, santé mentale."]
-    ]}
-  ],
-  retenir: ["Force = lourd (≥ 85 %), ≤ 6 reps, 2-5 min ; gains d'abord nerveux", "Hypertrophie = 65-85 %, 6-12 reps, 1-3 min ; possible avec du léger si proche de l'échec ; le volume compte", "Endurance de force = ≤ 65 %, ≥ 12 reps, ≤ 30 s", "Henneman : petites UM (type I) d'abord, grosses (type II) ensuite", "Schoenfeld 2010 : tension mécanique (principal), stress métabolique, dommages (secondaire)", "OMS : renforcement ≥ 2 jours par semaine ; en APAS, progresser vers 70-85 % sans aller à l'échec"]
-};
-
-COURS.rf_c2 = {
-  hook: "Monter, descendre, tenir : le même muscle peut **accélérer, freiner ou stabiliser**. Savoir dire « je fais de l'excentrique **parce que**… » est la compétence attendue.",
-  sections: [
-    { t: "Les 3 régimes", b: [
-      ["p", "Un muscle qui se contracte tend **toujours** à rapprocher ses insertions. Le régime dépend du **rapport entre la force du muscle et la résistance externe** (gravité, charge, élastique, poulie, partenaire)."],
-      ["tab", ["Régime", "Ce qui se passe", "Rapport de forces", "Exemple : curl biceps"], [["**Concentrique**", "Le muscle **se raccourcit** : travail moteur (positif)", "Force > résistance", "On **monte** l'haltère"], ["**Excentrique**", "Le muscle **s'allonge en freinant** : travail résistant (négatif)", "Force < résistance", "On **redescend lentement** : ce sont **toujours les fléchisseurs** du coude"], ["**Isométrique**", "Force **sans mouvement** articulaire", "Force = résistance", "On **maintient** le coude à 90°"]]],
-      ["defs", [["Pliométrie (cycle étirement-détente)", "Excentrique **rapide** immédiatement suivi d'un concentrique (saut, course, rebond) : plus de force et de puissance grâce à l'**énergie élastique** et à la **potentialisation réflexe** (Komi, 2000)"]]]
-    ]},
-    { t: "La relation force-vitesse", b: [
-      ["steps", ["**Concentrique** : plus la vitesse de raccourcissement ↑, plus la force ↓ (Hill, 1938)", "**Isométrique** : la référence (vitesse nulle)", "**Excentrique** : la force **dépasse** la force isométrique et reste élevée quand la vitesse ↑"]],
-      ["p", "Sur muscle isolé, l'excentrique atteint **1,5 à 2 fois** la force isométrique ; chez l'humain l'écart est plus faible (**inhibition nerveuse protectrice**). Mécanismes surtout **mécaniques** : ponts actine-myosine, **titine** (Herzog, 2014)."]
-    ]},
-    { t: "Comparer les régimes", b: [
-      ["tab", ["Critère", "Concentrique", "Excentrique", "Isométrique"], [["Force maximale", "La plus faible", "**La plus élevée**", "Intermédiaire"], ["Coût énergétique et cardiovasculaire (à force égale)", "Élevé", "**Faible** (plusieurs fois moins d'O2)", "Modéré, mais ↑ pression artérielle si intense et prolongé"], ["Courbatures (DOMS)", "Faibles", "**Importantes** si non habitué, ↓ dès la 2e séance", "Faibles"]]],
-      ["p", "Références : Isner-Horobeti et al. (2013), Hody et al. (2019), Proske et Morgan (2001), McHugh (2003), Franchi et al. (2014), Oranchuk et al. (2019)."]
-    ]},
-    { t: "Pourquoi choisir tel régime ?", b: [
-      ["tab", ["Régime", "Arguments", "Pour qui / quoi"], [["**Concentrique**", "Spécificité : se lever, monter, pousser, sauter sont concentriques (Roig et al., 2009) ; peu de courbatures ; puissance ; facile à enseigner", "Assis-debout, escaliers, reprise d'activité, déconditionnés, prévention des chutes, novices"], ["**Excentrique**", "Force élevée pour un **faible coût** cardiorespiratoire ; prévention des blessures ; tendinopathies ; contrôle du freinage ; gains ≥ concentrique", "Personnes âgées fragiles (LaStayo et al., 2003 : force ↑, chutes ↓), insuffisance cardiaque, BPCO ; **exercice nordique** (van der Horst et al., 2015) ; **Alfredson** (tendon d'Achille, 1998) ; descendre des escaliers"], ["**Isométrique**", "Sécurité (on choisit l'angle) ; gainage ; **↓ pression artérielle de repos** (Edwards et al., 2023 : chaise contre le mur, handgrip) ; effet antalgique possible (Rio et al., 2015)", "Post-opératoire, arthrose, articulation douloureuse, hypertension, gainage, Pilates, tendinopathie rotulienne"]]],
-      ["warn", "**Excentrique** : courbatures et dommages au début → **progressivité indispensable**. **Isométrique** : gains **spécifiques à l'angle** (mieux en position muscle allongé) et risque d'**apnée (Valsalva)** → respiration continue chez les publics cardiovasculaires."]
-    ]},
-    { t: "Le débat : concentrique ou excentrique ?", b: [
-      ["cmp", [["En faveur de l'excentrique", ["**Roig et al. (2009)**, méta-analyse : plus de force totale et de masse, surtout à haute intensité", "**Higbie et al. (1996)** : plus d'hypertrophie du quadriceps", "**Schoenfeld et al. (2017)** : léger avantage (≈ +10 % vs +6,8 %)", "**Douglas et al. (2017)** : adaptations spécifiques (longueur des faisceaux, freinage)"]], ["Nuances / pour le concentrique", ["**Blazevich et al. (2007)** : à volume égal, même hypertrophie", "**Roig et al. (2009)** : la force **concentrique** progresse plus avec du concentrique (spécificité)", "**Franchi et al. (2014)** : voies différentes (pennation vs longueur des faisceaux) → **complémentaires**", "**Hody et al. (2019)** : les courbatures peuvent réduire l'adhésion"]]]],
-      ["cmp", [["Exercice nordique", ["**van Dyk, Behan et Whiteley (2019)** : lésions des ischio-jambiers **÷ 2**", "**Impellizzeri, McCall et van Smeden (2021)** : effet **non concluant** (peu d'études, biais)"]], ["Isométrie et douleur tendineuse", ["**Rio et al. (2015)** : effet antalgique immédiat", "**Holden et al. (2020)** : **non retrouvé** sur un échantillon plus large"]]]],
-      ["key", "« Lequel est le meilleur ? » est une question **mal posée** : la réponse dépend de l'**objectif**, du **public**, de la **tolérance** (courbatures) et du **matériel**."]
-    ]}
-  ],
-  retenir: ["Concentrique = raccourcit (accélère) ; excentrique = s'allonge en freinant ; isométrique = force sans mouvement", "Retour contre la gravité = même muscle en excentrique, pas l'antagoniste", "Force : EXC > ISO > CON (Hill, 1938) ; excentrique = peu coûteux mais courbatures au début", "Isométrique : sécurité, gainage, ↓ pression artérielle, gains spécifiques à l'angle, attention à l'apnée", "Les régimes sont complémentaires : on justifie par l'objectif et le public"]
-};
-
-COURS.rf_c3 = {
-  hook: "Devant n'importe quel exercice, tu dois pouvoir dire : « ce muscle travaille en **concentrique / excentrique / isométrique** ». Une méthode en 5 étapes suffit.",
-  sections: [
-    { t: "Plans, axes, mouvements", b: [
-      ["tab", ["Plan", "Axe", "Mouvements"], [["**Sagittal**", "Transversal (gauche-droite)", "Flexion / extension ; flexion dorsale / plantaire ; antépulsion / rétropulsion (épaule) ; antéversion / rétroversion (bassin)"], ["**Frontal**", "Sagittal (avant-arrière)", "Abduction / adduction ; inclinaison latérale du rachis ; élévation / abaissement de la scapula"], ["**Transversal**", "Longitudinal (vertical)", "Rotations médiale / latérale ; rotation du tronc ; abduction / adduction horizontales ; pronation / supination"]]],
-      ["defs", [["Agoniste", "Produit le mouvement **ou le freine**"], ["Antagoniste", "Action opposée ; se relâche ou co-contracte pour stabiliser"], ["Synergiste", "Aide l'agoniste ou neutralise une action parasite"], ["Stabilisateur (fixateur)", "Immobilise un segment pour offrir un point fixe, souvent en **isométrique**"]]]
-    ]},
-    { t: "La méthode en 5 étapes", b: [
-      ["steps", ["Découper en **phases** (aller, retour, maintien)", "Nommer le **mouvement** de chaque articulation", "Identifier la **résistance** et sa direction (gravité, poulie, élastique…)", "Trouver le **muscle qui s'oppose** à la résistance, puis son **régime**", "Repérer les **stabilisateurs** (souvent isométriques)"]],
-      ["key", "**Règle d'or** : le muscle qui travaille est celui qui **s'oppose à la résistance**. Segment **contre** la résistance (on monte) → **concentrique** ; segment **dans le sens** de la résistance (on freine) → **le même muscle en excentrique** ; pas de mouvement → **isométrique**."],
-      ["warn", "« En descendant en squat, les ischios fléchissent le genou » : **faux**, c'est la gravité ; le **quadriceps freine en excentrique**. « La résistance, c'est toujours la gravité » : **faux**, à la poulie elle suit le câble (au tirage vertical, le grand dorsal est **concentrique quand la barre descend**). Dans un plan horizontal sans charge (rotation du tronc assis), aller et retour = **deux concentriques de muscles opposés**."]
-    ]},
-    { t: "Exercices analysés", b: [
-      ["tab", ["Squat", "Descente", "Remontée", "Muscles et régime"], [["Genou", "Flexion (gravité)", "Extension", "Quadriceps : **EXC** puis **CON**"], ["Hanche", "Flexion", "Extension", "Grand fessier, grand adducteur : EXC · CON ; ischios synergistes"], ["Cheville", "Flexion dorsale", "Flexion plantaire", "Soléaire : EXC · CON"], ["Tronc", "Rachis neutre", "Rachis neutre", "Érecteurs, sangle abdominale : **ISO**"]]],
-      ["tab", ["Pompe", "Descente", "Remontée", "Muscles et régime"], [["Épaule", "Abduction horizontale / extension", "Adduction horizontale / flexion", "Grand pectoral, deltoïde antérieur : EXC · CON"], ["Coude", "Flexion", "Extension", "Triceps : EXC · CON"], ["Scapula", "Rétraction", "Protraction", "Dentelé antérieur : EXC · CON + stabilisation"], ["Tronc / hanche", "Planche gainée", "Planche gainée", "Abdominaux, fessiers : **ISO**"]]],
-      ["tab", ["Exercice", "Phase", "Muscles et régime"], [["Curl biceps", "Montée", "Biceps, brachial, brachio-radial : **CON**"], ["Curl biceps", "Descente contrôlée", "Les **mêmes** fléchisseurs : **EXC** (le triceps ne travaille pas)"], ["Curl biceps", "Tout l'exercice", "Deltoïde antérieur, fléchisseurs du poignet : ISO"], ["Tirage vertical", "La barre descend", "Grand dorsal, grand rond, rhomboïdes, biceps : **CON** (contre le câble)"], ["Tirage vertical", "La barre remonte", "Les mêmes : **EXC**"]]],
-      ["p", "Squat et pompe : **chaîne fermée** (appuis fixes). Biomécanique du squat : Escamilla (2001)."]
-    ]},
-    { t: "4 exercices par groupe : membres inférieurs", b: [
-      ["tab", ["Groupe (fonction)", "4 exercices", "À savoir"], [["**Quadriceps** (extension du genou)", "Squat (CCF poly-art.) · fente avant (CCF unilatéral) · leg extension (CCO mono-art.) · chaise contre le mur (CCF ISO)", "Leg extension : seul exercice où le droit fémoral travaille hanche fléchie"], ["**Ischio-jambiers** (extension de hanche + flexion du genou)", "Leg curl assis (CCO) · soulevé de terre roumain (CCF) · exercice nordique (CCF EXC) · pont avec glissé de talons (CCF)", "Leg curl **assis** > couché : ischios allongés (Maeo et al., 2021)"], ["**Grand fessier** (extension, rotation latérale de hanche)", "Hip thrust (CCF) · squat profond (CCF) · split squat bulgare (CCF unilat.) · extension de hanche en quadrupédie (CCO)", "Hip thrust : EMG > squat (Contreras et al., 2015), mais EMG ≠ hypertrophie (Vigotsky et al., 2018)"], ["**Moyen fessier** (abduction, stabilité du bassin)", "Abduction couché sur le côté (CCO) · marche latérale élastique (CCF) · équilibre unipodal / step-down (CCF ISO) · abduction poulie (CCO)", "Rôle anti-bascule du bassin : prévention des chutes"], ["**Adducteurs**", "Adduction de Copenhague (CCF) · squat sumo (CCF) · adduction couché (CCO) · serrage d'un ballon (ISO)", "Copenhague : moins de problèmes à l'aine (Harøy et al., 2019)"], ["**Triceps sural** (flexion plantaire)", "Mollets debout genoux tendus (CCF) · mollets assis genoux fléchis (CCF) · excentrique sur marche (CCF EXC) · corde à sauter (pliométrie)", "Genoux fléchis → **soléaire** (insuffisance active des gastrocnémiens) ; Alfredson (1998)"]]]
-    ]},
-    { t: "4 exercices par groupe : haut du corps et tronc", b: [
-      ["tab", ["Groupe (fonction)", "4 exercices", "À savoir"], [["**Grand pectoral** (adduction horizontale)", "Pompes (CCF) · développé couché (CCO) · écarté haltères/poulie (CCO mono-art.) · développé incliné (CCO)", "Incliné : faisceau claviculaire"], ["**Grand dorsal** (extension, adduction)", "Tractions (CCF) · tirage vertical (CCO) · rowing un bras (CCO) · pull-over poulie bras tendus (CCO mono-art.)", "Pull-over : extension d'épaule sans les fléchisseurs du coude"], ["**Trapèze moyen/inf., rhomboïdes** (scapula)", "Tirage horizontal (CCO) · oiseau (CCO) · face pull élastique (CCO) · Y-T-W allongé (CCO ISO)", "Y-T-W ≈ swan dive du Pilates"], ["**Deltoïde**", "Développé militaire (CCO poly-art.) · élévations latérales (faisceau moyen) · élévations frontales (antérieur) · pompes « pike » (CCF)", "Élévations latérales : charges légères"], ["**Fléchisseurs du coude**", "Curl supination (CCO) · curl marteau (CCO) · curl incliné (CCO) · tractions supination (CCF)", "Marteau : brachio-radial et brachial ; incliné : chef long allongé"], ["**Triceps brachial** (extension du coude)", "Extension nuque (CCO) · pushdown poulie (CCO) · dips sur banc (CCF) · pompes mains serrées (CCF)", "Extension nuque : chef long allongé → bien plus d'hypertrophie (Maeo et al., 2023)"], ["**Sangle abdominale**", "Crunch (CON · EXC) · planche (ISO **anti-extension**) · gainage latéral (ISO **anti-inclinaison**) · Pallof press (ISO **anti-rotation**)", "Transverse mobilisé par l'expiration active"], ["**Érecteurs, multifides**", "Extension au banc à 45° · bird-dog (ISO) · soulevé de terre (ISO du rachis) · superman (CON · EXC)", "Bird-dog = swimming du Pilates ; superman = swan dive"]]],
-      ["key", "Pour 4 exercices **vraiment différents** : varie la **chaîne** (ouverte / fermée), le **matériel**, le **régime** dominant, la **position du muscle** (court / allongé) et le **niveau**."]
-    ]},
-    { t: "Entraîne-toi : 4 analyses", b: [
-      ["p", "Exercice du cours en binômes. Le corrigé officiel est en fin de document (non envoyé) : voici une **proposition** à vérifier."],
-      ["tab", ["Exercice", "Phase active", "Muscle et régime", "Stabilisateurs / chaîne"], [["**Fente avant**", "Descente / remontée", "Quadriceps et grand fessier de la jambe avant : EXC puis CON", "Tronc ISO, moyen fessier (bassin) · **CCF**"], ["**Élévation latérale**", "Montée / descente", "Deltoïde moyen : CON puis EXC (abduction contre la gravité)", "Trapèze, stabilisateurs de la scapula ISO · **CCO**"], ["**Pont fessier**", "Montée / maintien / descente", "Grand fessier : CON, ISO, EXC (ischios synergistes)", "Sangle abdominale ISO · **CCF**"], ["**Abaissement des jambes tendues** (sur le dos)", "Descente / remontée", "Fléchisseurs de hanche (ilio-psoas, droit fémoral) : EXC puis CON", "Sangle abdominale ISO (garder le bas du dos au sol) · **CCO**"]]]
-    ]}
-  ],
-  retenir: ["Sagittal = flexion/extension ; frontal = abduction/adduction ; transversal = rotations", "5 étapes : phases → mouvement → résistance → muscle qui s'oppose + régime → stabilisateurs", "Retour contre la gravité = même muscle en excentrique", "Squat : quadriceps EXC à la descente (pas les ischios) ; tirage vertical : grand dorsal CON quand la barre descend", "4 exercices = varier chaîne, matériel, régime, position du muscle, niveau", "Planche = anti-extension, gainage latéral = anti-inclinaison, Pallof = anti-rotation"]
-};
-
 /* Fiches rapides : points clés par chapitre (les chapitres avec un cours au propre utilisent leur « L'essentiel »),
    et annales associées par matière pour les blocs de révision. */
 const KP = {
@@ -2297,6 +2110,181 @@ const ANNALES = [
     files: [["Concours blanc ECB1 : sujet", D("12bpAWzYfNfn5Z4NNnI6y8iAG_DUVTpsC")], ["Concours blanc ECB1 : corrigé", D("1WXvTpoLTxLeBnBNzsFqEiqv73TXMVzvH")], ["QCM Supmed par chapitre", SUP_QCM], ["Annales classées corrigées", SUP_ACC]] }
 ];
 ANNALES.forEach(a => { if (a.fromChapter) { const c = CHAPTERS.find(x => x.id === a.fromChapter); a.files = c ? c.files : []; } });
+
+/* Semaines 6 et 7 (déc. 2026) : APSA passées et retirées, TD remplacés par des fiches de calculs,
+   cours manquant du module ajouté (pharmacie hospitalière), révision de toutes les matières. */
+
+/* ---------- 1. Retrait des APSA et des TD ---------- */
+const DROPPED = ["gr", "sa", "co", "tdbio", "tdadcp", "rf_c1", "rf_c2", "rf_c3"];
+const TD_CARDS = {};
+["tdbio", "tdadcp"].forEach(id => { const c = CHAPTERS.find(x => x.id === id); TD_CARDS[id] = c ? c.cards.slice() : []; });
+DROPPED.forEach(id => { const i = CHAPTERS.findIndex(c => c.id === id); if (i >= 0) CHAPTERS.splice(i, 1); delete KP[id]; });
+
+/* ---------- 2. Fiches de calculs (remplacent les TD) ---------- */
+CHAPTERS.push(
+  { id: "calc_adcp", subj: "adcp", title: "Calculs à savoir : condition physique", parts: 1, files: [],
+    src: "Les calculs importants des TD de condition physique, à savoir refaire sans le corrigé.",
+    notions: ["MET et dépense énergétique", "DEJ, NMR, DEAP, NAP", "QA et QR", "IMC, FCmax, intensité relative"],
+    cards: TD_CARDS.tdadcp.concat([
+      ["Comment calcule-t-on une dépense en kcal à partir des MET ?", "MET × 3,5 × masse = mL d'O2/min ; ÷ 1000 pour avoir des litres ; × 5 kcal par litre d'O2 ; × durée en minutes."],
+      ["Formule du NAP et interprétation ?", "NAP = DEJ / NMR : ≈ 1,2 sédentaire, > 1,67 actif."],
+      { t: "qcm", q: "QA = 0,9 et QR = 0,85 : la situation est", o: ["Favorable à la perte de poids", "Favorable à la prise de poids", "Neutre", "Impossible"], a: 0, e: "QA > QR = perte de poids ; QA < QR = risque de prise de poids." },
+      { t: "qcm", q: "1 L d'O2 consommé correspond à environ :", o: ["1 kcal", "3,5 kcal", "5 kcal", "9 kcal"], a: 2, e: "1 MET = 3,5 mL O2/min/kg." }
+    ]) },
+  { id: "calc_bio", subj: "bio", title: "Calculs à savoir : biomécanique", parts: 1, files: [],
+    src: "Les formules et calculs importants de biomécanique, à savoir refaire sans le corrigé.",
+    notions: ["Conversions et projections", "Vitesse, accélération", "Forces, moments, équilibre", "Impulsion, quantité de mouvement", "Travail, puissance, énergies"],
+    cards: TD_CARDS.tdbio.concat([
+      ["Calcule le moment d'une force de 200 N appliquée à 0,4 m, perpendiculairement.", "M = F × d = 200 × 0,4 = 80 N·m."],
+      ["Énergie cinétique d'un sprinteur de 80 kg à 10 m/s ?", "Ec = ½ × 80 × 10² = 4000 J."],
+      { t: "qcm", q: "Un sauteur de 70 kg s'élève de 0,5 m (g = 10). Son Epp augmente de :", o: ["35 J", "350 J", "700 J", "3500 J"], a: 1, e: "Epp = m × g × h = 70 × 10 × 0,5 = 350 J." },
+      { t: "qcm", q: "Un cycliste développe 250 N à 8 m/s. Sa puissance :", o: ["31 W", "250 W", "2000 W", "20 000 W"], a: 2, e: "P = F × v = 250 × 8 = 2000 W." }
+    ]) }
+);
+KP.calc_adcp = ["**1 MET = 3,5 mL O2/min/kg** ; **1 L O2 ≈ 5 kcal** ; dépense = MET × 3,5 × masse (mL/min) → ÷ 1000 × 5 × minutes", "Repos d'un adulte de 60 kg : 3,5 × 60 = 210 mL/min → 1,05 kcal/min ≈ **1512 kcal/jour**", "Ex. : 70 kg à 10 MET pendant 1 h → 10 × 3,5 × 70 = 2450 mL/min → 2,45 × 5 × 60 ≈ **735 kcal**", "**DEJ = NMR + TIA (~10 %) + DEAP** ; **DEAP = DEJ × 0,9 − NMR**", "**NAP = DEJ / NMR** : sédentaire ≈ 1,2 ; actif > 1,67 (ex. 2700 / 1500 = 1,8)", "**QA = %G × 1 + %L × 0,7 + %P × 0,82** (ex. 55/35/10 → 0,877) ; **QA < QR = prise de poids**, QA > QR = perte", "**IMC = poids / taille²** : normal 18,5-24,9 ; surpoids 25-29,9 ; obésité ≥ 30 (ex. 81 kg, 1,80 m → 25)", "**FCmax = 220 − âge** ; intensité relative = consommation / VO2max (ex. 2 / 2,5 = 80 %)", "kcal/g : glucides 4, protides 4, lipides 9, alcool 7 ; 1 kcal = 4,18 kJ"];
+KP.calc_bio = ["Méthode : **système → référentiel → bilan des forces**", "**km/h ÷ 3,6 = m/s** (72 km/h = 20 m/s) ; **P = m × g** (g ≈ 9,81)", "Projections : **x = l cos θ ; y = l sin θ** ; ||OM|| = √(x² + y²)", "**v = Δx/Δt** ; **a = Δv/Δt** (0 → 8 m/s en 2 s : 4 m·s⁻²) ; ω = Δθ/Δt (rad/s)", "**ΣF = m × a** ; équilibre : **ΣF = 0 et ΣM = 0**", "**M = F × d** (d ⊥ à la ligne d'action) = F × L × sin α (100 N à 0,3 m → 30 N·m)", "**p = m v** ; **J = Δp = m(vf − v0)** = aire sous F(t) en N·s (70 kg, 0 → 10 m/s : 700 N·s)", "**W = F × AB × cos α** ; **P = W/t = F × v**", "**Ec = ½ m v²** ; **Epp = m g h** ; **Epe = ½ k Δl²**"];
+
+/* ---------- 3. Cours manquant du module : pharmacie hospitalière ---------- */
+CHAPTERS.push({ id: "p_hosp", subj: "maps", title: "Pharmacie hospitalière et prise en charge thérapeutique du patient (B. Decaudin)", parts: 1,
+  src: "Fiche Supmed 2022-2023 n°6 « Prise en charge thérapeutique du patient en établissement de santé ».",
+  files: [["Fiche Supmed n°6", D("10HY46yaHmlMG_was_MA0A-td_jSP7LbK")], ["Fiche Pré Actu n°7", D("1HZNEz2a88u5r6QkYmy2a68s4Hv7yi6ML")], ["QCM sujet", D("1l77-qzEjoq7SvyAMPFCrqQFzZKOyXU0z")], ["QCM corrigé", D("1eHfm0iFM5huqVWz--AMQHukoazgdoCyW")], ["Annales classées (sujet)", D("1Js9NX3dVjaIgS0tyrD9TQlnyiSVofNOv")], ["Annales classées (corrigé)", D("1fwsA4tt3LGwCE3J_FAkfX0szAhOUKnL7")], ["CM vidéo (Moodle)", MOODLE_MAPS]],
+  notions: ["Erreur médicamenteuse : définition, étapes à risque, ENEIS", "Transitions ville-hôpital-ville : admission, hospitalisation, sortie", "Circuit du médicament : prescription, dispensation, administration, suivi", "Délivrance individuelle nominative, automates, règle des 3P", "Pharmacie clinique et conciliation médicamenteuse", "PUI : missions, rétrocession, autorisations ARS, préparations hospitalières, personnel"],
+  cards: [
+    ["Définis l'erreur médicamenteuse.", "Un écart par rapport à ce qui aurait dû être fait au cours de la prise en charge thérapeutique médicamenteuse du patient. Elle est évitable et n'a pas forcément de conséquence (elle peut être rattrapée à l'étape suivante)."],
+    ["Quelles sont les étapes du circuit du médicament à l'hôpital ?", "Prescription → dispensation (analyse, délivrance, information) → administration → suivi thérapeutique, avec traçabilité de chaque étape dans le dossier du patient."],
+    ["Que contrôle l'infirmier avant d'administrer (règle des 3P) ?", "La Prescription, le Produit et le Patient, ainsi que l'heure d'administration."],
+    ["Qu'est-ce que la délivrance individuelle nominative ?", "La pharmacie prépare, pour chaque patient, les doses à administrer pour une journée voire une semaine (pilulier), manuellement ou par automate."],
+    ["Définis la conciliation médicamenteuse (SFPC).", "Un processus formalisé qui prend en compte, lors d'une nouvelle prescription, tous les médicaments pris et à prendre par le patient."],
+    ["Qu'est-ce que le bilan médicamenteux optimisé ?", "La liste complète des traitements pris à domicile, établie à partir de plusieurs sources (patient, pharmacien d'officine, sac de médicaments, courriers, automédication)."],
+    ["Qu'est-ce que la rétrocession ?", "La vente au public, par la PUI, de certains médicaments réservés à l'hôpital, pour des patients qui ne sont plus hospitalisés (maladies orphelines, cancers, anti-infectieux, ex. posaconazole)."],
+    ["Quelles sont les 3 étapes d'une préparation hospitalière ?", "Faisabilité (besoin clinique, faisabilité réglementaire et technique), production (préparation, contrôle, libération), dispensation (analyse, délivrance), le tout tracé."],
+    ["Qui autorise la création ou le transfert d'une PUI ?", "Le directeur de l'ARS, sur dossier du directeur de l'établissement et après avis de l'Ordre des pharmaciens."],
+    { t: "qcm", q: "Selon les enquêtes ENEIS, le médicament est :", o: ["La 1re cause d'événements indésirables graves évitables", "La 2e cause d'événements indésirables graves évitables liés aux soins", "Une cause rare", "Jamais en cause"], a: 1, e: "Enquêtes nationales de 2004 et 2009." },
+    { t: "qcm", q: "Un des facteurs de risque d'erreur les plus élevés est :", o: ["Être interrompu pendant son acte", "La prescription informatisée", "Les automates", "La conciliation"], a: 0, e: "Aussi : peu d'expérience, sous-effectif." },
+    { t: "qcm", q: "La liste des prescripteurs habilités est tenue par :", o: ["Le pharmacien gérant", "Le directeur de l'établissement", "L'ARS", "Le chef de service infirmier"], a: 1, e: "Elle est transmise à la pharmacie." },
+    { t: "qcm", q: "Combien de pharmaciens gérants par PUI ?", o: ["Un seul", "Deux", "Un par service", "Aucun obligatoire"], a: 0, e: "Chef de service, responsable de la comptabilité matière et du respect du CSP." },
+    { t: "qcm", q: "Un pharmacien hospitalier est inscrit à l'Ordre en section :", o: ["A", "D", "G", "H"], a: 3, e: "Avec le DES de pharmacie hospitalière (internat)." },
+    { t: "qcm", q: "Laquelle de ces missions demande une autorisation de l'ARS ?", o: ["La dispensation", "La stérilisation des dispositifs médicaux", "La gestion des stocks", "L'information des patients"], a: 1, e: "Aussi : préparations hospitalières, radiopharmaceutiques, recherches biomédicales, vente au public en cas de rupture." },
+    { t: "qcm", q: "Au CHU de Lille, avant une chirurgie, le patient voit un pharmacien :", o: ["Après l'opération seulement", "Avant l'anesthésiste, pour la conciliation", "Jamais", "Le jour de sa sortie seulement"], a: 1, e: "À la sortie, on identifie les médicaments maintenus, arrêtés et nouvellement introduits." },
+    { t: "qcm", q: "En gériatrie, la pharmacie a repéré un risque lié :", o: ["Au broyage non maîtrisé des comprimés", "Aux collyres", "Aux vaccins", "Aux patchs"], a: 0, e: "Le broyage peut modifier la pharmacocinétique : on cherche des alternatives (solutions buvables)." },
+    { t: "vf", q: "Une erreur de posologie rattrapée par le pharmacien reste une erreur médicamenteuse.", v: true, e: "Une erreur n'a pas forcément de conséquence pour le patient." },
+    { t: "vf", q: "Les automates suppriment la vérification par l'infirmier.", v: false, e: "Ils diminuent les erreurs, mais l'infirmier vérifie quand même." },
+    { t: "vf", q: "Les préparateurs en pharmacie hospitalière travaillent sous la responsabilité et le contrôle effectif d'un pharmacien.", v: true, e: "Avec un diplôme spécifique (une année de plus que le préparateur d'officine)." },
+    { t: "vf", q: "La transition ville-hôpital fait partie des 5 priorités de santé publique de l'OMS.", v: true, e: "C'est une étape à risque d'erreurs médicamenteuses." }
+  ] });
+
+COURS.p_hosp = {
+  hook: "À l'hôpital, le médicament passe par **beaucoup de mains**. Ce cours, c'est : où les erreurs arrivent, comment on les évite, et ce que fait la **pharmacie à usage intérieur (PUI)**.",
+  sections: [
+    { t: "L'erreur médicamenteuse", b: [
+      ["defs", [["Erreur médicamenteuse", "Écart par rapport à ce qui aurait dû être fait au cours de la prise en charge thérapeutique médicamenteuse : **évitable**, pas forcément grave (elle peut être **rattrapée** à l'étape suivante)"]]],
+      ["steps", ["Prescription", "Analyse de la prescription", "Dispensation / délivrance", "Administration", "Suivi du patient"]],
+      ["stats", [["2e", "cause d'événements indésirables graves évitables liés aux soins (enquêtes ENEIS 2004 et 2009)"], ["5", "priorités de l'OMS : la transition ville-hôpital en fait partie"], ["€€€", "plusieurs milliers d'euros par erreur à corriger"]]],
+      ["warn", "Facteurs de risque : être **interrompu** pendant son acte (un des plus forts), peu d'expérience, sous-effectif. Une erreur de posologie rattrapée par le pharmacien **reste** une erreur médicamenteuse."]
+    ]},
+    { t: "Le patient et son traitement : 3 étapes", b: [
+      ["cmp", [["1. Admission (ville → hôpital)", ["Identifier **tous** les médicaments du domicile : patient, famille, médecin traitant, **pharmacien d'officine**, DMP, carte Vitale", "Le médecin réévalue le traitement"]], ["2. Hospitalisation", ["Optimiser et **sécuriser** (le traitement peut être la cause de l'hospitalisation : **iatrogénie**)", "**Suivi thérapeutique**, dossier informatisé"]], ["3. Sortie (hôpital → ville)", ["Sortie préparée et discutée", "**Courrier de sortie** : traitements à poursuivre, expliqués au patient et au médecin traitant"]]]],
+      ["p", "Pourquoi c'est important : continuité (ex. diabétique), réévaluation (en gériatrie, sur 9 médicaments, **3 à 5 changent**), anticoagulants à gérer avant une chirurgie, vérifier l'**observance**."]
+    ]},
+    { t: "Le circuit du médicament", b: [
+      ["steps", ["**Prescription** : point de départ, dans le dossier médical ; liste des prescripteurs tenue par le **directeur**, transmise à la pharmacie", "**Dispensation** (pharmacien) : analyse de l'ordonnance, délivrance (préparation éventuelle des doses), **information** et conseils", "**Administration** (infirmier) : préparation extemporanée selon le **RCP**, contrôle des **3P**, information du patient, **enregistrement**", "**Suivi thérapeutique** : balance bénéfice/risque, surveillance clinique et biologique, réévaluation"]],
+      ["key", "Contrôles avant d'administrer : les **3P = Prescription, Produit, Patient** (+ l'heure). Chaque étape est **tracée** dans le dossier (traitement de l'information)."],
+      ["defs", [["Délivrance individuelle nominative", "Doses préparées **par patient** pour une journée voire une semaine (pilulier) ; sachet avec nom du patient, service, jour et heure, médicament, unité de prise"], ["Préparation des doses", "**Manuelle** (préparateur) ou par **automate** (surconditionnement ou reconditionnement) : moins d'erreurs, mais l'infirmier vérifie quand même"], ["Besoins urgents", "Une liste de médicaments est définie à l'avance dans le service"]]]
+    ]},
+    { t: "Erreurs et sécurisation", b: [
+      ["tab", ["Étape", "Exemple d'erreur", "Parade"], [["Prescription", "Mauvaise posologie, interaction", "Analyse pharmaceutique ; **prescription informatisée** avec alertes (mais erreurs de sélection possibles)"], ["Délivrance", "Confondre **KCl** et NaCl", "**Automates**"], ["Administration", "Concentration, mauvais patient, mélange", "**Armoires sécurisées**, piluliers"], ["Préparation à risque", "Anticancéreux injectables", "**Pharmacotechnie** : préparés à la pharmacie"], ["Patient", "Incompréhension, **observance** (≈ 25 % arrêtent leur anticoagulant 2 mois la 1re année ; ~9 médicaments/jour chez la personne âgée)", "**Éducation thérapeutique**, entretiens (ex. inhalateur)"]]]
+    ]},
+    { t: "Pharmacie clinique et conciliation", b: [
+      ["p", "**Pharmacie clinique** : discipline centrée sur le **patient**, pour optimiser le traitement à chaque étape du parcours. Objectifs : **sécurité, efficience, pertinence**. En collaboration avec médecins, soignants, patients et aidants. SFPC : dispensation, bilan de dispensation, **bilan pharmaceutique personnalisé**."],
+      ["steps", ["Admission", "**Conciliation** médicamenteuse", "Analyse pharmaceutique de la prescription", "Participation au tour médical", "Révision des traitements", "Conseils de bon usage", "**Entretien de sortie**"]],
+      ["key", "**Conciliation médicamenteuse (SFPC)** : processus **formalisé** qui prend en compte, lors d'une nouvelle prescription, **tous les médicaments pris et à prendre** par le patient → **bilan médicamenteux optimisé** (patient, pharmacien d'officine, sac de médicaments, papiers, courriers, automédication et compléments), puis résolution des **divergences** avec le médecin."],
+      ["grid", [["En chirurgie", "Au CHU de Lille, le patient voit un pharmacien **avant l'anesthésiste** ; à la sortie : médicaments maintenus, arrêtés, nouveaux"], ["En gériatrie", "**Broyage** non maîtrisé des comprimés (troubles de la déglutition) → alternatives comme les solutions buvables"]]]
+    ]},
+    { t: "La pharmacie à usage intérieur (PUI)", b: [
+      ["p", "Pharmacie **à l'intérieur** des établissements de santé **publics ou privés**, pour les patients pris en charge (ou d'un groupement hospitalier) ; taille proportionnelle à l'établissement. Exception : la **rétrocession** = vente au public de médicaments réservés à la PUI (maladies orphelines, cancers, anti-infectieux, ex. **posaconazole**)."],
+      ["cmp", [["Missions", ["Gestion, **référencement**, approvisionnement, préparation, contrôle, **détention**, dispensation : médicaments, **DM stériles**, médicaments **expérimentaux**", "Sécurité des dispositifs (contrefaçons), plasmas thérapeutiques", "**Pharmacie clinique**", "Information, bon usage, **pharmacovigilance et matériovigilance**", "Vente en urgence (rupture, ex. vaccins) ; renouvellement des immunosuppresseurs des greffés"]], ["Sur autorisation de l'ARS", ["**Préparations hospitalières**", "Préparations pour **recherches biomédicales** (médicaments de thérapie innovante)", "**Stérilisation des DM**", "**Radiopharmaceutiques**", "Aliments diététiques spéciaux, importation de médicaments expérimentaux, sous-traitance"]]]],
+      ["p", "**Recherche biomédicale** (art. L.5126-11) : la PUI est informée par les promoteurs ; les médicaments sont **détenus et dispensés par les pharmaciens** ; stockage, préparation, traçabilité (essais en aveugle)."],
+      ["steps", ["**Faisabilité** : besoin clinique, faisabilité **réglementaire** et **technique**", "**Production** : préparation, **contrôle**, libération", "**Dispensation** : analyse de la prescription, délivrance (tout est tracé)"]],
+      ["p", "Exemples de préparations hospitalières : **cytotoxiques anticancéreux**, nutrition parentérale, collyres non industriels, tests allergologiques, **dilutions pédiatriques** (ex. suspension buvable aromatisée bubble-gum/caramel en hématologie pédiatrique)."]
+    ]},
+    { t: "Organisation et personnel", b: [
+      ["tab", ["Qui ?", "À savoir"], [["**Directeur de l'ARS**", "Autorise la **création, le transfert** et la modification d'une PUI (dossier du directeur d'établissement, **avis de l'Ordre**)"], ["**Pharmacien gérant**", "Chef de service, **un seul** par PUI, comptabilité matière, respect du CSP"], ["Pharmaciens adjoints", "Pas de pharmacien = la pharmacie ferme (garde) ; encadrent internes et étudiants"], ["Conditions", "Docteur en pharmacie, **Ordre section H**, **DES de pharmacie hospitalière** (internat)"], ["Cadres de santé", "Organisent et encadrent les équipes (infirmiers, préparateurs…)"], ["**Préparateurs**", "Diplôme de préparateur en pharmacie hospitalière (+1 an), **sous la responsabilité d'un pharmacien**"], ["Personnels spécialisés", "Logisticiens, **qualiticiens**, IDE/IBODE et aides-soignants pour la stérilisation, agents"]]]
+    ]}
+  ],
+  retenir: ["Erreur médicamenteuse = écart évitable, pas forcément grave ; médicament = 2e cause d'EIG évitables (ENEIS)", "3 étapes : admission (ville → hôpital), hospitalisation, sortie (courrier de sortie)", "Circuit : prescription → dispensation → administration (3P) → suivi, avec traçabilité", "Conciliation médicamenteuse = tous les médicaments pris et à prendre → bilan médicamenteux optimisé", "PUI : établissements publics ou privés ; rétrocession ; ARS pour créer/transférer et pour préparations, stérilisation, radiopharmacie", "Un seul pharmacien gérant ; Ordre section H ; préparateurs sous contrôle d'un pharmacien"]
+};
+
+/* ---------- 4. Révisions et annales des semaines 6 et 7 ---------- */
+const SV_IDS = ["cine", "dyn", "stat", "trav", "calc_bio", "nbase", "nmsg", "nsyn", "snc", "musc", "cardio"];
+const SSH_IDS = ["h_mal", "h_diag", "h_clin", "h_eth", "h_cult", "h_terre"];
+const MAPS_IDS = ["p_hosp", "p_regl", "p_dm", "p_perf", "p_nat1", "p_nat2", "p_ingr", "p_form", "p_ops", "p_parent", "p_enter"];
+Object.assign(REVIEWS, {
+  revADCP: { title: "Révision condition physique + calculs", type: "revision", chapters: ["nutri", "depense", "dqp", "calc_adcp"],
+    notions: ["Refaire de mémoire la fiche de calculs (MET, NAP, DEAP, QA, IMC, FCmax)", "6 principes de l'entraînement, méthodes de Zatsiorski", "Composantes de la DEJ, seuils en MET, QR", "Interro notée /20"] },
+  revSSH: { title: "Révision SSH santé", type: "revision", chapters: SSH_IDS,
+    notions: ["Illness / disease / sickness, naturalisme et normativisme", "Sensibilité, spécificité, VPP, fréquence de base", "Hippocrate, Galien, Sydenham, Laënnec, Bichat, Foucault", "Ricœur, Aristote, Kant ; lèpre, saturnisme ; âge de la Terre", "Interro notée /20"] },
+  annSSH: { title: "Examen blanc SSH en conditions réelles", type: "annale", chapters: SSH_IDS,
+    files: [["Examen blanc 1 : sujet", D("15zPqLaT0kNTo3fJJAh9vVg9N0lSBjLmW")], ["Examen blanc 1 : corrigé", D("166eyOuHko1tmETfy-t9FPPyrseQO8L0V")], ["Examen blanc 2 : sujet", D("16izijIV6mBprh1zQ8sU6-Ljsgfu35Jew")], ["Examen blanc 2 : corrigé", D("16Ps2W-5ttSJhq76uHGuKKNgv2kyxFTEU")]],
+    notions: ["Fais un examen blanc sans notes, chronométré", "Saute les questions sur des cours que tu n'as pas", "Corrige et relis la fiche rapide des chapitres où tu perds des points"] },
+  annSV: { title: "Annale Sciences de la vie (biomécanique + physiologie)", type: "annale", chapters: SV_IDS,
+    files: [["Session 1 2024-2025 : sujet", D("16EkrfESyJdNYInzmiGwylHApGMUTyK-n")], ["Session 1 : corrigé", D("1abLsX7-SQ-RessHtdsnLwsyaozAochok")], ["Session 2 2024-2025 : sujet", D("1a0Be4bmnAF2G0XXvzOZOAKBzuy94011f")], ["Session 2 : corrigé", D("10dxU9541YZEQc-5UqS-QnFjADK_oZZe-")], ["Toutes les annales SV", F("1gzjwoaS2yymYLQvXi09T_oMagjIsqwh9")]],
+    notions: ["Refais la session que tu avais le moins réussie, en conditions réelles", "Saute l'anatomie", "Corrige, puis refais les calculs ratés avec la fiche « Calculs à savoir »"] },
+  annPsy: { title: "Annale psychologie (2023-2024)", type: "annale", chapters: ["attach", "ado", "socdel"],
+    files: [["Session 1 (APSA et psycho)", D("1E8EYYDlUnocHDN0TIvPLipC2-caDqRDI")], ["Session 2 (APSA et psycho)", D("1mUAGKpAOCbIi03BxC1PWq2xyfKDbBDxi")]],
+    notions: ["Fais seulement les questions de psychologie (les APSA sont terminées)", "Vérifie tes réponses avec les fiches rapides : auteurs, dates, chiffres"] },
+  bilan6: { title: "Bilan de la semaine 6", type: "bilan", chapters: ["p_hosp", "p_regl", "p_nat1", "p_nat2", "p_dm", "p_perf", "p_ingr", "p_form"].concat(SV_IDS),
+    notions: ["Interro notée sur les cours de médicaments de la semaine et les sciences de la vie", "Repère les chapitres sous 10/20 : ils passent en priorité dans « Questions à revoir »"] },
+  bilanGen: { title: "Bilan général : toutes les matières", type: "bilan", chapters: "all",
+    notions: ["Interro notée sur toutes les matières", "Dernier passage sur les fiches rapides des chapitres les plus faibles", "Tu as tout vu : repos ensuite"] }
+});
+REVIEWS.revBio.chapters = ["cine", "dyn", "stat", "trav", "calc_bio"];
+REVIEWS.revBio.notions = ["Fiche « Calculs à savoir : biomécanique » de mémoire", "Lois de Newton, moments, leviers, impulsion, énergies", "Refaire 2 calculs de l'annale SV sans le corrigé", "Interro notée /20"];
+REVIEWS.revPhys.notions = ["Refaire de mémoire le schéma du potentiel d'action", "Étapes de la synapse chimique, neurotransmetteurs", "Voies ascendantes et descendantes", "Interro notée /20 sur la neurophysio"];
+REVIEWS.revCardio.notions = ["Couplage excitation-contraction de mémoire", "Types de fibres et loi de Henneman", "Équation de Fick, FC, VES, PAM", "Filières énergétiques", "Interro notée /20"];
+REVIEWS.qcmMAPS.chapters = MAPS_IDS.slice();
+REVIEWS.qcmMAPS.notions = ["Un QCM Supmed par cours (sujet puis corrigé), en commençant par tes chapitres les plus faibles", "Inclus le QCM n°6 « Prise en charge d'un patient » (nouveau cours)", "Note chaque erreur dans la fiche rapide du chapitre", "Saute les QCM hors programme (circuit du médicament, découverte et impact, pharmacien polytechnicien)"];
+REVIEWS.annMAPS.chapters = MAPS_IDS.slice();
+REVIEWS.bilanPharma.title = "Bilan médicaments et produits de santé";
+REVIEWS.bilanPharma.chapters = MAPS_IDS.slice();
+REVIEWS.bilanPharma.notions = ["Interro notée sur les 11 cours du module", "Refaire de mémoire : listes I et II, stupéfiants, Dalton, Noyes-Whitney, trajets sublingual et rectal, circuit du médicament", "Comparer les voies (rapidité, biodisponibilité, exemples)"];
+
+/* Annales : plus de TD, plus d'APSA */
+for (let i = ANNALES.length - 1; i >= 0; i--) { if (ANNALES[i].fromChapter) ANNALES.splice(i, 1); }
+ANNALES.forEach(a => {
+  if (a.subj.includes("psy")) { a.subj = ["psy"]; a.title = "Annales psychologie 2023-2024"; a.tip = "Fais seulement les questions de psychologie (les APSA sont terminées)."; }
+  if (a.subj.includes("maps")) a.tip = "Saute les chapitres hors programme (circuit du médicament, découverte et impact, pharmacien polytechnicien).";
+});
+
+/* ---------- 5. Planning ---------- */
+/* Ancienne semaine 5 (version 7), pour reporter les cours déjà faits */
+const OLD_W5 = SCHEDULE[4].map(d => d.slice());
+/* Semaine 5 (30 nov. → 4 déc.) : semaine d'examens, vidée */
+SCHEDULE[4] = [[null, null, null, null], [null, null], [null, null, null, null], [null, null, null, null], [null, null]];
+/* Semaine 6 : lun. 7 → ven. 11 déc. (début lundi soir) */
+SCHEDULE.push([
+  [null, null, null, "p_hosp:1"],
+  ["p_regl:1", "revPhys"],
+  ["p_regl:2", "revBio", "p_nat1:1+p_nat2:1", "revPsy"],
+  ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revSoc"],
+  ["revSI", "bilan6"]
+]);
+/* Semaine 7 : lun. 14 → ven. 18 déc. */
+SCHEDULE.push([
+  ["p_ops:1", "p_ops:2", "revADCP", "revSSH"],
+  ["p_parent:1", "p_enter:1"],
+  ["annSV", "annADCP", "qcmMAPS", "annSoc"],
+  ["annSSH", "annPsy", "annMAPS", "revFlash"],
+  ["bilanPharma", "bilanGen"]
+]);
+
+/* ---------- 6. Nettoyage : chapitres retirés ---------- */
+SCHEDULE.forEach(wk => wk.forEach(d => d.forEach((code, i) => {
+  if (!code) return;
+  const keep = code.split("+").filter(p => REVIEWS[p] || CHAPTERS.some(c => c.id === p.split(":")[0]));
+  d[i] = keep.length ? keep.join("+") : null;
+})));
+Object.values(REVIEWS).forEach(r => { if (Array.isArray(r.chapters)) r.chapters = r.chapters.filter(id => CHAPTERS.some(c => c.id === id)); });
+SUBJECTS.apsa.ue = "APSA (épreuves passées)";
 
 </script>
 <script>
@@ -2413,6 +2401,15 @@ ANNALES.forEach(a => { if (a.fromChapter) { const c = CHAPTERS.find(x => x.id ==
     state.schedVer = SCHEDULE_VERSION; save();
   }
   // La semaine 5 a sa propre version : on ne touche pas aux déplacements des semaines 1 à 4.
+  // Semaine 5 vidée (examens) : les cours déjà faits en semaine 5 sont reportés comme faits en semaines 6 et 7.
+  if (typeof OLD_W5 !== "undefined" && !state.migW6) {
+    const doneParts = new Set();
+    OLD_W5.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const k = "w4d" + d + lbl; const code = state.layout && Object.prototype.hasOwnProperty.call(state.layout, k) ? state.layout[k] : bl[i]; if (state.done[k] && code) code.split("+").forEach(x => { if (!REVIEWS[x]) doneParts.add(x); }); }); });
+    Object.keys(state.done).forEach(k => { if (/^w4d/.test(k)) delete state.done[k]; });
+    if (state.layout) Object.keys(state.layout).forEach(k => { if (/^w4d/.test(k)) delete state.layout[k]; });
+    SCHEDULE.forEach((wk, w) => { if (w < 5) return; wk.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const code = bl[i]; if (code && code.split("+").every(x => doneParts.has(x))) state.done[posKey(w, d, lbl)] = true; }); }); });
+    state.migW6 = 1; save();
+  }
   if (typeof W5_VERSION !== "undefined" && state.w5ver !== W5_VERSION) {
     if (state.layout) Object.keys(state.layout).forEach(k => { if (/^w4/.test(k)) delete state.layout[k]; });
     state.w5ver = W5_VERSION; save();
@@ -2571,7 +2568,7 @@ ANNALES.forEach(a => { if (a.fromChapter) { const c = CHAPTERS.find(x => x.id ==
     mob += "</div>";
     el.innerHTML = '<div class="view-head"><div><h2>Semaine ' + (w + 1) + " · " + fmt(dateOf(w * 5)) + " → " + fmt(dateOf(w * 5 + 4)) + '</h2><p>Blocs de travail de 1h45 avec 15 min de pause. Chaque demi-journée commence par une interro de rappel de 15 min (10 questions, notée sur 20) sur les chapitres vus la veille, à J-3, J-7 et J-14. Clique sur un bloc pour voir les notions et les fichiers du Drive. Pour changer l\'ordre, glisse un bloc sur un autre créneau (ou ouvre-le et choisis « Déplacer ») : les rappels se recalculent tout seuls.</p></div><div class="spacer"></div>' + chips + "</div>" +
       (moving ? '<div class="movebar"><span>Choisis le nouveau créneau pour <b>' + esc(slotInfo(findSlot(moving).slot).title) + '</b> : clique sur un bloc pour l\'échanger ou sur une case libre. Tu peux changer de semaine.</span><button class="btn" data-cancel-move>Annuler</button></div>' : "") + grid + mob +
-      '<div class="legend">' + ["sv:Sciences de la vie", "adcp:Condition physique", "psy:Psychologie", "soc:Sociologie", "apsa:APSA", "min:Mineure santé", "pha:Médicaments", "si:Sciences de l'intervention", "rev:Annales et révisions"].map(x => { const [c, n] = x.split(":"); return '<span class="s-' + c + '"><span class="tag">' + n + "</span></span>"; }).join("") +
+      '<div class="legend">' + ["sv:Sciences de la vie", "adcp:Condition physique", "psy:Psychologie", "soc:Sociologie", "min:Mineure santé", "pha:Médicaments", "si:Sciences de l'intervention", "rev:Annales et révisions"].map(x => { const [c, n] = x.split(":"); return '<span class="s-' + c + '"><span class="tag">' + n + "</span></span>"; }).join("") +
       '<span class="spacer"></span>' + (state.layout && Object.keys(state.layout).length ? '<button class="btn" data-reset-layout>' + (resetArmed ? "Clique encore pour confirmer" : "Rétablir le planning d\'origine") + "</button>" : "") + '<label class="setting" for="startInput">Début du planning <input type="date" id="startInput" value="' + iso(startDate()) + '"></label></div>';
   }
 
@@ -2626,7 +2623,7 @@ ANNALES.forEach(a => { if (a.fromChapter) { const c = CHAPTERS.find(x => x.id ==
     const el = document.getElementById("v-chapitres");
     const groups = {};
     CHAPTERS.forEach(c => { const ue = SUBJECTS[c.subj].ue; (groups[ue] = groups[ue] || []).push(c); });
-    let html = '<div class="view-head"><div><h2>Tout le contenu du dossier Drive 2025-2026</h2><p>' + CHAPTERS.length + " chapitres répartis sur " + NW + " semaines (l'anglais et l'anatomie sont exclus ; la mineure santé, les cours de médicaments et les sciences de l'intervention sont inclus). Les cours marqués « Ouvrir le cours » s'affichent en plein écran. Chaque carte indique quand le chapitre est prévu, les fichiers à ouvrir et ton niveau sur les cartes de rappel.</p></div></div>";
+    let html = '<div class="view-head"><div><h2>Tout le contenu du dossier Drive 2025-2026</h2><p>' + CHAPTERS.length + " chapitres répartis sur " + NW + " semaines (l'anglais, l'anatomie, l'embryologie et les APSA, déjà passées, sont exclus ; la mineure santé, les cours de médicaments et les sciences de l'intervention sont inclus). Les cours marqués « Ouvrir le cours » s'affichent en plein écran. Chaque carte indique quand le chapitre est prévu, les fichiers à ouvrir et ton niveau sur les cartes de rappel.</p></div></div>";
     Object.keys(groups).forEach(ue => {
       const list = groups[ue];
       const parts = list.reduce((n, c) => n + c.parts, 0);
@@ -2660,7 +2657,7 @@ ANNALES.forEach(a => { if (a.fromChapter) { const c = CHAPTERS.find(x => x.id ==
     if (grades.length) {
       html += '<div class="panel" style="margin-bottom:18px"><span class="sect-lbl">Dernières notes</span><div class="grades">' + grades.slice(-8).reverse().map(g => { const d = new Date(g.d); return '<div class="grade ' + (g.s >= 10 ? "ok" : "ko") + '"><b>' + fmtNote(g.s) + "</b><span>/20 · " + d.getDate() + " " + MONTHS[d.getMonth()] + "</span><small>" + esc(g.t) + "</small></div>"; }).join("") + "</div></div>";
     }
-    const subs = [["all", "Tout"], ["sv", "Sciences de la vie"], ["adcp", "Condition physique"], ["psy", "Psychologie"], ["soc", "Sociologie"], ["apsa", "APSA"], ["min", "Mineure santé"], ["pha", "Médicaments"], ["si", "Sciences de l'intervention"]];
+    const subs = [["all", "Tout"], ["sv", "Sciences de la vie"], ["adcp", "Condition physique"], ["psy", "Psychologie"], ["soc", "Sociologie"], ["min", "Mineure santé"], ["pha", "Médicaments"], ["si", "Sciences de l'intervention"]];
     html += '<p class="mini" style="margin:0 0 8px">Le filtre choisit aussi la matière des interros sur 10 ou 20 (chapitres déjà vus en priorité).</p><div class="chips" style="margin-bottom:12px" role="group" aria-label="Filtrer par matière">' + subs.map(([k, n]) => '<button class="chip" data-rfilter="' + k + '" aria-pressed="' + (rappelFilter === k) + '">' + n + "</button>").join("") + "</div>";
     html += '<div class="deck-grid">';
     CHAPTERS.filter(c => rappelFilter === "all" || SUBJECTS[c.subj].color === rappelFilter).forEach(c => {

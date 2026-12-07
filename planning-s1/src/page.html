@@ -1,0 +1,1119 @@
+<title>Planning S1 LAS 2 STAPS</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Source+Sans+3:wght@400;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: a coach's whiteboard week. Day columns on cool court paper, subjects worn as coloured jersey tags. */
+:root {
+  --bg: #f2f5f7; --surface: #ffffff; --ink: #14212b; --muted: #586874; --line: #d3dce3; --accent: #1f5bd6;
+  --sv: #c2384f; --adcp: #b86f0e; --psy: #6d4fc4; --soc: #11806f; --apsa: #4a8420; --rev: #46545f; --min: #a1307b; --pha: #0a7ca3; --si: #3346a8;
+  --k1: #1f63c9; --k2: #0d8576; --k3: #b8650b; --k4: #7447c9; --k5: #c0336a; --k6: #3b7f22;
+  --good: #1d7a45; --warn: #b5520e;
+  --f-display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --f-body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+  --r: 8px;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #0e161c; --surface: #16212a; --ink: #e6edf2; --muted: #95a6b3; --line: #2a3843; --accent: #7ba3ff;
+  --sv: #f07086; --adcp: #f0a646; --psy: #a88ff5; --soc: #43c3b3; --apsa: #8bc75a; --rev: #a2afba; --min: #e98bcb; --pha: #52c2e6; --si: #9aa8ff;
+  --k1: #6fa6ff; --k2: #46cbb7; --k3: #f2a54a; --k4: #b195ff; --k5: #f77fae; --k6: #8fd067;
+  --good: #5fd08e; --warn: #f39a5b; color-scheme: dark; } }
+:root[data-theme="dark"] {
+  --bg: #0e161c; --surface: #16212a; --ink: #e6edf2; --muted: #95a6b3; --line: #2a3843; --accent: #7ba3ff;
+  --sv: #f07086; --adcp: #f0a646; --psy: #a88ff5; --soc: #43c3b3; --apsa: #8bc75a; --rev: #a2afba; --min: #e98bcb; --pha: #52c2e6; --si: #9aa8ff;
+  --k1: #6fa6ff; --k2: #46cbb7; --k3: #f2a54a; --k4: #b195ff; --k5: #f77fae; --k6: #8fd067;
+  --good: #5fd08e; --warn: #f39a5b; color-scheme: dark; }
+
+* { box-sizing: border-box; }
+body { background: var(--bg); color: var(--ink); font-family: var(--f-body); font-size: 15px; line-height: 1.45; }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--surface); }
+.wrap { max-width: 1240px; margin: 0 auto; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+h1, h2, h3 { font-family: var(--f-display); font-weight: 700; letter-spacing: .01em; text-wrap: balance; margin: 0; line-height: 1.1; }
+button { font: inherit; color: inherit; }
+a { color: var(--accent); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+
+.s-sv { --c: var(--sv); } .s-adcp { --c: var(--adcp); } .s-psy { --c: var(--psy); } .s-soc { --c: var(--soc); } .s-apsa { --c: var(--apsa); } .s-rev { --c: var(--rev); } .s-min { --c: var(--min); } .s-pha { --c: var(--pha); } .s-si { --c: var(--si); }
+.fiche { display: flex; flex-direction: column; gap: 12px; border-left: 3px solid var(--pha); padding: 2px 0 2px 14px; }
+.fiche h4 { margin: 0 0 4px; font-family: var(--f-display); font-size: 19px; letter-spacing: .01em; }
+.fiche ul { gap: 5px; }
+.fiche-src { font-size: 13px; color: var(--muted); background: var(--bg); border: 1px solid var(--line); border-radius: var(--r); padding: 8px 10px; margin: 0; }
+details.fold > summary { cursor: pointer; font-weight: 700; color: var(--accent); padding: 4px 0; }
+details.fold[open] > summary { margin-bottom: 10px; }
+/* ---------- Lecteur de cours plein écran ---------- */
+body.reading { overflow: hidden; }
+.reader { position: fixed; inset: 0; z-index: 40; background: var(--bg); overflow-y: auto; overscroll-behavior: contain; }
+.reader[hidden] { display: none; }
+.rd-bar { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; padding: max(10px, env(safe-area-inset-top, 0px)) max(16px, 3vw) 10px; background: var(--surface); border-bottom: 1px solid var(--line); box-shadow: 0 2px 10px rgba(10, 20, 30, .06); }
+.rd-bar .rd-crumb { flex: 1; min-width: 140px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.rd-bar .rd-crumb small { display: block; font-weight: 400; color: var(--muted); font-size: 12.5px; }
+.rd-bar .btn.on { background: var(--good); border-color: var(--good); color: #fff; }
+.rd-hero { padding: clamp(24px, 4vw, 52px) max(16px, 5vw) clamp(20px, 3vw, 36px); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 26%, var(--surface)) 0%, color-mix(in srgb, var(--c) 8%, var(--bg)) 55%, var(--bg) 100%); border-bottom: 1px solid var(--line); }
+.rd-hero-in { max-width: 1400px; margin: 0 auto; display: flex; flex-direction: column; gap: 14px; }
+.rd-hero h1 { font-size: clamp(32px, 4.6vw, 62px); line-height: 1.02; max-width: 26ch; }
+.rd-hook { font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; max-width: 72ch; margin: 0; }
+.rd-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+.rd-pill { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); font-size: 14px; font-weight: 600; }
+.rd-pill.main { background: var(--c); border-color: var(--c); color: #fff; }
+.rd-src { font-size: 13.5px; color: var(--muted); max-width: 90ch; margin: 0; }
+.rd-tabs { display: flex; gap: 8px; flex-wrap: wrap; }
+.rd-tabs button { border: 2px solid var(--c); background: var(--surface); color: var(--ink); border-radius: 10px; padding: 8px 14px; font-weight: 700; cursor: pointer; }
+.rd-tabs button[aria-pressed="true"] { background: var(--c); color: #fff; }
+.rd-body { display: grid; grid-template-columns: 250px minmax(0, 1fr); gap: clamp(20px, 3vw, 40px); padding: 28px max(16px, 5vw) 72px; max-width: 1500px; margin: 0 auto; }
+.rd-toc { position: sticky; top: 84px; align-self: start; display: flex; flex-direction: column; gap: 2px; }
+.rd-toc .sect-lbl { padding: 0 10px 6px; }
+.rd-toc button { display: flex; gap: 10px; align-items: center; text-align: left; border: 0; background: none; padding: 7px 10px; border-radius: 8px; cursor: pointer; color: var(--ink); font-size: 14.5px; line-height: 1.25; }
+.rd-toc button:hover { background: var(--surface); }
+.rd-toc .n, .rd-sec h2 .n { flex: none; display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--k); color: #fff; font: 700 13px var(--f-mono); }
+.rd-main { min-width: 0; font-size: 17px; line-height: 1.55; }
+.rd-sec { --k: var(--k1); background: var(--surface); border: 1px solid var(--line); border-top: 6px solid var(--k); border-radius: 16px; padding: clamp(18px, 2.4vw, 32px); margin-bottom: 24px; scroll-margin-top: 84px; display: flex; flex-direction: column; gap: 14px; }
+.rd-sec h2 { display: flex; align-items: center; gap: 12px; font-size: clamp(24px, 2.5vw, 34px); color: var(--k); }
+.rd-sec h2 .n { width: 34px; height: 34px; font-size: 15px; }
+.rd-main p { margin: 0; max-width: 85ch; }
+.rd-ul { margin: 0; padding-left: 22px; display: flex; flex-direction: column; gap: 6px; }
+.rd-tabwrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 12px; }
+.rd-tab { border-collapse: collapse; width: 100%; font-size: 16px; }
+.rd-tab th { text-align: left; padding: 10px 14px; background: color-mix(in srgb, var(--k) 18%, var(--surface)); font-family: var(--f-display); font-size: 18px; letter-spacing: .02em; vertical-align: bottom; }
+.rd-tab td { padding: 10px 14px; border-top: 1px solid var(--line); vertical-align: top; }
+.rd-tab tbody tr:nth-child(even) td { background: color-mix(in srgb, var(--k) 5%, var(--surface)); }
+.rd-tab td:first-child { font-weight: 600; }
+.rd-key, .rd-warn { border-radius: 12px; padding: 14px 18px; border-left: 6px solid var(--k); background: color-mix(in srgb, var(--k) 12%, var(--surface)); }
+.rd-key::before, .rd-warn::before { content: "À retenir"; display: block; font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: .09em; color: var(--k); margin-bottom: 4px; }
+.rd-warn { border-left-color: var(--warn); background: color-mix(in srgb, var(--warn) 11%, var(--surface)); }
+.rd-warn::before { content: "Attention, piège"; color: var(--warn); }
+.rd-defs, .rd-grid, .rd-stats, .rd-cmp { display: grid; gap: 12px; }
+.rd-defs { grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); }
+.rd-grid { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.rd-stats { grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); }
+.rd-cmp { grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); }
+.rd-defs > div, .rd-grid > div { background: color-mix(in srgb, var(--k) 7%, var(--surface)); border: 1px solid color-mix(in srgb, var(--k) 25%, var(--line)); border-radius: 12px; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.rd-defs b, .rd-grid b { color: var(--k); font-family: var(--f-display); font-size: 20px; letter-spacing: .01em; line-height: 1.15; }
+.rd-stats > div { border-radius: 14px; padding: 14px 16px; background: var(--k); color: #fff; display: flex; flex-direction: column; gap: 2px; }
+.rd-stats b { font-family: var(--f-display); font-size: clamp(34px, 3.4vw, 46px); line-height: 1; }
+.rd-stats span { font-size: 14.5px; line-height: 1.35; opacity: .95; }
+.rd-steps { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; counter-reset: st; }
+.rd-steps li { counter-increment: st; position: relative; flex: 1 1 160px; background: color-mix(in srgb, var(--k) 9%, var(--surface)); border: 1px solid color-mix(in srgb, var(--k) 30%, var(--line)); border-radius: 12px; padding: 34px 14px 12px; font-size: 15.5px; line-height: 1.4; }
+.rd-steps li::before { content: counter(st); position: absolute; top: 8px; left: 12px; width: 22px; height: 22px; border-radius: 50%; background: var(--k); color: #fff; font: 700 12px/22px var(--f-mono); text-align: center; }
+.rd-steps li:not(:last-child)::after { content: "→"; position: absolute; top: 6px; right: 10px; color: var(--k); font-weight: 700; }
+.rd-formula { display: flex; flex-direction: column; gap: 6px; align-items: center; text-align: center; padding: 18px; border-radius: 12px; background: color-mix(in srgb, var(--k) 10%, var(--surface)); border: 2px dashed color-mix(in srgb, var(--k) 55%, var(--line)); }
+.rd-formula code { font-family: var(--f-mono); font-size: clamp(18px, 2vw, 26px); font-weight: 500; color: var(--k); }
+.rd-formula span { font-size: 14.5px; color: var(--muted); max-width: 80ch; }
+.rd-cmp > div { border-radius: 14px; overflow: hidden; border: 1px solid color-mix(in srgb, var(--k) 35%, var(--line)); background: var(--surface); }
+.rd-cmp h4 { margin: 0; padding: 10px 16px; background: var(--k); color: #fff; font-family: var(--f-display); font-size: 20px; letter-spacing: .01em; }
+.rd-cmp ul { margin: 0; padding: 12px 16px 14px 34px; display: flex; flex-direction: column; gap: 6px; }
+.rd-end { border-radius: 18px; padding: clamp(20px, 2.6vw, 34px); background: linear-gradient(135deg, color-mix(in srgb, var(--c) 22%, var(--surface)), var(--surface)); border: 2px solid var(--c); display: flex; flex-direction: column; gap: 14px; scroll-margin-top: 84px; }
+.rd-end h2 { font-size: clamp(26px, 2.8vw, 38px); }
+.rd-end ul { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 8px 20px; }
+.rd-end li { display: flex; gap: 10px; align-items: baseline; }
+.rd-end li::before { content: "✓"; flex: none; color: var(--c); font-weight: 700; }
+.rd-end .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.rd-files { display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 15px; }
+
+/* ---------- Fiche rapide (révisions) ---------- */
+.kp-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 8px; }
+.kp { width: 100%; display: flex; gap: 12px; align-items: flex-start; text-align: left; padding: 11px 14px; border-radius: 12px; border: 1px solid color-mix(in srgb, var(--k) 28%, var(--line)); background: color-mix(in srgb, var(--k) 6%, var(--surface)); color: var(--ink); font: inherit; font-size: 16px; line-height: 1.45; cursor: pointer; }
+.kp:hover { border-color: var(--k); }
+.kp .ck { flex: none; width: 22px; height: 22px; margin-top: 1px; border-radius: 50%; border: 2px solid var(--k); display: grid; place-items: center; font-size: 13px; font-weight: 700; color: transparent; }
+.kp[aria-pressed="true"] { background: color-mix(in srgb, var(--good) 12%, var(--surface)); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.kp[aria-pressed="true"] .ck { background: var(--good); border-color: var(--good); color: #fff; }
+.rd-sec .sec-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.rd-sec .sec-meta .grow { flex: 1; }
+.kp-count { font-weight: 700; font-size: 14px; color: var(--muted); }
+.ann-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 12px; }
+.ann { border-radius: 14px; border: 1px solid color-mix(in srgb, var(--k) 35%, var(--line)); background: var(--surface); overflow: hidden; }
+.ann h4 { margin: 0; padding: 10px 16px; background: var(--k); color: #fff; font-family: var(--f-display); font-size: 20px; letter-spacing: .01em; }
+.ann .ann-in { padding: 12px 16px 14px; display: flex; flex-direction: column; gap: 8px; }
+.ann .ann-in p { margin: 0; font-size: 14.5px; color: var(--muted); }
+.ann .links a { display: inline-block; }
+@media (max-width: 980px) {
+  .rd-body { grid-template-columns: 1fr; padding-top: 16px; }
+  .rd-toc { position: static; flex-direction: row; overflow-x: auto; gap: 6px; padding-bottom: 4px; }
+  .rd-toc .sect-lbl { display: none; }
+  .rd-toc button { flex: none; background: var(--surface); border: 1px solid var(--line); }
+  .rd-main { font-size: 16px; }
+  .rd-steps li:not(:last-child)::after { content: "↓"; }
+}
+@media (max-width: 560px) { .rd-bar .hide-s { display: none; } }
+
+
+/* Header */
+header.top { background: var(--surface); border-bottom: 1px solid var(--line); position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; }
+@media (max-width: 820px) { header.top { position: static; } }
+.top .wrap { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 24px; padding-block: 12px; }
+.brand { display: flex; flex-direction: column; min-width: 0; }
+.brand h1 { font-size: 26px; text-transform: uppercase; }
+.brand span { color: var(--muted); font-size: 13px; }
+.meter { display: flex; align-items: center; gap: 10px; margin-left: auto; font-size: 13px; color: var(--muted); }
+.meter .bar { width: 140px; height: 8px; border-radius: 99px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; }
+.meter .bar i { display: block; height: 100%; background: var(--accent); width: 0; transition: width .3s; }
+.meter b { color: var(--ink); font-variant-numeric: tabular-nums; }
+nav.tabs { display: flex; gap: 4px; width: 100%; overflow-x: auto; }
+nav.tabs a { text-decoration: none; color: var(--muted); padding: 8px 12px; border-radius: 6px; font-weight: 600; white-space: nowrap; }
+nav.tabs a[aria-current="page"] { color: var(--ink); background: color-mix(in srgb, var(--accent) 12%, var(--surface)); }
+
+main { padding-block: 20px 60px; }
+.view-head { display: flex; flex-wrap: wrap; align-items: end; gap: 12px 20px; margin-bottom: 16px; }
+.view-head h2 { font-size: 30px; }
+.view-head p { margin: 4px 0 0; color: var(--muted); max-width: 65ch; }
+.spacer { flex: 1; }
+.btn { border: 1px solid var(--line); background: var(--surface); border-radius: 6px; padding: 7px 12px; cursor: pointer; font-weight: 600; }
+.btn:hover { border-color: var(--accent); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--surface); }
+.chips { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip { border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 5px 12px; cursor: pointer; font-weight: 600; font-size: 14px; }
+.chip[aria-pressed="true"] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.tag { display: inline-block; font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; color: var(--c); background: color-mix(in srgb, var(--c) 13%, var(--surface)); padding: 2px 7px; border-radius: 4px; }
+.time { font-family: var(--f-mono); font-size: 11.5px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+/* Week grid (desktop) */
+.week { display: grid; grid-template-columns: 72px repeat(5, minmax(0, 1fr)); gap: 6px; }
+.week .dh { font-family: var(--f-display); font-size: 19px; text-transform: uppercase; padding: 4px 2px; }
+.week .dh small { display: block; font-family: var(--f-body); font-size: 12px; color: var(--muted); text-transform: none; font-weight: 600; }
+.week .dh.today { color: var(--accent); }
+.week .rl { font-family: var(--f-mono); font-size: 11px; color: var(--muted); padding-top: 8px; }
+.slot { min-width: 0; text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 9px 10px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; position: relative; }
+.slot:hover { border-color: var(--c, var(--accent)); }
+.slot.study { background: color-mix(in srgb, var(--c) 7%, var(--surface)); }
+.slot .ttl { font-weight: 600; font-size: 14px; line-height: 1.25; }
+.slot .meta { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+.slot.done { opacity: .62; }
+.slot.done .ttl { text-decoration: line-through; text-decoration-color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.check { width: 18px; height: 18px; border-radius: 50%; border: 1.5px solid var(--line); flex: none; display: grid; place-items: center; font-size: 11px; }
+.slot.done .check { background: var(--good); border-color: var(--good); color: var(--surface); }
+.slot.rappel { background: transparent; border-style: dashed; padding: 6px 10px; }
+.slot.rappel .ttl { font-size: 13px; }
+.slot.rappel .sub { font-size: 12px; color: var(--muted); }
+.slot.rappel.done { opacity: .55; }
+.off { border-radius: var(--r); background: repeating-linear-gradient(135deg, transparent 0 8px, color-mix(in srgb, var(--line) 45%, transparent) 8px 9px); display: grid; place-items: center; color: var(--muted); font-weight: 600; font-size: 13px; text-align: center; padding: 8px; }
+.slot.study[draggable="true"] { cursor: grab; }
+.slot.dragging { opacity: .4; }
+.slot.picked { outline: 2px dashed var(--accent); outline-offset: 2px; }
+.over { outline: 2px solid var(--accent) !important; outline-offset: 2px; }
+.off.drop { border: 1px dashed var(--line); min-height: 64px; }
+.off.drop.target { border-color: var(--accent); color: var(--accent); cursor: pointer; background: color-mix(in srgb, var(--accent) 6%, transparent); }
+.movebar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; border: 1px solid var(--accent); background: color-mix(in srgb, var(--accent) 10%, var(--surface)); border-radius: var(--r); padding: 10px 14px; margin-bottom: 14px; position: sticky; top: calc(env(safe-area-inset-top, 0px) + 112px); z-index: 4; }
+@media (max-width: 820px) { .movebar { top: env(safe-area-inset-top, 0px); } }
+.lunch { border-radius: var(--r); color: var(--muted); font-size: 12px; text-align: center; padding: 4px; border: 1px solid transparent; font-family: var(--f-mono); }
+
+.mobile-week { display: none; }
+@media (max-width: 820px) {
+  .week { display: none; }
+  .mobile-week { display: flex; flex-direction: column; gap: 18px; }
+  .mday h3 { font-size: 20px; text-transform: uppercase; margin-bottom: 8px; }
+  .mday h3 small { font-family: var(--f-body); font-size: 13px; color: var(--muted); text-transform: none; margin-left: 6px; }
+  .mday .list { display: flex; flex-direction: column; gap: 6px; }
+}
+
+.legend { display: flex; flex-wrap: wrap; gap: 8px 14px; margin-top: 18px; font-size: 13px; color: var(--muted); align-items: center; }
+.legend .tag { margin-right: 4px; }
+.setting { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.setting input { font: inherit; color: var(--ink); background: var(--surface); border: 1px solid var(--line); border-radius: 6px; padding: 5px 8px; }
+
+/* Today */
+.today-grid { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+@media (max-width: 820px) { .today-grid { grid-template-columns: minmax(0, 1fr); } }
+.timeline { display: flex; flex-direction: column; gap: 6px; }
+.tl-row { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 10px; align-items: stretch; }
+.tl-row .time { padding-top: 10px; }
+.tl-row.now .time { color: var(--accent); font-weight: 700; }
+.tl-row.now .slot { box-shadow: 0 0 0 2px var(--accent); }
+.panel { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+.panel h3 { font-size: 21px; }
+.panel p { margin: 0; color: var(--muted); }
+.daynav { display: flex; gap: 6px; align-items: center; }
+
+/* Chapters */
+.ue { margin-bottom: 26px; }
+.ue > h3 { font-size: 22px; text-transform: uppercase; margin-bottom: 10px; display: flex; gap: 10px; align-items: baseline; }
+.ue > h3 small { font-family: var(--f-body); font-size: 13px; color: var(--muted); text-transform: none; font-weight: 600; }
+.chgrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 10px; }
+.ch { background: var(--surface); border: 1px solid var(--line); border-radius: var(--r); padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.ch h4 { margin: 0; font-size: 15.5px; line-height: 1.25; }
+.ch .when { font-size: 12.5px; color: var(--muted); }
+.ch .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.pips { display: flex; gap: 3px; }
+.pips i { width: 14px; height: 6px; border-radius: 3px; background: var(--line); }
+.pips i.on { background: var(--good); }
+.mini { font-size: 12.5px; color: var(--muted); }
+.links { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+
+/* Rappels */
+.deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
+.deck { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: var(--r); padding: 10px 12px; cursor: pointer; display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.deck:hover { border-color: var(--c); }
+.deck b { font-size: 14px; line-height: 1.25; }
+.boxes { display: flex; gap: 2px; height: 6px; border-radius: 3px; overflow: hidden; background: var(--line); }
+.boxes i { display: block; height: 100%; }
+.smart { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 12px; align-items: center; margin-bottom: 18px; }
+@media (max-width: 600px) { .smart { grid-template-columns: minmax(0, 1fr); } }
+.stat-row { display: flex; gap: 22px; flex-wrap: wrap; }
+.stat-row div { display: flex; flex-direction: column; }
+.stat-row b { font-family: var(--f-display); font-size: 30px; line-height: 1; font-variant-numeric: tabular-nums; }
+.stat-row span { font-size: 12.5px; color: var(--muted); }
+
+/* Dialog */
+dialog { border: 1px solid var(--line); background: var(--surface); color: var(--ink); border-radius: 12px; padding: 0; width: min(640px, calc(100vw - 32px)); max-height: calc(100vh - 48px); }
+dialog::backdrop { background: rgba(10, 18, 24, .45); }
+.dlg { padding: 20px; display: flex; flex-direction: column; gap: 14px; }
+.dlg-head { display: flex; gap: 12px; align-items: start; }
+.dlg-head h3 { font-size: 26px; flex: 1; }
+.x { border: none; background: none; font-size: 24px; line-height: 1; cursor: pointer; color: var(--muted); padding: 2px 6px; }
+.dlg ul { margin: 0; padding-left: 20px; display: flex; flex-direction: column; gap: 4px; }
+.dlg .acts { display: flex; gap: 8px; flex-wrap: wrap; }
+.sect-lbl { font-size: 11.5px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; color: var(--muted); }
+
+/* Flashcard */
+.card { border: 1px solid var(--line); border-radius: 10px; padding: 22px 20px; min-height: 180px; display: flex; flex-direction: column; gap: 14px; justify-content: center; background: color-mix(in srgb, var(--c) 6%, var(--surface)); }
+.card .q { font-size: 19px; font-weight: 600; line-height: 1.35; }
+.card .a { font-size: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+.qprog { display: flex; justify-content: space-between; align-items: center; font-size: 13px; color: var(--muted); }
+.btn.good { border-color: var(--good); color: var(--good); }
+.btn.warn { border-color: var(--warn); color: var(--warn); }
+.summary { display: flex; align-items: baseline; gap: 4px; }
+.summary b { font-family: var(--f-display); font-size: 56px; line-height: 1; }
+.summary .over { font-family: var(--f-display); font-size: 26px; color: var(--muted); }
+.qchap { font-size: 13px; color: var(--muted); }
+.qchap .kind { margin-left: 6px; font-weight: 700; color: var(--ink); }
+.timer { font-family: var(--f-mono); color: var(--ink); }
+.timer.late { color: var(--warn); }
+.opts { display: grid; gap: 8px; }
+.opts.two { grid-template-columns: 1fr 1fr; }
+.opt { text-align: left; border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 12px; cursor: pointer; display: flex; gap: 10px; align-items: baseline; font-size: 15px; }
+.opt span { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.opt:hover:not(:disabled) { border-color: var(--accent); }
+.opt:disabled { cursor: default; }
+.opt.ok { border-color: var(--good); background: color-mix(in srgb, var(--good) 14%, var(--surface)); }
+.opt.ko { border-color: var(--warn); background: color-mix(in srgb, var(--warn) 14%, var(--surface)); }
+.fb { font-size: 14.5px; border-top: 1px solid var(--line); padding-top: 10px; }
+.fb.good b { color: var(--good); } .fb.bad b { color: var(--warn); }
+.recap { max-height: 40vh; overflow-y: auto; }
+.recap li { font-size: 14px; }
+.grades { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 8px; }
+.grade { border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; min-width: 0; }
+.grade b { font-family: var(--f-display); font-size: 26px; line-height: 1; }
+.grade.ok b { color: var(--good); } .grade.ko b { color: var(--warn); }
+.grade span { font-size: 12px; color: var(--muted); }
+.grade small { font-size: 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.empty { color: var(--muted); padding: 30px 0; text-align: center; }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="brand">
+      <h1>Planning S1 · LAS 2 STAPS</h1>
+      <span id="range"></span>
+    </div>
+    <div class="meter" title="Séances de cours, TD, annales et révisions cochées">
+      <span>Séances faites</span>
+      <span class="bar"><i id="barFill"></i></span>
+      <b id="doneCount">0/0</b>
+    </div>
+    <nav class="tabs" aria-label="Vues">
+      <a href="#aujourdhui" data-view="aujourdhui">Aujourd'hui</a>
+      <a href="#semaine" data-view="semaine">Semaine</a>
+      <a href="#chapitres" data-view="chapitres">Chapitres</a>
+      <a href="#rappels" data-view="rappels">Rappels</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section id="v-aujourdhui" hidden></section>
+  <section id="v-semaine" hidden></section>
+  <section id="v-chapitres" hidden></section>
+  <section id="v-rappels" hidden></section>
+</main>
+
+<div id="reader" class="reader" hidden role="dialog" aria-modal="true" aria-label="Cours"></div>
+<dialog id="dlg"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script>
+/*__DATA__*/
+</script>
+<script>
+(function () {
+  "use strict";
+  const STORE_KEY = "planning-s1-las2-v2";
+  const DEFAULT_START = "2026-11-02";
+  const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
+  const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
+  const FULL = { R1: ["08:00", "08:15"], A: ["08:15", "10:00"], B: ["10:15", "12:00"], R2: ["14:00", "14:15"], C: ["14:15", "16:00"], D: ["16:15", "18:00"] };
+  const BOX_COLORS = ["var(--warn)", "color-mix(in srgb, var(--good) 35%, var(--line))", "color-mix(in srgb, var(--good) 65%, var(--line))", "var(--good)"];
+
+  /* ---------- state ---------- */
+  let state = { done: {}, boxes: {}, start: DEFAULT_START };
+  try { const raw = localStorage.getItem(STORE_KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
+  function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
+
+  const NW = SCHEDULE.length, ND = NW * 5, LAST = ND - 1;
+  const CH = {}; CHAPTERS.forEach(c => { CH[c.id] = c; if (typeof EXTRA !== "undefined" && EXTRA[c.id]) c.cards = c.cards.concat(EXTRA[c.id]); });
+  const subjOf = c => SUBJECTS[c.subj];
+  const cardId = (ch, i) => ch + "." + i;
+
+  /* ---------- dates ---------- */
+  function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
+  function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
+  function startDate() { return parseDate(state.start || DEFAULT_START); }
+  function dateOf(g) { const s = startDate(); const w = Math.floor(g / 5), d = g % 5; const r = new Date(s); r.setDate(s.getDate() + w * 7 + d); return r; }
+  function fmt(d) { return d.getDate() + " " + MONTHS[d.getMonth()]; }
+  function todayIndex() {
+    const t = new Date(); t.setHours(0, 0, 0, 0);
+    for (let g = 0; g < ND; g++) { if (dateOf(g).getTime() === t.getTime()) return g; }
+    return -1;
+  }
+  function snapMonday(d) { const day = (d.getDay() + 6) % 7; const r = new Date(d); r.setDate(d.getDate() - day); return r; }
+
+  /* ---------- build the plan ---------- */
+  // Créneaux de travail possibles : lun., mer., jeu. A-D ; mar., ven. C-D seulement (matin libre).
+  const POS_ORDER = { A: 1, B: 2, C: 3, D: 4 };
+  function posLabels(d) { return (d === 1 || d === 4) ? ["C", "D"] : ["A", "B", "C", "D"]; }
+  function posKey(w, d, lbl) { return "w" + w + "d" + d + lbl; }
+  function parsePos(k) { const m = /^w(\d)d(\d)([ABCD])$/.exec(k); return m ? { w: +m[1], d: +m[2], lbl: m[3] } : null; }
+  function baseCode(w, d, lbl) {
+    const blocks = SCHEDULE[w][d];
+    const labels = blocks.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"];
+    const i = labels.indexOf(lbl);
+    return i >= 0 ? blocks[i] : null;
+  }
+  function codeAt(w, d, lbl) {
+    const k = posKey(w, d, lbl);
+    if (state.layout && Object.prototype.hasOwnProperty.call(state.layout, k)) return state.layout[k];
+    return baseCode(w, d, lbl);
+  }
+  const DAYS = [];
+  const completion = {}; // chapter id -> day index of its last session (+0.5 if afternoon)
+  const sessionsOf = {}; // chapter id -> [{g, part, key, lbl}]
+  const STUDY_KEYS = [];
+  function rappelChapters(g, which) {
+    const out = [];
+    const full = DAYS[g].full;
+    const want = which === "R1" ? [[1, "Hier"], [3, "J-3"]] : (full ? [[0, "Ce matin"], [7, "J-7"], [14, "J-14"]] : [[1, "Hier"], [3, "J-3"], [7, "J-7"], [14, "J-14"]]);
+    Object.keys(completion).forEach(id => {
+      const c = completion[id]; const day = Math.floor(c); const afternoon = c % 1 !== 0;
+      want.forEach(([lag, label]) => {
+        if (lag === 0) { if (day === g && !afternoon) out.push({ id, label }); }
+        else if (g - day === lag) out.push({ id, label });
+      });
+    });
+    out.sort((a, b) => completion[a.id] - completion[b.id]);
+    return out;
+  }
+  function buildPlan() {
+    DAYS.length = 0; STUDY_KEYS.length = 0;
+    Object.keys(completion).forEach(k => delete completion[k]);
+    Object.keys(sessionsOf).forEach(k => delete sessionsOf[k]);
+    for (let w = 0; w < NW; w++) {
+      for (let d = 0; d < 5; d++) {
+        const g = w * 5 + d;
+        const slots = [];
+        posLabels(d).forEach(lbl => {
+          const code = codeAt(w, d, lbl);
+          if (!code) return;
+          const key = posKey(w, d, lbl);
+          const items = code.split("+").map(part => {
+            if (REVIEWS[part]) return { review: part };
+            const [id, p] = part.split(":");
+            return { ch: id, part: Number(p) };
+          });
+          items.forEach(it => { if (it.ch) (sessionsOf[it.ch] = sessionsOf[it.ch] || []).push({ g, part: it.part, key, lbl, it }); });
+          slots.push({ key, kind: "study", lbl, time: FULL[lbl], items });
+          STUDY_KEYS.push(key);
+        });
+        const full = slots.some(s => s.lbl === "A" || s.lbl === "B");
+        DAYS.push({ g, w, d, full, slots, morning: posLabels(d).length === 4 });
+      }
+    }
+    // Les parties sont renumérotées dans l'ordre où elles tombent dans le planning,
+    // et le chapitre compte comme vu après sa dernière séance.
+    Object.keys(sessionsOf).forEach(id => {
+      const list = sessionsOf[id].sort((a, b) => (a.g * 10 + POS_ORDER[a.lbl]) - (b.g * 10 + POS_ORDER[b.lbl]));
+      list.forEach((s, i) => { s.part = i + 1; s.it.part = i + 1; });
+      const last = list[list.length - 1];
+      completion[id] = last.g + (last.lbl === "C" || last.lbl === "D" ? 0.5 : 0);
+    });
+    DAYS.forEach(day => {
+      const g = day.g;
+      if (day.full) day.slots.unshift({ key: posKey(day.w, day.d, "R1").replace("dR", "dR"), kind: "rappel", lbl: "R1", time: FULL.R1, list: rappelChapters(g, "R1") });
+      const idx = day.slots.findIndex(s => s.lbl === "C" || s.lbl === "D");
+      if (idx >= 0) day.slots.splice(idx, 0, { key: "w" + day.w + "d" + day.d + "R2", kind: "rappel", lbl: "R2", time: FULL.R2, list: rappelChapters(g, "R2") });
+    });
+  }
+  // Nouvelle version du planning de base : on garde les déplacements de la semaine 1, on oublie ceux des semaines suivantes.
+  if (state.schedVer !== SCHEDULE_VERSION) {
+    if (state.layout) Object.keys(state.layout).forEach(k => { if (!/^w0/.test(k)) delete state.layout[k]; });
+    state.schedVer = SCHEDULE_VERSION; save();
+  }
+  // La semaine 5 a sa propre version : on ne touche pas aux déplacements des semaines 1 à 4.
+  // Semaine 5 vidée (examens) : les cours déjà faits en semaine 5 sont reportés comme faits en semaines 6 et 7.
+  if (typeof OLD_W5 !== "undefined" && !state.migW6) {
+    const doneParts = new Set();
+    OLD_W5.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const k = "w4d" + d + lbl; const code = state.layout && Object.prototype.hasOwnProperty.call(state.layout, k) ? state.layout[k] : bl[i]; if (state.done[k] && code) code.split("+").forEach(x => { if (!REVIEWS[x]) doneParts.add(x); }); }); });
+    Object.keys(state.done).forEach(k => { if (/^w4d/.test(k)) delete state.done[k]; });
+    if (state.layout) Object.keys(state.layout).forEach(k => { if (/^w4d/.test(k)) delete state.layout[k]; });
+    SCHEDULE.forEach((wk, w) => { if (w < 5) return; wk.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const code = bl[i]; if (code && code.split("+").every(x => doneParts.has(x))) state.done[posKey(w, d, lbl)] = true; }); }); });
+    state.migW6 = 1; save();
+  }
+  if (typeof W5_VERSION !== "undefined" && state.w5ver !== W5_VERSION) {
+    if (state.layout) Object.keys(state.layout).forEach(k => { if (/^w4/.test(k)) delete state.layout[k]; });
+    state.w5ver = W5_VERSION; save();
+  }
+  // Chapitres retirés du programme (embryologie) : on nettoie les blocs déplacés et les cartes enregistrées.
+  (function () {
+    const known = id => CHAPTERS.some(c => c.id === id);
+    let changed = false;
+    if (state.layout) Object.keys(state.layout).forEach(k => {
+      const code = state.layout[k];
+      if (code) {
+        const keep = code.split("+").filter(part => REVIEWS[part] || known(part.split(":")[0]));
+        const nc = keep.length ? keep.join("+") : null;
+        if (nc !== code) { state.layout[k] = nc; changed = true; }
+      }
+      const pos = parsePos(k);
+      if (pos && state.layout[k] === baseCode(pos.w, pos.d, pos.lbl)) { delete state.layout[k]; changed = true; }
+    });
+    ["boxes", "seen"].forEach(f => { if (state[f]) Object.keys(state[f]).forEach(k => { if (!known(k.slice(0, k.lastIndexOf(".")))) { delete state[f][k]; changed = true; } }); });
+    // Un bloc ajouté au planning de base sur une case qu'un ancien déplacement occupe : on le replace dans une case libre.
+    if (state.layout && Object.keys(state.layout).length) {
+      const eff = {}, base = {}, present = new Set();
+      SCHEDULE.forEach((wk, w) => wk.forEach((_, d) => posLabels(d).forEach(lbl => { const k = posKey(w, d, lbl); eff[k] = codeAt(w, d, lbl); base[k] = baseCode(w, d, lbl); })));
+      Object.values(eff).forEach(c => { if (c) c.split("+").forEach(x => present.add(x)); });
+      const today = todayIndex();
+      Object.keys(base).forEach(k => {
+        const bc = base[k]; if (!bc || bc.split("+").every(x => present.has(x))) return;
+        const p0 = parsePos(k), g0 = p0.w * 5 + p0.d;
+        // une révision retirée du planning de base, restée sur une case déplacée, libère aussi sa case
+        const orphan = c => !!c && !!REVIEWS[c] && !Object.values(base).some(x => x && x.split("+").includes(c));
+        const free = Object.keys(eff).filter(f => (eff[f] === null || orphan(eff[f])) && (p => p.w * 5 + p.d >= Math.max(today, 0))(parsePos(f)));
+        const pick = free.find(f => orphan(eff[f]) && parsePos(f).w === p0.w) || free.find(f => orphan(eff[f])) || free.find(f => state.layout[f] === null && parsePos(f).w === p0.w) || free.find(f => state.layout[f] === null) || free.find(f => parsePos(f).w * 5 + parsePos(f).d >= g0) || free[0];
+        if (pick) { state.layout[pick] = bc; eff[pick] = bc; bc.split("+").forEach(x => present.add(x)); changed = true; }
+      });
+    }
+    if (changed) save();
+  })();
+  buildPlan();
+
+  /* ---------- déplacement des blocs ---------- */
+  let moving = null; let resetArmed = false;
+  function moveSlot(from, to) {
+    if (!from || !to || from === to) return;
+    const a = parsePos(from), b = parsePos(to); if (!a || !b) return;
+    if (!posLabels(b.d).includes(b.lbl)) return;
+    const ca = codeAt(a.w, a.d, a.lbl), cb = codeAt(b.w, b.d, b.lbl);
+    state.layout = state.layout || {};
+    state.layout[to] = ca; state.layout[from] = cb;
+    // l'état « fait » suit le bloc
+    const da = !!state.done[from], db = !!state.done[to];
+    if (db) state.done[from] = true; else delete state.done[from];
+    if (da) state.done[to] = true; else delete state.done[to];
+    // nettoyer les entrées identiques au planning d'origine
+    [from, to].forEach(k => { const p = parsePos(k); if (state.layout[k] === baseCode(p.w, p.d, p.lbl)) delete state.layout[k]; });
+    save(); buildPlan();
+  }
+  function emptyCell(k, extraStyle) {
+    return '<div class="off drop' + (moving ? " target" : "") + '" data-pos="' + k + '"' + (extraStyle ? ' style="' + extraStyle + '"' : "") + ">" + (moving ? "Placer ici" : "Libre") + "</div>";
+  }
+
+  /* ---------- helpers ---------- */
+  function esc(s) { return String(s).replace(/[&<>"]/g, ch => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]); }
+  function slotInfo(slot) {
+    // returns {title, subj, color, partLabel}
+    if (slot.items.length === 1 && slot.items[0].review) {
+      const r = REVIEWS[slot.items[0].review];
+      return { title: r.title, color: "rev", tag: r.type === "annale" ? "Annale" : (r.type === "bilan" ? "Bilan" : "Révision") };
+    }
+    const parts = slot.items.map(it => CH[it.ch]);
+    const c0 = parts[0];
+    const title = slot.items.map(it => { const c = CH[it.ch]; return c.title + (c.parts > 1 ? " (" + it.part + "/" + c.parts + ")" : ""); }).join(" + ");
+    return { title, color: SUBJECTS[c0.subj].color, tag: SUBJECTS[c0.subj].name };
+  }
+  function findSlot(key) { for (const d of DAYS) for (const s of d.slots) if (s.key === key) return { day: d, slot: s }; return null; }
+  function updateMeter() {
+    const total = STUDY_KEYS.length; const n = STUDY_KEYS.filter(k => state.done[k]).length;
+    document.getElementById("doneCount").textContent = n + "/" + total;
+    document.getElementById("barFill").style.width = (100 * n / total) + "%";
+  }
+  function rangeText() {
+    const a = dateOf(0), b = dateOf(LAST);
+    document.getElementById("range").textContent = NW + " semaines · lun. " + fmt(a) + " → ven. " + fmt(b) + " " + b.getFullYear() + " · lun., mer., jeu. 8h-18h · mar., ven. 14h-18h";
+  }
+
+  function slotButton(slot, opts) {
+    opts = opts || {};
+    const done = !!state.done[slot.key];
+    if (slot.kind === "rappel") {
+      const names = slot.list.map(x => CH[x.id].title);
+      const sub = names.length ? slot.list.map(x => esc(x.label) + " : " + esc(CH[x.id].title)).slice(0, 3).join("<br>") + (names.length > 3 ? "<br>+ " + (names.length - 3) + " autre(s)" : "") : "Pas encore de chapitre vu : lance-toi !";
+      return '<button class="slot rappel' + (done ? " done" : "") + '" data-key="' + slot.key + '">' +
+        '<div class="meta"><span class="time">' + slot.time[0] + "-" + slot.time[1] + '</span><span class="check">' + (done ? "✓" : "") + "</span></div>" +
+        '<div class="ttl">Piqûre de rappel · 15 min</div><div class="sub">' + sub + "</div></button>";
+    }
+    const info = slotInfo(slot);
+    return '<button class="slot study s-' + info.color + (done ? " done" : "") + (moving === slot.key ? " picked" : "") + '" data-key="' + slot.key + '" data-pos="' + slot.key + '" draggable="true">' +
+      '<div class="meta"><span class="tag">' + esc(info.tag) + '</span><span class="check">' + (done ? "✓" : "") + "</span></div>" +
+      '<div class="ttl">' + esc(info.title) + "</div>" +
+      '<span class="time">' + slot.time[0] + "-" + slot.time[1] + "</span></button>";
+  }
+
+  /* ---------- views ---------- */
+  let curWeek = 0; let curDay = 0; let ti = -1;
+  function locateToday() {
+    ti = todayIndex();
+    if (ti >= 0) { curDay = ti; }
+    else {
+      const t = new Date(); t.setHours(0, 0, 0, 0);
+      curDay = LAST;
+      for (let g = 0; g < ND; g++) { if (dateOf(g) > t) { curDay = g; break; } }
+    }
+    curWeek = Math.floor(curDay / 5);
+  }
+  locateToday();
+
+  function renderWeek() {
+    const el = document.getElementById("v-semaine");
+    const w = curWeek;
+    let chips = '<div class="chips" role="group" aria-label="Choisir la semaine">';
+    for (let i = 0; i < NW; i++) chips += '<button class="chip" data-week="' + i + '" aria-pressed="' + (i === w) + '">Semaine ' + (i + 1) + "</button>";
+    chips += "</div>";
+    const days = DAYS.slice(w * 5, w * 5 + 5);
+    // desktop grid
+    let grid = '<div class="week"><div></div>';
+    days.forEach(d => { grid += '<div class="dh' + (d.g === ti ? " today" : "") + '">' + DAY_NAMES[d.d] + "<small>" + fmt(dateOf(d.g)) + "</small></div>"; });
+    const rows = [["R1", "08:00"], ["A", "08:15"], ["B", "10:15"], ["L", "12:00"], ["R2", "14:00"], ["C", "14:15"], ["D", "16:15"]];
+    rows.forEach(([lbl, t], ri) => {
+      grid += '<div class="rl" style="grid-column:1;grid-row:' + (ri + 2) + '">' + t + "</div>";
+      days.forEach((d, di) => {
+        const col = di + 2, row = ri + 2;
+        if (lbl === "L") { grid += '<div class="lunch" style="grid-column:' + col + ";grid-row:" + row + '">Pause 12h-14h</div>'; return; }
+        if (!d.morning && lbl === "R1") { grid += '<div class="off" style="grid-column:' + col + ";grid-row:" + row + ' / span 3">Matin libre<br>(pas de travail)</div>'; return; }
+        if (!d.morning && (lbl === "A" || lbl === "B")) return;
+        const s = d.slots.find(x => x.lbl === lbl);
+        if (!s) {
+          if (lbl === "R1" || lbl === "R2") { grid += '<div class="lunch" style="grid-column:' + col + ";grid-row:" + row + '">Pas de rappel</div>'; return; }
+          grid += emptyCell(posKey(d.w, d.d, lbl), "grid-column:" + col + ";grid-row:" + row); return;
+        }
+        grid += '<div style="grid-column:' + col + ";grid-row:" + row + ';display:grid">' + slotButton(s) + "</div>";
+      });
+    });
+    grid += "</div>";
+    // mobile list
+    let mob = '<div class="mobile-week">';
+    days.forEach(d => {
+      mob += '<div class="mday"><h3>' + DAY_NAMES[d.d] + "<small>" + fmt(dateOf(d.g)) + (d.morning ? "" : " · matin libre") + '</small></h3><div class="list">';
+      ["R1", "A", "B", "R2", "C", "D"].forEach(lbl => {
+        if (!d.morning && (lbl === "R1" || lbl === "A" || lbl === "B")) return;
+        const s = d.slots.find(x => x.lbl === lbl);
+        if (s) mob += slotButton(s);
+        else if (lbl !== "R1" && lbl !== "R2") mob += emptyCell(posKey(d.w, d.d, lbl));
+        if (lbl === "B") mob += '<div class="lunch">Pause 12h-14h</div>';
+      });
+      mob += "</div></div>";
+    });
+    mob += "</div>";
+    el.innerHTML = '<div class="view-head"><div><h2>Semaine ' + (w + 1) + " · " + fmt(dateOf(w * 5)) + " → " + fmt(dateOf(w * 5 + 4)) + '</h2><p>Blocs de travail de 1h45 avec 15 min de pause. Chaque demi-journée commence par une interro de rappel de 15 min (10 questions, notée sur 20) sur les chapitres vus la veille, à J-3, J-7 et J-14. Clique sur un bloc pour voir les notions et les fichiers du Drive. Pour changer l\'ordre, glisse un bloc sur un autre créneau (ou ouvre-le et choisis « Déplacer ») : les rappels se recalculent tout seuls.</p></div><div class="spacer"></div>' + chips + "</div>" +
+      (moving ? '<div class="movebar"><span>Choisis le nouveau créneau pour <b>' + esc(slotInfo(findSlot(moving).slot).title) + '</b> : clique sur un bloc pour l\'échanger ou sur une case libre. Tu peux changer de semaine.</span><button class="btn" data-cancel-move>Annuler</button></div>' : "") + grid + mob +
+      '<div class="legend">' + ["sv:Sciences de la vie", "adcp:Condition physique", "psy:Psychologie", "soc:Sociologie", "min:Mineure santé", "pha:Médicaments", "si:Sciences de l'intervention", "rev:Annales et révisions"].map(x => { const [c, n] = x.split(":"); return '<span class="s-' + c + '"><span class="tag">' + n + "</span></span>"; }).join("") +
+      '<span class="spacer"></span>' + (state.layout && Object.keys(state.layout).length ? '<button class="btn" data-reset-layout>' + (resetArmed ? "Clique encore pour confirmer" : "Rétablir le planning d\'origine") + "</button>" : "") + '<label class="setting" for="startInput">Début du planning <input type="date" id="startInput" value="' + iso(startDate()) + '"></label></div>';
+  }
+
+  function renderToday() {
+    const el = document.getElementById("v-aujourdhui");
+    const g = curDay; const day = DAYS[g]; const date = dateOf(g);
+    const now = new Date(); const isToday = g === ti;
+    const hm = now.getHours() * 60 + now.getMinutes();
+    const toMin = t => { const [h, m] = t.split(":").map(Number); return h * 60 + m; };
+    let intro = "";
+    if (ti < 0 && now < dateOf(0)) intro = "Le planning commence le lundi " + fmt(dateOf(0)) + " Voici ta première journée.";
+    else if (ti < 0 && now > dateOf(LAST)) intro = "Le planning est terminé. Voici la dernière journée.";
+    else if (ti < 0) intro = "Aujourd'hui est un jour de week-end : repos. Voici la prochaine journée de travail.";
+    let tl = '<div class="timeline">';
+    if (!day.full) tl += '<div class="tl-row"><span class="time">08:00-12:00</span><div class="off" style="min-height:60px">Matin libre</div></div>';
+    day.slots.forEach(s => {
+      const live = isToday && hm >= toMin(s.time[0]) && hm < toMin(s.time[1]);
+      tl += '<div class="tl-row' + (live ? " now" : "") + '"><span class="time">' + s.time[0] + "-" + s.time[1] + '</span><div style="display:grid">' + slotButton(s) + "</div></div>";
+      if (s.lbl === "B") tl += '<div class="tl-row"><span class="time">12:00-14:00</span><div class="lunch" style="text-align:left">Pause déjeuner</div></div>';
+    });
+    tl += "</div>";
+    const rappels = day.slots.filter(s => s.kind === "rappel");
+    const allIds = [...new Set(rappels.flatMap(r => r.list.map(x => x.id)))];
+    let side = '<div class="panel"><span class="sect-lbl">Piqûres de rappel du jour</span>';
+    if (allIds.length) {
+      side += "<h3>" + allIds.length + " chapitre" + (allIds.length > 1 ? "s" : "") + " à réactiver</h3><ul style=\"margin:0;padding-left:18px\">" + rappels.flatMap(r => r.list.map(x => "<li>" + esc(CH[x.id].title) + ' <span class="mini">(' + esc(x.label) + ")</span></li>")).join("") + "</ul>";
+      side += '<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap">' + rappels.filter(r => r.list.length).map(r => '<button class="btn primary" data-quiz-slot="' + r.key + '">Rappel ' + (r.lbl === "R1" ? "du matin" : "de l'après-midi") + "</button>").join("") + "</div>";
+    } else side += "<h3>Premier jour</h3><p>Pas encore de chapitre à revoir. Les rappels démarrent dès demain matin.</p>";
+    side += "</div>";
+    const doneToday = day.slots.filter(s => s.kind === "study" && state.done[s.key]).length;
+    const totToday = day.slots.filter(s => s.kind === "study").length;
+    side += '<div class="panel"><span class="sect-lbl">Progression du jour</span><div class="stat-row"><div><b>' + doneToday + "/" + totToday + "</b><span>blocs faits</span></div><div><b>" + (function () { const m = totToday * 105 + day.slots.filter(x => x.kind === "rappel").length * 15; return Math.floor(m / 60) + " h" + (m % 60 ? String(m % 60).padStart(2, "0") : ""); })() + "</b><span>de travail prévues</span></div></div><p>Coche un bloc en l'ouvrant, une fois le chapitre travaillé.</p></div>";
+    el.innerHTML = '<div class="view-head"><div><h2>' + DAY_NAMES[day.d] + " " + fmt(date) + '</h2><p>' + (intro || "Semaine " + (day.w + 1) + ", jour " + (day.d + 1) + ".") + '</p></div><div class="spacer"></div><div class="daynav"><button class="btn" data-day="' + (g - 1) + '"' + (g === 0 ? " disabled" : "") + '>← Jour précédent</button><button class="btn" data-day="' + (g + 1) + '"' + (g === LAST ? " disabled" : "") + ">Jour suivant →</button></div></div>" +
+      '<div class="today-grid"><div>' + tl + "</div><div style=\"display:flex;flex-direction:column;gap:14px\">" + side + "</div></div>";
+  }
+
+  function cardStats(ids) {
+    const counts = [0, 0, 0, 0]; let total = 0;
+    ids.forEach(id => CH[id].cards.forEach((_, i) => { total++; const b = state.boxes[cardId(id, i)]; counts[b === undefined ? 0 : Math.min(3, b + (b >= 0 ? 0 : 0))]++; }));
+    return { counts, total };
+  }
+  function boxBar(ids) {
+    const { counts, total } = cardStats(ids);
+    // counts[0] = jamais vue/à revoir, 1..3 = niveaux
+    const seenBad = ids.reduce((n, id) => n + CH[id].cards.filter((_, i) => state.boxes[cardId(id, i)] === 0).length, 0);
+    const unseen = counts[0] - seenBad;
+    const segs = [[seenBad, BOX_COLORS[0]], [counts[1], BOX_COLORS[1]], [counts[2], BOX_COLORS[2]], [counts[3], BOX_COLORS[3]]];
+    return '<div class="boxes" title="' + unseen + ' jamais vue(s)">' + segs.map(([n, c]) => n ? '<i style="width:' + (100 * n / total) + "%;background:" + c + '"></i>' : "").join("") + "</div>";
+  }
+
+  function renderChapters() {
+    const el = document.getElementById("v-chapitres");
+    const groups = {};
+    CHAPTERS.forEach(c => { const ue = SUBJECTS[c.subj].ue; (groups[ue] = groups[ue] || []).push(c); });
+    let html = '<div class="view-head"><div><h2>Tout le contenu du dossier Drive 2025-2026</h2><p>' + CHAPTERS.length + " chapitres répartis sur " + NW + " semaines (l'anglais, l'anatomie, l'embryologie et les APSA, déjà passées, sont exclus ; la mineure santé, les cours de médicaments et les sciences de l'intervention sont inclus). Les cours marqués « Ouvrir le cours » s'affichent en plein écran. Chaque carte indique quand le chapitre est prévu, les fichiers à ouvrir et ton niveau sur les cartes de rappel.</p></div></div>";
+    Object.keys(groups).forEach(ue => {
+      const list = groups[ue];
+      const parts = list.reduce((n, c) => n + c.parts, 0);
+      const done = list.reduce((n, c) => n + (sessionsOf[c.id] || []).filter(s => state.done[s.key]).length, 0);
+      html += '<div class="ue"><h3>' + esc(ue) + "<small>" + done + "/" + parts + ' séances faites</small></h3><div class="chgrid">';
+      list.forEach(c => {
+        const ses = sessionsOf[c.id] || [];
+        const when = ses.map(s => DAY_NAMES[DAYS[s.g].d].slice(0, 3) + ". " + fmt(dateOf(s.g))).join(", ");
+        html += '<div class="ch s-' + SUBJECTS[c.subj].color + '"><div class="row"><span class="tag">' + esc(SUBJECTS[c.subj].name) + '</span><span class="pips">' + ses.map(s => '<i class="' + (state.done[s.key] ? "on" : "") + '"></i>').join("") + "</span></div>" +
+          "<h4>" + esc(c.title) + '</h4><div class="when">Prévu : ' + esc(when) + "</div>" + boxBar([c.id]) +
+          '<div class="mini">' + c.cards.length + ' cartes de rappel</div><div class="links">' + c.files.map(f => '<a href="' + f[1] + '" target="_blank" rel="noopener">' + esc(f[0]) + "</a>").join("") + "</div>" +
+          '<div class="row"><button class="btn" data-open-ch="' + c.id + '">' + (COURS[c.id] ? "Ouvrir le cours" : (c.fiche ? "Cours au propre" : "Notions clés")) + '</button><button class="btn" data-quick="' + c.id + '">Fiche rapide</button><button class="btn" data-quiz-ch="' + c.id + '">S\'entraîner</button></div></div>';
+      });
+      html += "</div></div>";
+    });
+    el.innerHTML = html;
+  }
+
+  let rappelFilter = "all";
+  function renderRappels() {
+    const el = document.getElementById("v-rappels");
+    const totalCards = CHAPTERS.reduce((n, c) => n + c.cards.length, 0);
+    const mastered = Object.values(state.boxes).filter(b => b >= 3).length;
+    const toReview = Object.values(state.boxes).filter(b => b === 0).length;
+    const grades = state.grades || [];
+    const avg = grades.length ? grades.reduce((s, g) => s + g.s, 0) / grades.length : null;
+    const dueN = dueCards().length;
+    let html = '<div class="view-head"><div><h2>Interros et piqûres de rappel</h2><p>' + totalCards + ' questions tirées de tes cours : QCM, vrai ou faux et questions ouvertes. Chaque interro est notée sur 20 et chronométrée. Les questions ratées reviennent en priorité, et les questions déjà vues récemment passent après les autres.</p></div></div>';
+    html += '<div class="panel smart"><div class="stat-row"><div><b>' + (avg === null ? "–" : fmtNote(avg)) + "</b><span>moyenne /20 (" + grades.length + " interros)</span></div><div><b>" + toReview + "</b><span>questions à revoir</span></div><div><b>" + mastered + "</b><span>maîtrisées</span></div></div>" +
+      '<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn primary" data-interro="10">Interro sur 10 questions</button><button class="btn primary" data-interro="20">Interro sur 20 questions</button><button class="btn" data-quiz-smart="1"' + (dueN ? "" : " disabled") + ">Questions à revoir</button></div></div>";
+    if (grades.length) {
+      html += '<div class="panel" style="margin-bottom:18px"><span class="sect-lbl">Dernières notes</span><div class="grades">' + grades.slice(-8).reverse().map(g => { const d = new Date(g.d); return '<div class="grade ' + (g.s >= 10 ? "ok" : "ko") + '"><b>' + fmtNote(g.s) + "</b><span>/20 · " + d.getDate() + " " + MONTHS[d.getMonth()] + "</span><small>" + esc(g.t) + "</small></div>"; }).join("") + "</div></div>";
+    }
+    const subs = [["all", "Tout"], ["sv", "Sciences de la vie"], ["adcp", "Condition physique"], ["psy", "Psychologie"], ["soc", "Sociologie"], ["min", "Mineure santé"], ["pha", "Médicaments"], ["si", "Sciences de l'intervention"]];
+    html += '<p class="mini" style="margin:0 0 8px">Le filtre choisit aussi la matière des interros sur 10 ou 20 (chapitres déjà vus en priorité).</p><div class="chips" style="margin-bottom:12px" role="group" aria-label="Filtrer par matière">' + subs.map(([k, n]) => '<button class="chip" data-rfilter="' + k + '" aria-pressed="' + (rappelFilter === k) + '">' + n + "</button>").join("") + "</div>";
+    html += '<div class="deck-grid">';
+    CHAPTERS.filter(c => rappelFilter === "all" || SUBJECTS[c.subj].color === rappelFilter).forEach(c => {
+      const st = c.cards.filter((_, i) => (state.boxes[cardId(c.id, i)] ?? -1) >= 3).length;
+      html += '<button class="deck s-' + SUBJECTS[c.subj].color + '" data-quiz-ch="' + c.id + '"><span class="tag">' + esc(SUBJECTS[c.subj].name) + "</span><b>" + esc(c.title) + "</b>" + boxBar([c.id]) + '<span class="mini">' + c.cards.length + " questions · " + st + " maîtrisées</span></button>";
+    });
+    html += "</div>";
+    el.innerHTML = html;
+  }
+
+  /* ---------- quiz ---------- */
+  function shuffle(arr) { const a = arr.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+  function norm(card) {
+    if (Array.isArray(card)) return { t: "open", q: card[0], a: card[1] };
+    return card;
+  }
+  function correctText(c) {
+    if (c.t === "qcm") return c.o[c.a];
+    if (c.t === "vf") return c.v ? "Vrai" : "Faux";
+    return c.a;
+  }
+  // Priorité : cartes ratées, puis jamais vues, puis les moins récemment vues. Tirage aléatoire à chaque fois.
+  function pickCards(ids, max) {
+    const pool = []; ids.forEach(id => CH[id].cards.forEach((_, i) => pool.push([id, i])));
+    const prio = ([id, i]) => {
+      const k = cardId(id, i); const b = state.boxes[k]; const seen = (state.seen || {})[k] || 0;
+      const base = b === 0 ? 0 : (b === undefined ? 1 : 2 + b);
+      return base + Math.random() * 1.5 + (seen && Date.now() - seen < 2 * 864e5 ? 1.2 : 0);
+    };
+    const sorted = pool.map(c => [c, prio(c)]).sort((a, b) => a[1] - b[1]).map(x => x[0]);
+    const per = Math.max(2, Math.ceil(max / ids.length) + 1);
+    const count = {}; const out = [];
+    for (const c of sorted) { if (out.length >= max) break; count[c[0]] = (count[c[0]] || 0) + 1; if (count[c[0]] <= per) out.push(c); }
+    for (const c of sorted) { if (out.length >= max) break; if (!out.includes(c)) out.push(c); }
+    return shuffle(out);
+  }
+  function studiedIds() {
+    const t = todayIndex(); const now = new Date();
+    const lim = t >= 0 ? t : (now > dateOf(LAST) ? 99 : -1);
+    return Object.keys(completion).filter(id => Math.floor(completion[id]) <= lim || (sessionsOf[id] || []).some(s => state.done[s.key]));
+  }
+  function dueCards() {
+    const ids = studiedIds();
+    const out = [];
+    CHAPTERS.forEach(c => c.cards.forEach((_, i) => { const b = state.boxes[cardId(c.id, i)]; if (b === 0 || (ids.includes(c.id) && (b === undefined || b < 3))) out.push([c.id, i]); }));
+    return out;
+  }
+
+  let quiz = null; let timer = null;
+  const dlg = document.getElementById("dlg"); const body = document.getElementById("dlgBody");
+  function openDlg(html) { body.innerHTML = html; if (!dlg.open) { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } } }
+  function stopTimer() { if (timer) { clearInterval(timer); timer = null; } }
+  function closeDlg() { quiz = null; stopTimer(); try { dlg.close(); } catch (e) { dlg.removeAttribute("open"); } }
+  dlg.addEventListener("close", () => { quiz = null; stopTimer(); renderAll(); });
+  dlg.addEventListener("click", e => { if (e.target === dlg) closeDlg(); });
+
+  function fmtNote(x) { const r = Math.round(x * 2) / 2; return String(r).replace(".", ","); }
+  function quizScore() { return quiz.pts.reduce((s, p) => s + p, 0) * 20 / quiz.items.length; }
+  function tickTimer() {
+    const el = document.getElementById("qtimer"); if (!quiz || !el) return;
+    const left = Math.round((quiz.deadline - Date.now()) / 1000);
+    if (left <= 0) { el.textContent = "Temps écoulé"; el.classList.add("late"); return; }
+    el.textContent = Math.floor(left / 60) + ":" + String(left % 60).padStart(2, "0");
+  }
+  function startQuiz(items, title, opts) {
+    opts = opts || {};
+    if (!items.length) return;
+    const minutes = opts.minutes || Math.max(5, Math.round(items.length * 1.5));
+    quiz = { items, i: 0, step: "ask", pts: [], wrong: [], title, slotKey: opts.slotKey || null, deadline: Date.now() + minutes * 60000, minutes, order: null, picked: null };
+    stopTimer(); timer = setInterval(tickTimer, 1000);
+    drawQuiz();
+  }
+  function head() {
+    return '<div class="dlg-head"><h3>' + esc(quiz.title) + '</h3><button class="x" data-close aria-label="Fermer">×</button></div>';
+  }
+  function appreciation(n) {
+    if (n >= 18) return "Excellent, c'est maîtrisé.";
+    if (n >= 15) return "Très bien. Quelques détails à reprendre.";
+    if (n >= 12) return "Bien. Revois les questions ratées ci-dessous.";
+    if (n >= 10) return "Juste la moyenne. Relis les fiches de ces chapitres.";
+    return "À retravailler : reprends les cours concernés avant le prochain rappel.";
+  }
+  function drawQuiz() {
+    const q = quiz;
+    if (q.i >= q.items.length) {
+      stopTimer();
+      const note = quizScore();
+      if (!q.saved) {
+        q.saved = true;
+        state.grades = state.grades || [];
+        state.grades.push({ d: new Date().toISOString(), t: q.title, s: Math.round(note * 2) / 2, n: q.items.length });
+        if (state.grades.length > 200) state.grades = state.grades.slice(-200);
+        if (q.slotKey) state.done[q.slotKey] = true;
+        save();
+      }
+      let rec = "";
+      if (q.wrong.length) rec = '<div><div class="sect-lbl">Corrections à retenir</div><ul class="recap">' + q.wrong.map(w => "<li><b>" + esc(w.q) + "</b><br>" + esc(w.a) + "</li>").join("") + "</ul></div>";
+      openDlg(head() + '<div class="summary"><b>' + fmtNote(note) + '</b><span class="over">/20</span></div><p>' + appreciation(note) + " " + (q.items.length - q.wrong.length) + " réponse(s) juste(s) sur " + q.items.length + ".</p>" + rec + '<div class="acts"><button class="btn primary" data-close>Terminer</button></div>');
+      return;
+    }
+    const [id, idx] = q.items[q.i]; const c = CH[id]; const card = norm(c.cards[idx]);
+    const per = 20 / q.items.length;
+    let html = head() + '<div class="qprog"><span>Question ' + (q.i + 1) + "/" + q.items.length + " · " + fmtNote(per) + ' pt</span><span class="timer" id="qtimer"></span><span>Note : ' + fmtNote(quizScore()) + "/20</span></div>" +
+      '<div class="qchap s-' + SUBJECTS[c.subj].color + '"><span class="tag">' + esc(SUBJECTS[c.subj].name) + "</span> " + esc(c.title) + ' <span class="kind">' + (card.t === "qcm" ? "QCM" : card.t === "vf" ? "Vrai ou faux" : "Question ouverte") + "</span></div>" +
+      '<div class="card s-' + SUBJECTS[c.subj].color + '"><div class="q">' + esc(card.q) + "</div>";
+    if (card.t === "qcm") {
+      if (!q.order) q.order = shuffle(card.o.map((_, k) => k));
+      html += '<div class="opts">' + q.order.map((k, n) => {
+        let cls = "opt";
+        if (q.step === "fb") { if (k === card.a) cls += " ok"; else if (k === q.picked) cls += " ko"; }
+        return '<button class="' + cls + '" data-opt="' + k + '"' + (q.step === "fb" ? " disabled" : "") + "><span>" + (n + 1) + "</span>" + esc(card.o[k]) + "</button>";
+      }).join("") + "</div>";
+    } else if (card.t === "vf") {
+      html += '<div class="opts two">' + [[1, "Vrai"], [0, "Faux"]].map(([v, lbl], n) => {
+        let cls = "opt";
+        if (q.step === "fb") { if (!!v === card.v) cls += " ok"; else if (v === q.picked) cls += " ko"; }
+        return '<button class="' + cls + '" data-opt="' + v + '"' + (q.step === "fb" ? " disabled" : "") + "><span>" + (n + 1) + "</span>" + lbl + "</button>";
+      }).join("") + "</div>";
+    } else if (q.step !== "ask") {
+      html += '<div class="a">' + esc(card.a) + "</div>";
+    }
+    if (q.step === "fb" && card.t !== "open") {
+      const ok = q.pts[q.i] > 0;
+      html += '<div class="fb ' + (ok ? "good" : "bad") + '"><b>' + (ok ? "Juste." : "Faux.") + "</b> " + (ok ? "" : "Réponse : " + esc(correctText(card)) + ". ") + esc(card.e || "") + "</div>";
+    }
+    html += "</div><div class=\"acts\">";
+    if (card.t === "open") {
+      if (q.step === "ask") html += '<button class="btn primary" data-flip>Voir la réponse (espace)</button>';
+      else if (q.step === "reveal") html += '<span class="mini" style="align-self:center">Note-toi honnêtement :</span><button class="btn good" data-self="1">Juste (1)</button><button class="btn" data-self="0.5">À moitié (2)</button><button class="btn warn" data-self="0">Faux (3)</button>';
+    } else if (q.step === "fb") html += '<button class="btn primary" data-next>' + (q.i + 1 < q.items.length ? "Question suivante (entrée)" : "Voir ma note (entrée)") + "</button>";
+    html += "</div>";
+    openDlg(html); tickTimer();
+  }
+  function record(points) {
+    const [id, idx] = quiz.items[quiz.i]; const k = cardId(id, idx);
+    const b = state.boxes[k];
+    if (points >= 1) state.boxes[k] = Math.min(3, (b === undefined ? 0 : b) + 1);
+    else if (points === 0) state.boxes[k] = 0;
+    else if (b === undefined) state.boxes[k] = 0;
+    state.seen = state.seen || {}; state.seen[k] = Date.now();
+    quiz.pts[quiz.i] = points;
+    if (points < 1) { const card = norm(CH[id].cards[idx]); quiz.wrong.push({ q: card.q, a: correctText(card) + (card.e ? " (" + card.e + ")" : "") }); }
+    save();
+  }
+  function next() { quiz.i++; quiz.step = "ask"; quiz.order = null; quiz.picked = null; drawQuiz(); }
+  function choose(v) {
+    const [id, idx] = quiz.items[quiz.i]; const card = norm(CH[id].cards[idx]);
+    const ok = card.t === "qcm" ? v === card.a : (!!v === card.v);
+    quiz.picked = v; record(ok ? 1 : 0); quiz.step = "fb"; drawQuiz();
+  }
+  document.addEventListener("keydown", e => {
+    if (!quiz || !dlg.open || quiz.i >= quiz.items.length) return;
+    const [id, idx] = quiz.items[quiz.i]; const card = norm(CH[id].cards[idx]);
+    const n = Number(e.key);
+    if (card.t === "open") {
+      if (e.key === " " && quiz.step === "ask") { e.preventDefault(); quiz.step = "reveal"; drawQuiz(); }
+      else if (quiz.step === "reveal" && n >= 1 && n <= 3) { e.preventDefault(); record([1, 0.5, 0][n - 1]); next(); }
+    } else if (quiz.step === "ask" && n >= 1) {
+      if (card.t === "qcm" && quiz.order && n <= quiz.order.length) { e.preventDefault(); choose(quiz.order[n - 1]); }
+      if (card.t === "vf" && n <= 2) { e.preventDefault(); choose(n === 1 ? 1 : 0); }
+    } else if (quiz.step === "fb" && e.key === "Enter") { e.preventDefault(); next(); }
+  });
+
+  function rappelQuiz(slotKey) {
+    const f = findSlot(slotKey); if (!f) return;
+    const ids = f.slot.list.map(x => x.id);
+    if (!ids.length) { openDlg('<div class="dlg-head"><h3>Piqûre de rappel</h3><button class="x" data-close aria-label="Fermer">×</button></div><p>Rien à revoir pour l\'instant : c\'est le tout début. Profite de ces 15 minutes pour ouvrir le dossier Drive et préparer tes fiches.</p><div class="acts"><button class="btn" data-mark="' + slotKey + '">Marquer comme fait</button></div>'); return; }
+    let items = pickCards(ids, 10);
+    if (items.length < 10) {
+      const others = studiedIds().filter(id => !ids.includes(id));
+      if (others.length) items = items.concat(pickCards(others, 10 - items.length));
+    }
+    startQuiz(items, "Interro de rappel · " + DAY_NAMES[f.day.d] + " " + fmt(dateOf(f.day.g)), { slotKey, minutes: 15 });
+  }
+
+  function openSlot(key) {
+    const f = findSlot(key); if (!f) return;
+    const s = f.slot;
+    if (s.kind === "rappel") {
+      const lst = s.list.length ? "<ul>" + s.list.map(x => "<li>" + esc(CH[x.id].title) + ' <span class="mini">(' + esc(x.label) + ")</span></li>").join("") + "</ul>" : "<p>Pas encore de chapitre à revoir.</p>";
+      openDlg('<div class="dlg-head"><h3>Piqûre de rappel · ' + s.time[0] + '</h3><button class="x" data-close aria-label="Fermer">×</button></div><p class="mini">' + DAY_NAMES[f.day.d] + " " + fmt(dateOf(f.day.g)) + ' · 15 minutes</p><div><div class="sect-lbl">Chapitres réactivés</div>' + lst + '</div><div class="acts">' + (s.list.length ? '<button class="btn primary" data-quiz-slot="' + key + '">Lancer l\'interro (10 questions, /20)</button>' : "") + '<button class="btn" data-mark="' + key + '">' + (state.done[key] ? "Marquer comme non fait" : "Marquer comme fait") + "</button></div>");
+      return;
+    }
+    if (s.items.length === 1 && s.items[0].review) { const rid = s.items[0].review; openQuick(reviewIds(REVIEWS[rid], f.day.g), key, rid); return; }
+    const readIds = s.items.filter(it => it.ch && COURS[it.ch]).map(it => it.ch);
+    if (readIds.length) { openReader(readIds, key); return; }
+    const info = slotInfo(s);
+    let html = '<div class="dlg-head"><h3>' + esc(info.title) + '</h3><button class="x" data-close aria-label="Fermer">×</button></div><p class="mini">' + DAY_NAMES[f.day.d] + " " + fmt(dateOf(f.day.g)) + " · " + s.time[0] + "-" + s.time[1] + "</p>";
+    const quizIds = [];
+    s.items.forEach(it => {
+      if (it.review) {
+        const r = REVIEWS[it.review];
+        html += '<div class="s-rev"><span class="tag">' + (r.type === "annale" ? "Annale" : r.type === "bilan" ? "Bilan" : "Révision") + '</span></div><div><div class="sect-lbl">Au programme</div><ul>' + r.notions.map(n => "<li>" + esc(n) + "</li>").join("") + "</ul></div>";
+        if (r.files) html += '<div><div class="sect-lbl">Fichiers</div><div class="links">' + r.files.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>").join("") + "</div></div>";
+        const ids = r.chapters === "all" ? CHAPTERS.filter(c => completion[c.id] !== undefined && completion[c.id] <= f.day.g + 0.5).map(c => c.id) : r.chapters;
+        quizIds.push(...ids);
+        html += '<p class="mini">Chapitres couverts : ' + ids.map(id => esc(CH[id].title)).join(", ") + ".</p>";
+      } else {
+        const c = CH[it.ch];
+        const partNote = c.parts > 1 ? (it.part === 1 ? "Partie " + it.part + "/" + c.parts + " : commence le cours et fais la fiche du début." : (it.part === c.parts ? "Partie " + it.part + "/" + c.parts + " : termine le cours, complète la fiche et fais les cartes de rappel." : "Partie " + it.part + "/" + c.parts + " : continue le cours.")) : "Lis le cours, fais ta fiche, puis teste-toi avec les cartes.";
+        html += '<div class="s-' + SUBJECTS[c.subj].color + '"><span class="tag">' + esc(SUBJECTS[c.subj].name) + "</span> <b>" + esc(c.title) + '</b></div><p class="mini">' + partNote + '</p><div><div class="sect-lbl">Notions clés</div><ul>' + c.notions.map(n => "<li>" + esc(n) + "</li>").join("") + '</ul></div>' + ficheHtml(c, false) + (c.files.length ? '<div><div class="sect-lbl">Fichiers du Drive</div><div class="links">' + c.files.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>").join("") + "</div></div>" : "");
+        quizIds.push(c.id);
+      }
+    });
+    html += '<div class="acts"><button class="btn primary" data-mark="' + key + '">' + (state.done[key] ? "Marquer comme non fait" : "Marquer comme fait") + '</button><button class="btn" data-quiz-ids="' + quizIds.join(",") + '">Interro notée /20</button><button class="btn" data-start-move="' + key + '">Déplacer ce bloc</button></div>';
+    openDlg(html);
+  }
+
+  function ficheHtml(c, open) {
+    if (!c.fiche) return "";
+    return '<details class="fold"' + (open ? " open" : "") + '><summary>Cours au propre (' + c.fiche.length + ' parties)</summary><div class="fiche">' + (c.src ? '<p class="fiche-src">Source : ' + esc(c.src) + "</p>" : "") +
+      c.fiche.map(sec => "<div><h4>" + esc(sec[0]) + "</h4><ul>" + sec[1].map(x => "<li>" + esc(x) + "</li>").join("") + "</ul></div>").join("") + "</div></details>";
+  }
+  function openChapter(id) {
+    if (COURS[id]) { openReader([id], null); return; }
+    const c = CH[id];
+    openDlg('<div class="dlg-head"><h3>' + esc(c.title) + '</h3><button class="x" data-close aria-label="Fermer">×</button></div><div class="s-' + SUBJECTS[c.subj].color + '"><span class="tag">' + esc(SUBJECTS[c.subj].name) + '</span></div><div><div class="sect-lbl">Notions clés</div><ul>' + c.notions.map(n => "<li>" + esc(n) + "</li>").join("") + '</ul></div>' + ficheHtml(c, true) + '<div><div class="sect-lbl">Fichiers du Drive</div><div class="links">' + c.files.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>").join("") + '</div></div><div class="acts"><button class="btn primary" data-quiz-ch="' + id + '">S\'entraîner (' + c.cards.length + " cartes)</button></div>");
+  }
+
+
+  /* ---------- lecteur de cours plein écran ---------- */
+  const reader = document.getElementById("reader");
+  let rd = null; // { ids, idx, key }
+  function rich(t) { return esc(t).replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>").replace(/\*([^*]+?)\*/g, "<em>$1</em>"); }
+  function kv(i) { return "var(--k" + ((i % 6) + 1) + ")"; }
+  function blockHtml(b, si) {
+    const k = b[0], a = b[1], c = b[2];
+    if (k === "p") return "<p>" + rich(a) + "</p>";
+    if (k === "ul") return '<ul class="rd-ul">' + a.map(x => "<li>" + rich(x) + "</li>").join("") + "</ul>";
+    if (k === "tab") return '<div class="rd-tabwrap"><table class="rd-tab"><thead><tr>' + a.map(h => "<th>" + rich(h) + "</th>").join("") + "</tr></thead><tbody>" + c.map(r => "<tr>" + r.map(x => "<td>" + rich(x) + "</td>").join("") + "</tr>").join("") + "</tbody></table></div>";
+    if (k === "key") return '<div class="rd-key">' + rich(a) + "</div>";
+    if (k === "warn") return '<div class="rd-warn">' + rich(a) + "</div>";
+    if (k === "defs" || k === "grid") return '<div class="rd-' + k + '">' + a.map(x => "<div><b>" + rich(x[0]) + "</b><span>" + rich(x[1]) + "</span></div>").join("") + "</div>";
+    if (k === "stats") return '<div class="rd-stats">' + a.map((x, j) => '<div style="--k:' + kv(si + j) + '"><b>' + esc(x[0]) + "</b><span>" + rich(x[1]) + "</span></div>").join("") + "</div>";
+    if (k === "steps") return '<ol class="rd-steps">' + a.map(x => "<li>" + rich(x) + "</li>").join("") + "</ol>";
+    if (k === "formula") return '<div class="rd-formula"><code>' + esc(a) + "</code>" + (c ? "<span>" + rich(c) + "</span>" : "") + "</div>";
+    if (k === "cmp") return '<div class="rd-cmp">' + a.map((x, j) => '<div style="--k:' + kv(si + j) + '"><h4>' + rich(x[0]) + "</h4><ul>" + x[1].map(y => "<li>" + rich(y) + "</li>").join("") + "</ul></div>").join("") + "</div>";
+    return "";
+  }
+  function drawReader(toTop) {
+    if (!rd) return;
+    if (rd.mode === "quick") { drawQuick(toTop); return; }
+    const id = rd.ids[rd.idx], c = CH[id], cr = COURS[id], subj = SUBJECTS[c.subj];
+    const f = rd.key ? findSlot(rd.key) : null;
+    const it = f ? f.slot.items.find(x => x.ch === id) : null;
+    const done = rd.key ? !!state.done[rd.key] : false;
+    const allIds = rd.ids.join(",");
+    let partPill = "";
+    if (it && c.parts > 1) {
+      const per = Math.ceil(cr.sections.length / c.parts), a = (it.part - 1) * per + 1, b = Math.min(cr.sections.length, it.part * per);
+      partPill = '<span class="rd-pill main">Séance ' + it.part + "/" + c.parts + " : parties " + a + " à " + b + "</span>";
+    }
+    let h = '<div class="rd-bar"><button class="btn" data-r-close>← Retour</button><div class="rd-crumb">' + esc(c.title) + "<small>" + (f ? DAY_NAMES[f.day.d] + " " + fmt(dateOf(f.day.g)) + " · " + f.slot.time[0] + "-" + f.slot.time[1] : esc(subj.name)) + "</small></div>";
+    if (document.fullscreenEnabled) h += '<button class="btn hide-s" data-r-fs>' + (document.fullscreenElement ? "Quitter le plein écran" : "Plein écran") + "</button>";
+    h += '<button class="btn primary" data-quiz-ids="' + allIds + '">Interro /20</button>';
+    if (rd.key) h += '<button class="btn' + (done ? " on" : "") + '" data-r-mark>' + (done ? "✓ Fait" : "Marquer comme fait") + '</button><button class="btn hide-s" data-r-move>Déplacer</button>';
+    h += '<button class="x hide-s" data-r-close aria-label="Fermer">×</button></div>';
+    h += '<header class="rd-hero s-' + subj.color + '"><div class="rd-hero-in"><div class="rd-pills"><span class="rd-pill main">' + esc(subj.name) + "</span>" + partPill + '<span class="rd-pill">' + cr.sections.length + ' parties</span><span class="rd-pill">' + c.cards.length + " questions d'entraînement</span></div>";
+    if (rd.ids.length > 1) h += '<div class="rd-tabs">' + rd.ids.map((x, i) => '<button data-r-tab="' + i + '" aria-pressed="' + (i === rd.idx) + '">' + esc(CH[x].title) + "</button>").join("") + "</div>";
+    h += "<h1>" + esc(c.title) + '</h1><p class="rd-hook">' + rich(cr.hook) + "</p>" + (c.src ? '<p class="rd-src">Source : ' + esc(c.src) + "</p>" : "") + "</div></header>";
+    h += '<div class="rd-body s-' + subj.color + '"><nav class="rd-toc" aria-label="Sommaire"><span class="sect-lbl">Sommaire</span>' + cr.sections.map((sec, i) => '<button data-r-go="' + i + '" style="--k:' + kv(i) + '"><span class="n">' + (i + 1) + "</span>" + esc(sec.t) + "</button>").join("") + '<button data-r-go="end" style="--k:var(--c)"><span class="n">✓</span>L\'essentiel</button></nav><main class="rd-main">';
+    cr.sections.forEach((sec, i) => {
+      h += '<section class="rd-sec" id="rd-s' + i + '" style="--k:' + kv(i) + '"><h2><span class="n">' + (i + 1) + "</span>" + esc(sec.t) + "</h2>" + sec.b.map(b => blockHtml(b, i)).join("") + "</section>";
+    });
+    h += '<section class="rd-end" id="rd-send"><h2>L\'essentiel à savoir</h2><ul>' + cr.retenir.map(x => "<li><span>" + rich(x) + "</span></li>").join("") + '</ul><div class="acts"><button class="btn primary" data-quiz-ch="' + id + '">Interro sur ce cours (10 questions)</button>' + (rd.key ? '<button class="btn" data-r-mark>' + (done ? "✓ Bloc fait" : "Marquer le bloc comme fait") + "</button>" : "") + '<button class="btn" data-r-close>Fermer le cours</button></div>' + (c.files.length ? '<div class="sect-lbl">Pour aller plus loin</div><div class="rd-files">' + c.files.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>").join("") + "</div>" : "") + "</section></main></div>";
+    reader.className = "reader s-" + subj.color;
+    reader.innerHTML = h;
+    if (toTop) reader.scrollTop = 0;
+  }
+
+  /* ---------- fiche rapide + annales (révisions) ---------- */
+  function keyPoints(id) { if (typeof KP !== "undefined" && KP[id]) return KP[id]; if (COURS[id] && COURS[id].retenir) return COURS[id].retenir; return CH[id].notions; }
+  function annalesFor(ids, extra) {
+    const subjs = new Set(ids.map(id => CH[id].subj));
+    const out = []; const seen = new Set();
+    (typeof ANNALES !== "undefined" ? ANNALES : []).forEach(a => {
+      if (!a.subj.some(s => subjs.has(s))) return;
+      const files = (a.files || []).filter(f => !seen.has(f[1])); files.forEach(f => seen.add(f[1]));
+      if (files.length) out.push({ title: a.title, tip: a.tip, files });
+    });
+    if (extra && extra.length) { const files = extra.filter(f => !seen.has(f[1])); if (files.length) out.unshift({ title: "Fichiers de ce bloc", files }); }
+    return out;
+  }
+  function reviewIds(r, g) { return r.chapters === "all" ? CHAPTERS.filter(c => completion[c.id] !== undefined && completion[c.id] <= g + 0.5).map(c => c.id) : r.chapters.filter(id => CH[id]); }
+  function openQuick(ids, key, rid) {
+    rd = { mode: "quick", ids, idx: 0, key, rid };
+    reader.hidden = false; document.body.classList.add("reading");
+    drawQuick(true);
+    try { if (document.fullscreenEnabled && !document.fullscreenElement) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
+  }
+  function drawQuick(toTop) {
+    const r = rd.rid ? REVIEWS[rd.rid] : null;
+    const f = rd.key ? findSlot(rd.key) : null;
+    const ids = rd.ids, done = rd.key ? !!state.done[rd.key] : false;
+    const kpState = state.kp || {};
+    const total = ids.reduce((n, id) => n + keyPoints(id).length, 0);
+    const known = ids.reduce((n, id) => n + keyPoints(id).filter((_, i) => kpState[id + "." + i]).length, 0);
+    const title = r ? r.title : "Fiche rapide · " + CH[ids[0]].title;
+    const tag = r ? (r.type === "annale" ? "Annale" : r.type === "bilan" ? "Bilan" : "Révision") : "Fiche rapide";
+    const ann = annalesFor(ids, r && r.files);
+    const color = r ? "rev" : SUBJECTS[CH[ids[0]].subj].color;
+    let h = '<div class="rd-bar"><button class="btn" data-r-close>← Retour</button><div class="rd-crumb">' + esc(title) + "<small>" + (f ? DAY_NAMES[f.day.d] + " " + fmt(dateOf(f.day.g)) + " · " + f.slot.time[0] + "-" + f.slot.time[1] : "Fiche rapide") + "</small></div>";
+    if (document.fullscreenEnabled) h += '<button class="btn hide-s" data-r-fs>' + (document.fullscreenElement ? "Quitter le plein écran" : "Plein écran") + "</button>";
+    if (ids.length) h += '<button class="btn primary" data-quiz-ids="' + ids.join(",") + '">Interro /20</button>';
+    if (rd.key) h += '<button class="btn' + (done ? " on" : "") + '" data-r-mark>' + (done ? "✓ Fait" : "Marquer comme fait") + '</button><button class="btn hide-s" data-r-move>Déplacer</button>';
+    h += '<button class="x hide-s" data-r-close aria-label="Fermer">×</button></div>';
+    h += '<header class="rd-hero s-' + color + '"><div class="rd-hero-in"><div class="rd-pills"><span class="rd-pill main">' + tag + '</span><span class="rd-pill">' + ids.length + " chapitre" + (ids.length > 1 ? "s" : "") + '</span><span class="rd-pill">' + known + " / " + total + " points clés sus</span>" + (ann.length ? '<span class="rd-pill">' + ann.length + " série" + (ann.length > 1 ? "s" : "") + " d'annales</span>" : "") + "</div>";
+    h += "<h1>" + esc(title) + '</h1><p class="rd-hook">' + (r ? "1) Relis la fiche rapide et clique sur chaque point que tu sais par cœur. 2) Entraîne-toi sur l'annale associée. 3) Termine par l'interro notée." : "Les points clés du chapitre. Clique sur un point quand tu le sais par cœur : vise 100 % avant l'éval.") + "</p></div></header>";
+    const secs = [];
+    if (r && r.notions && r.notions.length) secs.push({ id: "prog", t: "Au programme", html: '<ul class="rd-ul">' + r.notions.map(n => "<li>" + rich(n) + "</li>").join("") + "</ul>" });
+    if (r || ann.length) secs.push({ id: "ann", t: "Annales associées", html: ann.length ? '<div class="ann-grid">' + ann.map((a, j) => '<div class="ann" style="--k:' + kv(j + 2) + '"><h4>' + esc(a.title) + '</h4><div class="ann-in">' + (a.tip ? "<p>" + esc(a.tip) + "</p>" : "") + '<div class="links">' + a.files.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>").join("") + "</div></div></div>").join("") + "</div>" : "<p>Pas d'annale disponible pour cette matière : à la place, refais les questions d'entraînement (interro notée) et reconstruis le cours de mémoire.</p>" });
+    ids.forEach(id => {
+      const c = CH[id], pts = keyPoints(id), kn = pts.filter((_, i) => kpState[id + "." + i]).length;
+      secs.push({ id: "c" + id, t: c.title, html: '<div class="sec-meta"><span class="tag">' + esc(SUBJECTS[c.subj].name) + '</span><span class="grow"></span><span class="kp-count">' + kn + " / " + pts.length + " sus</span>" + (COURS[id] ? '<button class="btn" data-read="' + id + '">Ouvrir le cours</button>' : "") + '<button class="btn" data-quiz-ch="' + id + '">Interro sur ce chapitre</button></div><ul class="kp-list">' + pts.map((x, i) => { const on = !!kpState[id + "." + i]; return '<li><button class="kp" data-kp="' + id + "." + i + '" aria-pressed="' + on + '"><span class="ck">✓</span><span>' + rich(x) + "</span></button></li>"; }).join("") + "</ul>" });
+    });
+    h += '<div class="rd-body s-' + color + '"><nav class="rd-toc" aria-label="Sommaire"><span class="sect-lbl">Sommaire</span>' + secs.map((s, i) => '<button data-r-go="' + s.id + '" style="--k:' + kv(i) + '"><span class="n">' + (i + 1) + "</span>" + esc(s.t) + "</button>").join("") + '</nav><main class="rd-main">';
+    secs.forEach((s, i) => { h += '<section class="rd-sec" id="rd-s' + s.id + '" style="--k:' + kv(i) + '"><h2><span class="n">' + (i + 1) + "</span>" + esc(s.t) + "</h2>" + s.html + "</section>"; });
+    h += '<section class="rd-end" id="rd-send"><h2>Prêt ?</h2><p>' + known + " points clés sus sur " + total + ". Termine par l'interro notée : vise au moins 14/20.</p><div class=\"acts\">" + (ids.length ? '<button class="btn primary" data-quiz-ids="' + ids.join(",") + '">Interro notée /20</button>' : "") + (rd.key ? '<button class="btn" data-r-mark>' + (done ? "✓ Bloc fait" : "Marquer le bloc comme fait") + "</button>" : "") + '<button class="btn" data-r-close>Fermer</button></div></section></main></div>';
+    reader.className = "reader s-" + color;
+    reader.innerHTML = h;
+    if (toTop) reader.scrollTop = 0;
+  }
+  function openReader(ids, key) {
+    rd = { ids, idx: 0, key };
+    reader.hidden = false; document.body.classList.add("reading");
+    drawReader(true);
+    try { if (document.fullscreenEnabled && !document.fullscreenElement) { const r = document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
+    const b = reader.querySelector("[data-r-close]"); if (b) b.focus({ preventScroll: true });
+  }
+  function closeReader() {
+    rd = null; reader.hidden = true; reader.innerHTML = ""; document.body.classList.remove("reading");
+    try { if (document.fullscreenElement) { const r = document.exitFullscreen(); if (r && r.catch) r.catch(() => {}); } } catch (e) {}
+    renderAll();
+  }
+  document.addEventListener("fullscreenchange", () => { if (rd) { const y = reader.scrollTop; drawReader(false); reader.scrollTop = y; } });
+  document.addEventListener("keydown", e => { if (e.key === "Escape" && rd && !dlg.open) { e.preventDefault(); closeReader(); } });
+  reader.addEventListener("click", e => {
+    const t = e.target.closest("button"); if (!t || !rd) return;
+    if (t.hasAttribute("data-r-close")) { e.stopPropagation(); closeReader(); return; }
+    if (t.dataset.kp) { e.stopPropagation(); state.kp = state.kp || {}; if (state.kp[t.dataset.kp]) delete state.kp[t.dataset.kp]; else state.kp[t.dataset.kp] = 1; save(); const y = reader.scrollTop; drawReader(false); reader.scrollTop = y; return; }
+    if (t.dataset.read) { e.stopPropagation(); openReader([t.dataset.read], null); return; }
+    if (t.dataset.rTab !== undefined) { e.stopPropagation(); rd.idx = Number(t.dataset.rTab); drawReader(true); return; }
+    if (t.dataset.rGo !== undefined) { e.stopPropagation(); const el = document.getElementById("rd-s" + t.dataset.rGo); if (el) el.scrollIntoView({ behavior: "smooth", block: "start" }); return; }
+    if (t.hasAttribute("data-r-fs")) { e.stopPropagation(); try { const r = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen(); if (r && r.catch) r.catch(() => {}); } catch (err) {} return; }
+    if (t.hasAttribute("data-r-mark")) { e.stopPropagation(); state.done[rd.key] = !state.done[rd.key]; save(); const y = reader.scrollTop; drawReader(false); reader.scrollTop = y; return; }
+    if (t.hasAttribute("data-r-move")) { e.stopPropagation(); const k = rd.key; closeReader(); moving = k; const p = parsePos(k); curWeek = p.w; if (location.hash !== "#semaine") location.hash = "semaine"; else renderAll(); return; }
+  });
+
+  /* ---------- events ---------- */
+  document.addEventListener("click", e => {
+    const t = e.target.closest("button, [data-close], [data-pos]"); if (!t) return;
+    if (t.hasAttribute("data-close")) { closeDlg(); return; }
+    if (t.dataset.startMove) { moving = t.dataset.startMove; closeDlg(); const p = parsePos(moving); curWeek = p.w; if (location.hash !== "#semaine") location.hash = "semaine"; else renderAll(); return; }
+    if (t.hasAttribute("data-cancel-move")) { moving = null; renderAll(); return; }
+    if (t.hasAttribute("data-reset-layout")) { if (!resetArmed) { resetArmed = true; renderAll(); return; } resetArmed = false; state.layout = {}; save(); buildPlan(); renderAll(); return; }
+    if (moving && t.dataset.pos) { const from = moving; moving = null; moveSlot(from, t.dataset.pos); renderAll(); return; }
+    if (t.dataset.flip !== undefined) { quiz.step = "reveal"; drawQuiz(); return; }
+    if (t.dataset.opt !== undefined) { if (quiz.step === "ask") choose(Number(t.dataset.opt)); return; }
+    if (t.dataset.self !== undefined) { record(Number(t.dataset.self)); next(); return; }
+    if (t.dataset.next !== undefined) { next(); return; }
+    if (t.dataset.interro) { const n = Number(t.dataset.interro); const inF = CHAPTERS.filter(c => rappelFilter === "all" || SUBJECTS[c.subj].color === rappelFilter).map(c => c.id); const st = studiedIds().filter(id => inF.includes(id)); const ids = st.length >= 2 ? st : inF; startQuiz(pickCards(ids, n), "Interro sur " + n + " · " + (rappelFilter === "all" ? "toutes matières" : ({ sv: "Sciences de la vie", adcp: "Condition physique", psy: "Psychologie", soc: "Sociologie", apsa: "APSA", min: "Mineure santé", pha: "Médicaments", si: "Sciences de l'intervention" })[rappelFilter]), { minutes: n === 20 ? 25 : 15 }); return; }
+    if (t.dataset.mark) { state.done[t.dataset.mark] = !state.done[t.dataset.mark]; save(); closeDlg(); return; }
+    if (t.dataset.quizSlot) { rappelQuiz(t.dataset.quizSlot); return; }
+    if (t.dataset.quizCh) { const c = CH[t.dataset.quizCh]; const n = Math.min(10, c.cards.length); startQuiz(pickCards([c.id], n), "Interro · " + c.title, { minutes: 15 }); return; }
+    if (t.dataset.quizIds) { const ids = [...new Set(t.dataset.quizIds.split(","))]; const n = ids.length >= 5 ? 20 : 10; startQuiz(pickCards(ids, n), "Interro sur " + n, { minutes: n === 20 ? 25 : 15 }); return; }
+    if (t.dataset.quizSmart) { const d = shuffle(dueCards()).sort((a, b) => (state.boxes[cardId(a[0], a[1])] === 0 ? 0 : 1) - (state.boxes[cardId(b[0], b[1])] === 0 ? 0 : 1)); startQuiz(shuffle(d.slice(0, 10)), "Questions à revoir", { minutes: 15 }); return; }
+    if (t.dataset.openCh) { openChapter(t.dataset.openCh); return; }
+    if (t.dataset.quick) { openQuick([t.dataset.quick], null, null); return; }
+    if (t.dataset.week !== undefined) { curWeek = Number(t.dataset.week); renderWeek(); return; }
+    if (t.dataset.day !== undefined) { curDay = Math.max(0, Math.min(LAST, Number(t.dataset.day))); renderToday(); return; }
+    if (t.dataset.rfilter) { rappelFilter = t.dataset.rfilter; renderRappels(); return; }
+    if (t.dataset.key) { openSlot(t.dataset.key); return; }
+  });
+  /* glisser-déposer (ordinateur) */
+  let dragFrom = null;
+  document.addEventListener("dragstart", e => {
+    const el = e.target.closest && e.target.closest(".slot.study[draggable]"); if (!el) return;
+    dragFrom = el.dataset.key; el.classList.add("dragging");
+    try { e.dataTransfer.setData("text/plain", dragFrom); e.dataTransfer.effectAllowed = "move"; } catch (err) {}
+  });
+  document.addEventListener("dragend", () => { dragFrom = null; document.querySelectorAll(".dragging, .over").forEach(n => n.classList.remove("dragging", "over")); });
+  document.addEventListener("dragover", e => {
+    if (!dragFrom) return;
+    const el = e.target.closest && e.target.closest("[data-pos]"); if (!el) return;
+    e.preventDefault(); try { e.dataTransfer.dropEffect = "move"; } catch (err) {}
+    document.querySelectorAll(".over").forEach(n => { if (n !== el) n.classList.remove("over"); });
+    el.classList.add("over");
+  });
+  document.addEventListener("drop", e => {
+    const el = e.target.closest && e.target.closest("[data-pos]"); if (!el || !dragFrom) return;
+    e.preventDefault();
+    const from = dragFrom; dragFrom = null; moving = null;
+    moveSlot(from, el.dataset.pos); renderAll();
+  });
+
+  document.addEventListener("change", e => {
+    if (e.target.id === "startInput" && e.target.value) { state.start = iso(snapMonday(parseDate(e.target.value))); save(); locateToday(); renderAll(); }
+  });
+
+  /* ---------- routing ---------- */
+  const VIEWS = ["aujourdhui", "semaine", "chapitres", "rappels"];
+  function currentView() { const h = location.hash.replace("#", ""); return VIEWS.includes(h) ? h : "aujourdhui"; }
+  function renderAll() {
+    ti = todayIndex(); rangeText(); updateMeter();
+    const v = currentView();
+    VIEWS.forEach(x => { document.getElementById("v-" + x).hidden = x !== v; });
+    document.querySelectorAll("nav.tabs a").forEach(a => { if (a.dataset.view === v) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    if (v === "semaine") renderWeek(); else if (v === "aujourdhui") renderToday(); else if (v === "chapitres") renderChapters(); else renderRappels();
+  }
+  window.addEventListener("hashchange", renderAll);
+  renderAll();
+})();
+</script>
