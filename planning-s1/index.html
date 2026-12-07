@@ -41,7 +41,7 @@ button { font: inherit; color: inherit; }
 a { color: var(--accent); }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-.s-sv { --c: var(--sv); } .s-adcp { --c: var(--adcp); } .s-psy { --c: var(--psy); } .s-soc { --c: var(--soc); } .s-apsa { --c: var(--apsa); } .s-rev { --c: var(--rev); } .s-min { --c: var(--min); } .s-pha { --c: var(--pha); } .s-si { --c: var(--si); }
+.s-sv { --c: var(--sv); } .s-adcp { --c: var(--adcp); } .s-psy { --c: var(--psy); } .s-soc { --c: var(--soc); } .s-apsa { --c: var(--apsa); } .s-rev { --c: var(--rev); } .s-min { --c: var(--min); } .s-pha { --c: var(--pha); } .s-si { --c: var(--si); } .s-exam { --c: var(--warn); }
 .fiche { display: flex; flex-direction: column; gap: 12px; border-left: 3px solid var(--pha); padding: 2px 0 2px 14px; }
 .fiche h4 { margin: 0 0 4px; font-family: var(--f-display); font-size: 19px; letter-spacing: .01em; }
 .fiche ul { gap: 5px; }
@@ -175,6 +175,7 @@ main { padding-block: 20px 60px; }
 
 /* Week grid (desktop) */
 .week { display: grid; grid-template-columns: 72px repeat(5, minmax(0, 1fr)); gap: 6px; }
+.slot.study.s-exam { border-width: 2px; border-color: var(--warn); }
 .week .dh { font-family: var(--f-display); font-size: 19px; text-transform: uppercase; padding: 4px 2px; }
 .week .dh small { display: block; font-family: var(--f-body); font-size: 12px; color: var(--muted); text-transform: none; font-weight: 600; }
 .week .dh.today { color: var(--accent); }
@@ -2260,22 +2261,75 @@ ANNALES.forEach(a => {
 const OLD_W5 = SCHEDULE[4].map(d => d.slice());
 /* Semaine 5 (30 nov. → 4 déc.) : semaine d'examens, vidée */
 SCHEDULE[4] = [[null, null, null, null], [null, null], [null, null, null, null], [null, null, null, null], [null, null]];
-/* Semaine 6 : lun. 7 → ven. 11 déc. (début lundi soir) */
+/* Version précédente des semaines 6 et 7 (pour reporter les blocs déjà cochés) */
+const OLD_W67 = [
+  [[null, null, null, "p_hosp:1"], ["p_regl:1", "revPhys"], ["p_regl:2", "revBio", "p_nat1:1+p_nat2:1", "revPsy"], ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revSoc"], ["revSI", "bilan6"]],
+  [["p_ops:1", "p_ops:2", "revADCP", "revSSH"], ["p_parent:1", "p_enter:1"], ["annSV", "annADCP", "qcmMAPS", "annSoc"], ["annSSH", "annPsy", "annMAPS", "revFlash"], ["bilanPharma", "bilanGen"]]
+];
+const W67_VERSION = 2;
+
+/* Examens et révisions de dernière minute */
+const PSY_IDS = ["attach", "ado", "socdel"], ADCP_IDS = ["nutri", "depense", "dqp", "calc_adcp"], SI_IDS = ["si_c1", "si_c2", "si_c3"];
+Object.assign(REVIEWS, {
+  siSA: { title: "SI : construire une situation d'apprentissage complète", type: "revision", chapters: SI_IDS,
+    notions: ["Pas d'annale de SI : entraîne-toi comme à l'examen", "Choisis un public et une activité, puis rédige les 8 déterminants (objectif SMART, but, dispositif humain, spatial, matériel, temporel, consignes, critères de réussite et de réalisation, variables)", "Refais le cas de Maria sans regarder la correction", "Interro notée /20 sur les 3 cours"] },
+  lastPsy: { title: "Dernier coup d'œil : psychologie", type: "revision", chapters: PSY_IDS,
+    notions: ["45 min maximum : relis seulement les points clés pas encore cochés (auteurs, dates, chiffres)", "Aucune nouvelle notion", "Petit-déjeuner, et pars en avance (examen à 10h15)"] },
+  exPsy: { title: "Examen : psychologie", type: "exam", chapters: PSY_IDS,
+    notions: ["10h15-11h45", "Arrive 15 min en avance, avec ta carte d'étudiant et de quoi écrire", "Lis toutes les questions avant de commencer ; garde 5 min pour te relire"] },
+  lastADCP: { title: "Révision légère : condition physique", type: "revision", chapters: ADCP_IDS,
+    notions: ["1h30 maximum, après avoir soufflé et déjeuné", "Fiche « Calculs à savoir » : refais 3 calculs (MET, NAP, QA) sans regarder", "Fiches rapides nutrition, dépense, qualités physiques", "Ensuite : repos et couche-toi tôt"] },
+  flashADCP: { title: "Coup d'œil : formules de condition physique", type: "revision", chapters: ["calc_adcp", "dqp"],
+    notions: ["45 min maximum : relis les formules et les 6 principes de l'entraînement", "Rien de nouveau", "Déjeune tôt et pars en avance (examen à 13h30)"] },
+  exADCP: { title: "Examen : déterminants de la condition physique", type: "exam", chapters: ADCP_IDS,
+    notions: ["13h30-14h15", "Prends ta calculatrice si elle est autorisée", "Écris toujours la formule avant le calcul, avec les unités"] },
+  lastSIPhys: { title: "Révision légère : SI + physiologie et biomécanique", type: "revision", chapters: SI_IDS.concat(SV_IDS),
+    notions: ["1h30 maximum : SI d'abord (8 déterminants, SMART, littératie physique, évaluation)", "Puis physio et biomécanique : schémas clés et fiche « Calculs à savoir »", "Couche-toi tôt : premier examen à 8h30"] },
+  exSI: { title: "Examen : sciences de l'intervention", type: "exam", chapters: SI_IDS,
+    notions: ["8h30-10h30", "Si on te demande une situation d'apprentissage : déroule les 8 déterminants dans l'ordre", "Entre les deux examens : 10 min sur la fiche « Calculs à savoir : biomécanique », pas plus"] },
+  exSV: { title: "Examen : physiologie et biomécanique", type: "exam", chapters: SV_IDS,
+    notions: ["11h15-12h00", "Formules avec unités, schémas annotés", "Ensuite : déjeuner et pause avant la révision légère de l'après-midi"] },
+  lastSSHMaps: { title: "Révision légère : SSH + médicaments", type: "revision", chapters: SSH_IDS.concat(MAPS_IDS),
+    notions: ["1h30 maximum : fiches rapides SSH (auteurs, définitions, dates)", "Puis médicaments : réglementation (listes, stupéfiants), voies d'administration, circuit du médicament", "Ensuite : repos, c'est le dernier jour demain"] },
+  lastFri: { title: "Coup d'œil : SSH + médicaments", type: "revision", chapters: SSH_IDS.concat(MAPS_IDS),
+    notions: ["45 min maximum : relis les points clés pas encore cochés", "Aucune nouvelle notion", "Pars en avance (examen à 9h50)"] },
+  exFri: { title: "Examens : SSH (9h50-10h20) puis médicaments (11h00-11h45)", type: "exam", chapters: SSH_IDS.concat(MAPS_IDS),
+    notions: ["SSH : 9h50-10h20", "Entre les deux : souffle, un dernier regard sur les listes I/II et les voies d'administration", "Découverte des médicaments et produits de santé : 11h00-11h45", "Ensuite : c'est fini, bravo !"] }
+});
+
+/* Semaine 6 : lun. 7 → dim. 13 déc. (mar. et ven. matin disponibles, jeu. matin et ven. 12h-16h30 non) */
 SCHEDULE.push([
   [null, null, null, "p_hosp:1"],
-  ["p_regl:1", "revPhys"],
-  ["p_regl:2", "revBio", "p_nat1:1+p_nat2:1", "revPsy"],
-  ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revSoc"],
-  ["revSI", "bilan6"]
+  ["p_regl:1", "p_regl:2", "revPhys", "p_nat1:1+p_nat2:1"],
+  ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revBio"],
+  ["p_ops:1", "p_ops:2"],
+  ["p_parent:1", "p_enter:1", null, "revSI"],
+  ["annSV", "revSSH", "qcmMAPS", "revADCP"],
+  ["annSSH", "annMAPS", "annADCP", "siSA"]
 ]);
-/* Semaine 7 : lun. 14 → ven. 18 déc. */
+/* Semaine 7 : lun. 14 (dernière grosse journée) puis examens du mar. 15 au ven. 18 */
 SCHEDULE.push([
-  ["p_ops:1", "p_ops:2", "revADCP", "revSSH"],
-  ["p_parent:1", "p_enter:1"],
-  ["annSV", "annADCP", "qcmMAPS", "annSoc"],
-  ["annSSH", "annPsy", "annMAPS", "revFlash"],
-  ["bilanPharma", "bilanGen"]
+  ["revFlash", "bilanGen", "revPsy", "annPsy"],
+  ["lastPsy", "exPsy", "lastADCP", null],
+  ["flashADCP", null, "exADCP", "lastSIPhys"],
+  ["exSI", "exSV", "lastSSHMaps", null],
+  ["lastFri", "exFri", null, null],
+  [],
+  []
 ]);
+/* Semaines de 7 jours (samedi et dimanche vides sauf en semaine 6) */
+SCHEDULE.forEach(wk => { while (wk.length < 7) wk.push([]); });
+
+/* Horaires sur mesure (sinon : A 8h15-10h, B 10h15-12h, C 14h15-16h, D 16h15-18h) et jours sans piqûre de rappel */
+const TIMES = {
+  w5d0R2: ["16:45", "17:00"], w5d0D: ["17:00", "18:45"],
+  w5d4R2: ["16:15", "16:30"], w5d4D: ["16:30", "18:15"],
+  w6d1A: ["08:00", "09:00"], w6d1B: ["10:15", "11:45"], w6d1C: ["15:00", "16:30"],
+  w6d2A: ["09:30", "10:15"], w6d2C: ["13:30", "14:15"], w6d2D: ["16:30", "18:00"],
+  w6d3A: ["08:30", "10:30"], w6d3B: ["11:15", "12:00"], w6d3C: ["15:00", "16:30"],
+  w6d4A: ["08:00", "08:45"], w6d4B: ["09:50", "11:45"]
+};
+const NORAPPEL = ["w6d1", "w6d2", "w6d3", "w6d4"];
 
 /* ---------- 6. Nettoyage : chapitres retirés ---------- */
 SCHEDULE.forEach(wk => wk.forEach(d => d.forEach((code, i) => {
@@ -2292,7 +2346,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
   "use strict";
   const STORE_KEY = "planning-s1-las2-v2";
   const DEFAULT_START = "2026-11-02";
-  const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi"];
+  const DAY_NAMES = ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"];
   const MONTHS = ["janv.", "févr.", "mars", "avr.", "mai", "juin", "juil.", "août", "sept.", "oct.", "nov.", "déc."];
   const FULL = { R1: ["08:00", "08:15"], A: ["08:15", "10:00"], B: ["10:15", "12:00"], R2: ["14:00", "14:15"], C: ["14:15", "16:00"], D: ["16:15", "18:00"] };
   const BOX_COLORS = ["var(--warn)", "color-mix(in srgb, var(--good) 35%, var(--line))", "color-mix(in srgb, var(--good) 65%, var(--line))", "var(--good)"];
@@ -2302,7 +2356,8 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
   try { const raw = localStorage.getItem(STORE_KEY); if (raw) state = Object.assign(state, JSON.parse(raw)); } catch (e) {}
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {} }
 
-  const NW = SCHEDULE.length, ND = NW * 5, LAST = ND - 1;
+  const NW = SCHEDULE.length, DPW = 7, ND = NW * DPW;
+  const LAST = (function () { let m = 0; SCHEDULE.forEach((wk, w) => wk.forEach((bl, d) => { if (bl && bl.some(x => x)) m = Math.max(m, w * DPW + d); })); return m; })();
   const CH = {}; CHAPTERS.forEach(c => { CH[c.id] = c; if (typeof EXTRA !== "undefined" && EXTRA[c.id]) c.cards = c.cards.concat(EXTRA[c.id]); });
   const subjOf = c => SUBJECTS[c.subj];
   const cardId = (ch, i) => ch + "." + i;
@@ -2311,7 +2366,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
   function parseDate(s) { const [y, m, d] = s.split("-").map(Number); return new Date(y, m - 1, d); }
   function iso(d) { return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); }
   function startDate() { return parseDate(state.start || DEFAULT_START); }
-  function dateOf(g) { const s = startDate(); const w = Math.floor(g / 5), d = g % 5; const r = new Date(s); r.setDate(s.getDate() + w * 7 + d); return r; }
+  function dateOf(g) { const s = startDate(); const r = new Date(s); r.setDate(s.getDate() + g); return r; }
   function fmt(d) { return d.getDate() + " " + MONTHS[d.getMonth()]; }
   function todayIndex() {
     const t = new Date(); t.setHours(0, 0, 0, 0);
@@ -2323,7 +2378,9 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
   /* ---------- build the plan ---------- */
   // Créneaux de travail possibles : lun., mer., jeu. A-D ; mar., ven. C-D seulement (matin libre).
   const POS_ORDER = { A: 1, B: 2, C: 3, D: 4 };
-  function posLabels(d) { return (d === 1 || d === 4) ? ["C", "D"] : ["A", "B", "C", "D"]; }
+  function posLabels(w, d) { const bl = SCHEDULE[w] && SCHEDULE[w][d]; return !bl ? [] : bl.length === 4 ? ["A", "B", "C", "D"] : bl.length === 2 ? ["C", "D"] : []; }
+  function slotTime(key, lbl) { return (typeof TIMES !== "undefined" && TIMES[key]) || FULL[lbl]; }
+  function noRappel(w, d) { return typeof NORAPPEL !== "undefined" && NORAPPEL.includes("w" + w + "d" + d); }
   function posKey(w, d, lbl) { return "w" + w + "d" + d + lbl; }
   function parsePos(k) { const m = /^w(\d)d(\d)([ABCD])$/.exec(k); return m ? { w: +m[1], d: +m[2], lbl: m[3] } : null; }
   function baseCode(w, d, lbl) {
@@ -2360,10 +2417,10 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     Object.keys(completion).forEach(k => delete completion[k]);
     Object.keys(sessionsOf).forEach(k => delete sessionsOf[k]);
     for (let w = 0; w < NW; w++) {
-      for (let d = 0; d < 5; d++) {
-        const g = w * 5 + d;
+      for (let d = 0; d < DPW; d++) {
+        const g = w * DPW + d;
         const slots = [];
-        posLabels(d).forEach(lbl => {
+        posLabels(w, d).forEach(lbl => {
           const code = codeAt(w, d, lbl);
           if (!code) return;
           const key = posKey(w, d, lbl);
@@ -2373,11 +2430,11 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
             return { ch: id, part: Number(p) };
           });
           items.forEach(it => { if (it.ch) (sessionsOf[it.ch] = sessionsOf[it.ch] || []).push({ g, part: it.part, key, lbl, it }); });
-          slots.push({ key, kind: "study", lbl, time: FULL[lbl], items });
+          slots.push({ key, kind: "study", lbl, time: slotTime(key, lbl), items });
           STUDY_KEYS.push(key);
         });
         const full = slots.some(s => s.lbl === "A" || s.lbl === "B");
-        DAYS.push({ g, w, d, full, slots, morning: posLabels(d).length === 4 });
+        DAYS.push({ g, w, d, full, slots, morning: posLabels(w, d).length === 4, labels: posLabels(w, d) });
       }
     }
     // Les parties sont renumérotées dans l'ordre où elles tombent dans le planning,
@@ -2390,9 +2447,10 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     });
     DAYS.forEach(day => {
       const g = day.g;
-      if (day.full) day.slots.unshift({ key: posKey(day.w, day.d, "R1").replace("dR", "dR"), kind: "rappel", lbl: "R1", time: FULL.R1, list: rappelChapters(g, "R1") });
+      if (noRappel(day.w, day.d)) return;
+      if (day.full) day.slots.unshift({ key: posKey(day.w, day.d, "R1"), kind: "rappel", lbl: "R1", time: slotTime(posKey(day.w, day.d, "R1"), "R1"), list: rappelChapters(g, "R1") });
       const idx = day.slots.findIndex(s => s.lbl === "C" || s.lbl === "D");
-      if (idx >= 0) day.slots.splice(idx, 0, { key: "w" + day.w + "d" + day.d + "R2", kind: "rappel", lbl: "R2", time: FULL.R2, list: rappelChapters(g, "R2") });
+      if (idx >= 0) day.slots.splice(idx, 0, { key: "w" + day.w + "d" + day.d + "R2", kind: "rappel", lbl: "R2", time: slotTime("w" + day.w + "d" + day.d + "R2", "R2"), list: rappelChapters(g, "R2") });
     });
   }
   // Nouvelle version du planning de base : on garde les déplacements de la semaine 1, on oublie ceux des semaines suivantes.
@@ -2401,13 +2459,24 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     state.schedVer = SCHEDULE_VERSION; save();
   }
   // La semaine 5 a sa propre version : on ne touche pas aux déplacements des semaines 1 à 4.
+  // Nouvelle version des semaines 6 et 7 : les blocs déjà cochés suivent leur contenu.
+  if (typeof W67_VERSION !== "undefined" && state.w67ver !== W67_VERSION) {
+    if (state.migW6 && typeof OLD_W67 !== "undefined") {
+      const doneParts = new Set();
+      OLD_W67.forEach((wk, j) => wk.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const k = "w" + (5 + j) + "d" + d + lbl; const code = state.layout && Object.prototype.hasOwnProperty.call(state.layout, k) ? state.layout[k] : bl[i]; if (state.done[k] && code) code.split("+").forEach(x => doneParts.add(x)); }); }));
+      Object.keys(state.done).forEach(k => { if (/^w[56]d/.test(k)) delete state.done[k]; });
+      if (state.layout) Object.keys(state.layout).forEach(k => { if (/^w[56]d/.test(k)) delete state.layout[k]; });
+      SCHEDULE.forEach((wk, w) => { if (w < 5) return; wk.forEach((bl, d) => posLabels(w, d).forEach((lbl, i) => { const code = bl[i]; if (code && code.split("+").every(x => doneParts.has(x))) state.done[posKey(w, d, lbl)] = true; })); });
+    }
+    state.w67ver = W67_VERSION; save();
+  }
   // Semaine 5 vidée (examens) : les cours déjà faits en semaine 5 sont reportés comme faits en semaines 6 et 7.
   if (typeof OLD_W5 !== "undefined" && !state.migW6) {
     const doneParts = new Set();
     OLD_W5.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const k = "w4d" + d + lbl; const code = state.layout && Object.prototype.hasOwnProperty.call(state.layout, k) ? state.layout[k] : bl[i]; if (state.done[k] && code) code.split("+").forEach(x => { if (!REVIEWS[x]) doneParts.add(x); }); }); });
     Object.keys(state.done).forEach(k => { if (/^w4d/.test(k)) delete state.done[k]; });
     if (state.layout) Object.keys(state.layout).forEach(k => { if (/^w4d/.test(k)) delete state.layout[k]; });
-    SCHEDULE.forEach((wk, w) => { if (w < 5) return; wk.forEach((bl, d) => { const labels = bl.length === 4 ? ["A", "B", "C", "D"] : ["C", "D"]; labels.forEach((lbl, i) => { const code = bl[i]; if (code && code.split("+").every(x => doneParts.has(x))) state.done[posKey(w, d, lbl)] = true; }); }); });
+    SCHEDULE.forEach((wk, w) => { if (w < 5) return; wk.forEach((bl, d) => posLabels(w, d).forEach((lbl, i) => { const code = bl[i]; if (code && code.split("+").every(x => doneParts.has(x))) state.done[posKey(w, d, lbl)] = true; })); });
     state.migW6 = 1; save();
   }
   if (typeof W5_VERSION !== "undefined" && state.w5ver !== W5_VERSION) {
@@ -2432,16 +2501,16 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     // Un bloc ajouté au planning de base sur une case qu'un ancien déplacement occupe : on le replace dans une case libre.
     if (state.layout && Object.keys(state.layout).length) {
       const eff = {}, base = {}, present = new Set();
-      SCHEDULE.forEach((wk, w) => wk.forEach((_, d) => posLabels(d).forEach(lbl => { const k = posKey(w, d, lbl); eff[k] = codeAt(w, d, lbl); base[k] = baseCode(w, d, lbl); })));
+      SCHEDULE.forEach((wk, w) => wk.forEach((_, d) => posLabels(w, d).forEach(lbl => { const k = posKey(w, d, lbl); eff[k] = codeAt(w, d, lbl); base[k] = baseCode(w, d, lbl); })));
       Object.values(eff).forEach(c => { if (c) c.split("+").forEach(x => present.add(x)); });
       const today = todayIndex();
       Object.keys(base).forEach(k => {
         const bc = base[k]; if (!bc || bc.split("+").every(x => present.has(x))) return;
-        const p0 = parsePos(k), g0 = p0.w * 5 + p0.d;
+        const p0 = parsePos(k), g0 = p0.w * DPW + p0.d;
         // une révision retirée du planning de base, restée sur une case déplacée, libère aussi sa case
         const orphan = c => !!c && !!REVIEWS[c] && !Object.values(base).some(x => x && x.split("+").includes(c));
-        const free = Object.keys(eff).filter(f => (eff[f] === null || orphan(eff[f])) && (p => p.w * 5 + p.d >= Math.max(today, 0))(parsePos(f)));
-        const pick = free.find(f => orphan(eff[f]) && parsePos(f).w === p0.w) || free.find(f => orphan(eff[f])) || free.find(f => state.layout[f] === null && parsePos(f).w === p0.w) || free.find(f => state.layout[f] === null) || free.find(f => parsePos(f).w * 5 + parsePos(f).d >= g0) || free[0];
+        const free = Object.keys(eff).filter(f => (eff[f] === null || orphan(eff[f])) && (p => p.w * DPW + p.d >= Math.max(today, 0))(parsePos(f)));
+        const pick = free.find(f => orphan(eff[f]) && parsePos(f).w === p0.w) || free.find(f => orphan(eff[f])) || free.find(f => state.layout[f] === null && parsePos(f).w === p0.w) || free.find(f => state.layout[f] === null) || free.find(f => parsePos(f).w * DPW + parsePos(f).d >= g0) || free[0];
         if (pick) { state.layout[pick] = bc; eff[pick] = bc; bc.split("+").forEach(x => present.add(x)); changed = true; }
       });
     }
@@ -2454,7 +2523,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
   function moveSlot(from, to) {
     if (!from || !to || from === to) return;
     const a = parsePos(from), b = parsePos(to); if (!a || !b) return;
-    if (!posLabels(b.d).includes(b.lbl)) return;
+    if (!posLabels(b.w, b.d).includes(b.lbl)) return;
     const ca = codeAt(a.w, a.d, a.lbl), cb = codeAt(b.w, b.d, b.lbl);
     state.layout = state.layout || {};
     state.layout[to] = ca; state.layout[from] = cb;
@@ -2476,7 +2545,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     // returns {title, subj, color, partLabel}
     if (slot.items.length === 1 && slot.items[0].review) {
       const r = REVIEWS[slot.items[0].review];
-      return { title: r.title, color: "rev", tag: r.type === "annale" ? "Annale" : (r.type === "bilan" ? "Bilan" : "Révision") };
+      return { title: r.title, color: r.type === "exam" ? "exam" : "rev", tag: r.type === "exam" ? "Examen" : r.type === "annale" ? "Annale" : (r.type === "bilan" ? "Bilan" : "Révision") };
     }
     const parts = slot.items.map(it => CH[it.ch]);
     const c0 = parts[0];
@@ -2491,7 +2560,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
   }
   function rangeText() {
     const a = dateOf(0), b = dateOf(LAST);
-    document.getElementById("range").textContent = NW + " semaines · lun. " + fmt(a) + " → ven. " + fmt(b) + " " + b.getFullYear() + " · lun., mer., jeu. 8h-18h · mar., ven. 14h-18h";
+    document.getElementById("range").textContent = NW + " semaines · lun. " + fmt(a) + " → " + DAY_NAMES[b.getDay() === 0 ? 6 : b.getDay() - 1].slice(0, 3).toLowerCase() + ". " + fmt(b) + " " + b.getFullYear() + " · examens du 15 au 18 déc. · horaires de chaque jour dans la vue Semaine";
   }
 
   function slotButton(slot, opts) {
@@ -2521,7 +2590,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
       curDay = LAST;
       for (let g = 0; g < ND; g++) { if (dateOf(g) > t) { curDay = g; break; } }
     }
-    curWeek = Math.floor(curDay / 5);
+    curWeek = Math.floor(curDay / DPW);
   }
   locateToday();
 
@@ -2531,15 +2600,16 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     let chips = '<div class="chips" role="group" aria-label="Choisir la semaine">';
     for (let i = 0; i < NW; i++) chips += '<button class="chip" data-week="' + i + '" aria-pressed="' + (i === w) + '">Semaine ' + (i + 1) + "</button>";
     chips += "</div>";
-    const days = DAYS.slice(w * 5, w * 5 + 5);
+    const days = DAYS.slice(w * DPW, w * DPW + DPW).filter(d => d.d < 5 || d.labels.length);
     // desktop grid
-    let grid = '<div class="week"><div></div>';
+    let grid = '<div class="week" style="grid-template-columns:72px repeat(' + days.length + ', minmax(0, 1fr))"><div></div>';
     days.forEach(d => { grid += '<div class="dh' + (d.g === ti ? " today" : "") + '">' + DAY_NAMES[d.d] + "<small>" + fmt(dateOf(d.g)) + "</small></div>"; });
     const rows = [["R1", "08:00"], ["A", "08:15"], ["B", "10:15"], ["L", "12:00"], ["R2", "14:00"], ["C", "14:15"], ["D", "16:15"]];
     rows.forEach(([lbl, t], ri) => {
       grid += '<div class="rl" style="grid-column:1;grid-row:' + (ri + 2) + '">' + t + "</div>";
       days.forEach((d, di) => {
         const col = di + 2, row = ri + 2;
+        if (!d.labels.length) { if (lbl === "R1") grid += '<div class="off" style="grid-column:' + col + ";grid-row:" + row + ' / span 7">Pas de travail</div>'; return; }
         if (lbl === "L") { grid += '<div class="lunch" style="grid-column:' + col + ";grid-row:" + row + '">Pause 12h-14h</div>'; return; }
         if (!d.morning && lbl === "R1") { grid += '<div class="off" style="grid-column:' + col + ";grid-row:" + row + ' / span 3">Matin libre<br>(pas de travail)</div>'; return; }
         if (!d.morning && (lbl === "A" || lbl === "B")) return;
@@ -2555,6 +2625,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     // mobile list
     let mob = '<div class="mobile-week">';
     days.forEach(d => {
+      if (!d.labels.length) { mob += '<div class="mday"><h3>' + DAY_NAMES[d.d] + "<small>" + fmt(dateOf(d.g)) + ' · pas de travail</small></h3></div>'; return; }
       mob += '<div class="mday"><h3>' + DAY_NAMES[d.d] + "<small>" + fmt(dateOf(d.g)) + (d.morning ? "" : " · matin libre") + '</small></h3><div class="list">';
       ["R1", "A", "B", "R2", "C", "D"].forEach(lbl => {
         if (!d.morning && (lbl === "R1" || lbl === "A" || lbl === "B")) return;
@@ -2566,9 +2637,9 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
       mob += "</div></div>";
     });
     mob += "</div>";
-    el.innerHTML = '<div class="view-head"><div><h2>Semaine ' + (w + 1) + " · " + fmt(dateOf(w * 5)) + " → " + fmt(dateOf(w * 5 + 4)) + '</h2><p>Blocs de travail de 1h45 avec 15 min de pause. Chaque demi-journée commence par une interro de rappel de 15 min (10 questions, notée sur 20) sur les chapitres vus la veille, à J-3, J-7 et J-14. Clique sur un bloc pour voir les notions et les fichiers du Drive. Pour changer l\'ordre, glisse un bloc sur un autre créneau (ou ouvre-le et choisis « Déplacer ») : les rappels se recalculent tout seuls.</p></div><div class="spacer"></div>' + chips + "</div>" +
+    el.innerHTML = '<div class="view-head"><div><h2>Semaine ' + (w + 1) + " · " + fmt(dateOf(days[0].g)) + " → " + fmt(dateOf(days[days.length - 1].g)) + '</h2><p>Blocs de travail de 1h45 avec 15 min de pause. Chaque demi-journée commence par une interro de rappel de 15 min (10 questions, notée sur 20) sur les chapitres vus la veille, à J-3, J-7 et J-14. Clique sur un bloc pour voir les notions et les fichiers du Drive. Pour changer l\'ordre, glisse un bloc sur un autre créneau (ou ouvre-le et choisis « Déplacer ») : les rappels se recalculent tout seuls.</p></div><div class="spacer"></div>' + chips + "</div>" +
       (moving ? '<div class="movebar"><span>Choisis le nouveau créneau pour <b>' + esc(slotInfo(findSlot(moving).slot).title) + '</b> : clique sur un bloc pour l\'échanger ou sur une case libre. Tu peux changer de semaine.</span><button class="btn" data-cancel-move>Annuler</button></div>' : "") + grid + mob +
-      '<div class="legend">' + ["sv:Sciences de la vie", "adcp:Condition physique", "psy:Psychologie", "soc:Sociologie", "min:Mineure santé", "pha:Médicaments", "si:Sciences de l'intervention", "rev:Annales et révisions"].map(x => { const [c, n] = x.split(":"); return '<span class="s-' + c + '"><span class="tag">' + n + "</span></span>"; }).join("") +
+      '<div class="legend">' + ["exam:Examens", "sv:Sciences de la vie", "adcp:Condition physique", "psy:Psychologie", "soc:Sociologie", "min:Mineure santé", "pha:Médicaments", "si:Sciences de l'intervention", "rev:Annales et révisions"].map(x => { const [c, n] = x.split(":"); return '<span class="s-' + c + '"><span class="tag">' + n + "</span></span>"; }).join("") +
       '<span class="spacer"></span>' + (state.layout && Object.keys(state.layout).length ? '<button class="btn" data-reset-layout>' + (resetArmed ? "Clique encore pour confirmer" : "Rétablir le planning d\'origine") + "</button>" : "") + '<label class="setting" for="startInput">Début du planning <input type="date" id="startInput" value="' + iso(startDate()) + '"></label></div>';
   }
 
@@ -2583,7 +2654,8 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     else if (ti < 0 && now > dateOf(LAST)) intro = "Le planning est terminé. Voici la dernière journée.";
     else if (ti < 0) intro = "Aujourd'hui est un jour de week-end : repos. Voici la prochaine journée de travail.";
     let tl = '<div class="timeline">';
-    if (!day.full) tl += '<div class="tl-row"><span class="time">08:00-12:00</span><div class="off" style="min-height:60px">Matin libre</div></div>';
+    if (!day.labels.length) tl += '<div class="tl-row"><span class="time">Journée</span><div class="off" style="min-height:60px">Pas de travail prévu : repos</div></div>';
+    else if (!day.full) tl += '<div class="tl-row"><span class="time">Matin</span><div class="off" style="min-height:60px">Matin libre</div></div>';
     day.slots.forEach(s => {
       const live = isToday && hm >= toMin(s.time[0]) && hm < toMin(s.time[1]);
       tl += '<div class="tl-row' + (live ? " now" : "") + '"><span class="time">' + s.time[0] + "-" + s.time[1] + '</span><div style="display:grid">' + slotButton(s) + "</div></div>";
@@ -2600,7 +2672,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     side += "</div>";
     const doneToday = day.slots.filter(s => s.kind === "study" && state.done[s.key]).length;
     const totToday = day.slots.filter(s => s.kind === "study").length;
-    side += '<div class="panel"><span class="sect-lbl">Progression du jour</span><div class="stat-row"><div><b>' + doneToday + "/" + totToday + "</b><span>blocs faits</span></div><div><b>" + (function () { const m = totToday * 105 + day.slots.filter(x => x.kind === "rappel").length * 15; return Math.floor(m / 60) + " h" + (m % 60 ? String(m % 60).padStart(2, "0") : ""); })() + "</b><span>de travail prévues</span></div></div><p>Coche un bloc en l'ouvrant, une fois le chapitre travaillé.</p></div>";
+    side += '<div class="panel"><span class="sect-lbl">Progression du jour</span><div class="stat-row"><div><b>' + doneToday + "/" + totToday + "</b><span>blocs faits</span></div><div><b>" + (function () { const m = day.slots.reduce((n, x) => n + Math.max(0, toMin(x.time[1]) - toMin(x.time[0])), 0); return Math.floor(m / 60) + " h" + (m % 60 ? String(m % 60).padStart(2, "0") : ""); })() + "</b><span>de travail prévues</span></div></div><p>Coche un bloc en l'ouvrant, une fois le chapitre travaillé.</p></div>";
     el.innerHTML = '<div class="view-head"><div><h2>' + DAY_NAMES[day.d] + " " + fmt(date) + '</h2><p>' + (intro || "Semaine " + (day.w + 1) + ", jour " + (day.d + 1) + ".") + '</p></div><div class="spacer"></div><div class="daynav"><button class="btn" data-day="' + (g - 1) + '"' + (g === 0 ? " disabled" : "") + '>← Jour précédent</button><button class="btn" data-day="' + (g + 1) + '"' + (g === LAST ? " disabled" : "") + ">Jour suivant →</button></div></div>" +
       '<div class="today-grid"><div>' + tl + "</div><div style=\"display:flex;flex-direction:column;gap:14px\">" + side + "</div></div>";
   }
@@ -2956,16 +3028,16 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     const total = ids.reduce((n, id) => n + keyPoints(id).length, 0);
     const known = ids.reduce((n, id) => n + keyPoints(id).filter((_, i) => kpState[id + "." + i]).length, 0);
     const title = r ? r.title : "Fiche rapide · " + CH[ids[0]].title;
-    const tag = r ? (r.type === "annale" ? "Annale" : r.type === "bilan" ? "Bilan" : "Révision") : "Fiche rapide";
+    const tag = r ? (r.type === "exam" ? "Examen" : r.type === "annale" ? "Annale" : r.type === "bilan" ? "Bilan" : "Révision") : "Fiche rapide";
     const ann = annalesFor(ids, r && r.files);
-    const color = r ? "rev" : SUBJECTS[CH[ids[0]].subj].color;
+    const color = r ? (r.type === "exam" ? "exam" : "rev") : SUBJECTS[CH[ids[0]].subj].color;
     let h = '<div class="rd-bar"><button class="btn" data-r-close>← Retour</button><div class="rd-crumb">' + esc(title) + "<small>" + (f ? DAY_NAMES[f.day.d] + " " + fmt(dateOf(f.day.g)) + " · " + f.slot.time[0] + "-" + f.slot.time[1] : "Fiche rapide") + "</small></div>";
     if (document.fullscreenEnabled) h += '<button class="btn hide-s" data-r-fs>' + (document.fullscreenElement ? "Quitter le plein écran" : "Plein écran") + "</button>";
     if (ids.length) h += '<button class="btn primary" data-quiz-ids="' + ids.join(",") + '">Interro /20</button>';
     if (rd.key) h += '<button class="btn' + (done ? " on" : "") + '" data-r-mark>' + (done ? "✓ Fait" : "Marquer comme fait") + '</button><button class="btn hide-s" data-r-move>Déplacer</button>';
     h += '<button class="x hide-s" data-r-close aria-label="Fermer">×</button></div>';
     h += '<header class="rd-hero s-' + color + '"><div class="rd-hero-in"><div class="rd-pills"><span class="rd-pill main">' + tag + '</span><span class="rd-pill">' + ids.length + " chapitre" + (ids.length > 1 ? "s" : "") + '</span><span class="rd-pill">' + known + " / " + total + " points clés sus</span>" + (ann.length ? '<span class="rd-pill">' + ann.length + " série" + (ann.length > 1 ? "s" : "") + " d'annales</span>" : "") + "</div>";
-    h += "<h1>" + esc(title) + '</h1><p class="rd-hook">' + (r ? "1) Relis la fiche rapide et clique sur chaque point que tu sais par cœur. 2) Entraîne-toi sur l'annale associée. 3) Termine par l'interro notée." : "Les points clés du chapitre. Clique sur un point quand tu le sais par cœur : vise 100 % avant l'éval.") + "</p></div></header>";
+    h += "<h1>" + esc(title) + '</h1><p class="rd-hook">' + (r && r.type === "exam" ? "Jour J : relis seulement les points clés pas encore cochés, sans chercher de nouvelle notion. Bon courage !" : r ? "1) Relis la fiche rapide et clique sur chaque point que tu sais par cœur. 2) Entraîne-toi sur l'annale associée. 3) Termine par l'interro notée." : "Les points clés du chapitre. Clique sur un point quand tu le sais par cœur : vise 100 % avant l'éval.") + "</p></div></header>";
     const secs = [];
     if (r && r.notions && r.notions.length) secs.push({ id: "prog", t: "Au programme", html: '<ul class="rd-ul">' + r.notions.map(n => "<li>" + rich(n) + "</li>").join("") + "</ul>" });
     if (r || ann.length) secs.push({ id: "ann", t: "Annales associées", html: ann.length ? '<div class="ann-grid">' + ann.map((a, j) => '<div class="ann" style="--k:' + kv(j + 2) + '"><h4>' + esc(a.title) + '</h4><div class="ann-in">' + (a.tip ? "<p>" + esc(a.tip) + "</p>" : "") + '<div class="links">' + a.files.map(x => '<a href="' + x[1] + '" target="_blank" rel="noopener">' + esc(x[0]) + "</a>").join("") + "</div></div></div>").join("") + "</div>" : "<p>Pas d'annale disponible pour cette matière : à la place, refais les questions d'entraînement (interro notée) et reconstruis le cours de mémoire.</p>" });

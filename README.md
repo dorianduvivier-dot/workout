@@ -34,6 +34,6 @@ Utiliser les deux, c'est le combo idéal.
 
 ## Planning S1 (LAS 2 STAPS)
 
-`planning-s1/index.html` : planning de révision interactif sur 7 semaines (lun. 2 nov. → ven. 18 déc. ; lun., mer., jeu. 8h-18h ; mar., ven. 14h-18h ; pause 12h-14h) couvrant le 1er semestre de LAS 2 STAPS (hors anglais, anatomie, embryologie et APSA déjà passées), la SSH de la mineure santé, les 11 cours du module « Découverte des médicaments et produits de santé » et les sciences de l'intervention. Piqûres de rappel (J-1, J-3, J-7, J-14), cours au propre en plein écran, fiches rapides de points clés, annales associées à chaque révision et interros notées. La progression est enregistrée dans le navigateur.
+`planning-s1/index.html` : planning de révision interactif sur 7 semaines (lun. 2 nov. → ven. 18 déc. ; 8h-18h, pause 12h-14h, horaires et jours de week-end propres à chaque semaine ; examens du 15 au 18 déc. affichés avec révisions légères autour) couvrant le 1er semestre de LAS 2 STAPS (hors anglais, anatomie, embryologie et APSA déjà passées), la SSH de la mineure santé, les 11 cours du module « Découverte des médicaments et produits de santé » et les sciences de l'intervention. Piqûres de rappel (J-1, J-3, J-7, J-14), cours au propre en plein écran, fiches rapides de points clés, annales associées à chaque révision et interros notées. La progression est enregistrée dans le navigateur.
 
 Sources : `planning-s1/src/` (données par matière + `page.html`) ; reconstruire avec `cd planning-s1/src && python3 build.py ../index.html`.

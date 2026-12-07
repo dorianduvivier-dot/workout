@@ -147,22 +147,75 @@ ANNALES.forEach(a => {
 const OLD_W5 = SCHEDULE[4].map(d => d.slice());
 /* Semaine 5 (30 nov. → 4 déc.) : semaine d'examens, vidée */
 SCHEDULE[4] = [[null, null, null, null], [null, null], [null, null, null, null], [null, null, null, null], [null, null]];
-/* Semaine 6 : lun. 7 → ven. 11 déc. (début lundi soir) */
+/* Version précédente des semaines 6 et 7 (pour reporter les blocs déjà cochés) */
+const OLD_W67 = [
+  [[null, null, null, "p_hosp:1"], ["p_regl:1", "revPhys"], ["p_regl:2", "revBio", "p_nat1:1+p_nat2:1", "revPsy"], ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revSoc"], ["revSI", "bilan6"]],
+  [["p_ops:1", "p_ops:2", "revADCP", "revSSH"], ["p_parent:1", "p_enter:1"], ["annSV", "annADCP", "qcmMAPS", "annSoc"], ["annSSH", "annPsy", "annMAPS", "revFlash"], ["bilanPharma", "bilanGen"]]
+];
+const W67_VERSION = 2;
+
+/* Examens et révisions de dernière minute */
+const PSY_IDS = ["attach", "ado", "socdel"], ADCP_IDS = ["nutri", "depense", "dqp", "calc_adcp"], SI_IDS = ["si_c1", "si_c2", "si_c3"];
+Object.assign(REVIEWS, {
+  siSA: { title: "SI : construire une situation d'apprentissage complète", type: "revision", chapters: SI_IDS,
+    notions: ["Pas d'annale de SI : entraîne-toi comme à l'examen", "Choisis un public et une activité, puis rédige les 8 déterminants (objectif SMART, but, dispositif humain, spatial, matériel, temporel, consignes, critères de réussite et de réalisation, variables)", "Refais le cas de Maria sans regarder la correction", "Interro notée /20 sur les 3 cours"] },
+  lastPsy: { title: "Dernier coup d'œil : psychologie", type: "revision", chapters: PSY_IDS,
+    notions: ["45 min maximum : relis seulement les points clés pas encore cochés (auteurs, dates, chiffres)", "Aucune nouvelle notion", "Petit-déjeuner, et pars en avance (examen à 10h15)"] },
+  exPsy: { title: "Examen : psychologie", type: "exam", chapters: PSY_IDS,
+    notions: ["10h15-11h45", "Arrive 15 min en avance, avec ta carte d'étudiant et de quoi écrire", "Lis toutes les questions avant de commencer ; garde 5 min pour te relire"] },
+  lastADCP: { title: "Révision légère : condition physique", type: "revision", chapters: ADCP_IDS,
+    notions: ["1h30 maximum, après avoir soufflé et déjeuné", "Fiche « Calculs à savoir » : refais 3 calculs (MET, NAP, QA) sans regarder", "Fiches rapides nutrition, dépense, qualités physiques", "Ensuite : repos et couche-toi tôt"] },
+  flashADCP: { title: "Coup d'œil : formules de condition physique", type: "revision", chapters: ["calc_adcp", "dqp"],
+    notions: ["45 min maximum : relis les formules et les 6 principes de l'entraînement", "Rien de nouveau", "Déjeune tôt et pars en avance (examen à 13h30)"] },
+  exADCP: { title: "Examen : déterminants de la condition physique", type: "exam", chapters: ADCP_IDS,
+    notions: ["13h30-14h15", "Prends ta calculatrice si elle est autorisée", "Écris toujours la formule avant le calcul, avec les unités"] },
+  lastSIPhys: { title: "Révision légère : SI + physiologie et biomécanique", type: "revision", chapters: SI_IDS.concat(SV_IDS),
+    notions: ["1h30 maximum : SI d'abord (8 déterminants, SMART, littératie physique, évaluation)", "Puis physio et biomécanique : schémas clés et fiche « Calculs à savoir »", "Couche-toi tôt : premier examen à 8h30"] },
+  exSI: { title: "Examen : sciences de l'intervention", type: "exam", chapters: SI_IDS,
+    notions: ["8h30-10h30", "Si on te demande une situation d'apprentissage : déroule les 8 déterminants dans l'ordre", "Entre les deux examens : 10 min sur la fiche « Calculs à savoir : biomécanique », pas plus"] },
+  exSV: { title: "Examen : physiologie et biomécanique", type: "exam", chapters: SV_IDS,
+    notions: ["11h15-12h00", "Formules avec unités, schémas annotés", "Ensuite : déjeuner et pause avant la révision légère de l'après-midi"] },
+  lastSSHMaps: { title: "Révision légère : SSH + médicaments", type: "revision", chapters: SSH_IDS.concat(MAPS_IDS),
+    notions: ["1h30 maximum : fiches rapides SSH (auteurs, définitions, dates)", "Puis médicaments : réglementation (listes, stupéfiants), voies d'administration, circuit du médicament", "Ensuite : repos, c'est le dernier jour demain"] },
+  lastFri: { title: "Coup d'œil : SSH + médicaments", type: "revision", chapters: SSH_IDS.concat(MAPS_IDS),
+    notions: ["45 min maximum : relis les points clés pas encore cochés", "Aucune nouvelle notion", "Pars en avance (examen à 9h50)"] },
+  exFri: { title: "Examens : SSH (9h50-10h20) puis médicaments (11h00-11h45)", type: "exam", chapters: SSH_IDS.concat(MAPS_IDS),
+    notions: ["SSH : 9h50-10h20", "Entre les deux : souffle, un dernier regard sur les listes I/II et les voies d'administration", "Découverte des médicaments et produits de santé : 11h00-11h45", "Ensuite : c'est fini, bravo !"] }
+});
+
+/* Semaine 6 : lun. 7 → dim. 13 déc. (mar. et ven. matin disponibles, jeu. matin et ven. 12h-16h30 non) */
 SCHEDULE.push([
   [null, null, null, "p_hosp:1"],
-  ["p_regl:1", "revPhys"],
-  ["p_regl:2", "revBio", "p_nat1:1+p_nat2:1", "revPsy"],
-  ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revSoc"],
-  ["revSI", "bilan6"]
+  ["p_regl:1", "p_regl:2", "revPhys", "p_nat1:1+p_nat2:1"],
+  ["p_dm:1+p_perf:1", "revCardio", "p_ingr:1+p_form:1", "revBio"],
+  ["p_ops:1", "p_ops:2"],
+  ["p_parent:1", "p_enter:1", null, "revSI"],
+  ["annSV", "revSSH", "qcmMAPS", "revADCP"],
+  ["annSSH", "annMAPS", "annADCP", "siSA"]
 ]);
-/* Semaine 7 : lun. 14 → ven. 18 déc. */
+/* Semaine 7 : lun. 14 (dernière grosse journée) puis examens du mar. 15 au ven. 18 */
 SCHEDULE.push([
-  ["p_ops:1", "p_ops:2", "revADCP", "revSSH"],
-  ["p_parent:1", "p_enter:1"],
-  ["annSV", "annADCP", "qcmMAPS", "annSoc"],
-  ["annSSH", "annPsy", "annMAPS", "revFlash"],
-  ["bilanPharma", "bilanGen"]
+  ["revFlash", "bilanGen", "revPsy", "annPsy"],
+  ["lastPsy", "exPsy", "lastADCP", null],
+  ["flashADCP", null, "exADCP", "lastSIPhys"],
+  ["exSI", "exSV", "lastSSHMaps", null],
+  ["lastFri", "exFri", null, null],
+  [],
+  []
 ]);
+/* Semaines de 7 jours (samedi et dimanche vides sauf en semaine 6) */
+SCHEDULE.forEach(wk => { while (wk.length < 7) wk.push([]); });
+
+/* Horaires sur mesure (sinon : A 8h15-10h, B 10h15-12h, C 14h15-16h, D 16h15-18h) et jours sans piqûre de rappel */
+const TIMES = {
+  w5d0R2: ["16:45", "17:00"], w5d0D: ["17:00", "18:45"],
+  w5d4R2: ["16:15", "16:30"], w5d4D: ["16:30", "18:15"],
+  w6d1A: ["08:00", "09:00"], w6d1B: ["10:15", "11:45"], w6d1C: ["15:00", "16:30"],
+  w6d2A: ["09:30", "10:15"], w6d2C: ["13:30", "14:15"], w6d2D: ["16:30", "18:00"],
+  w6d3A: ["08:30", "10:30"], w6d3B: ["11:15", "12:00"], w6d3C: ["15:00", "16:30"],
+  w6d4A: ["08:00", "08:45"], w6d4B: ["09:50", "11:45"]
+};
+const NORAPPEL = ["w6d1", "w6d2", "w6d3", "w6d4"];
 
 /* ---------- 6. Nettoyage : chapitres retirés ---------- */
 SCHEDULE.forEach(wk => wk.forEach(d => d.forEach((code, i) => {
