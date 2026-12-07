@@ -20,7 +20,7 @@ export function isPlaying() { return !!current; }
 // session : { kind, exercises, requeue }, opts : { title, onComplete(result) → { title, sub, nodes, mood }, onExit }
 export function startSession(session, opts = {}) {
   unlockAudio();
-  if (current) current.destroy();
+  if (current) current.destroy(true);
   const P = {
     session, opts,
     queue: session.exercises.filter(Boolean).slice(),
@@ -55,15 +55,28 @@ export function startSession(session, opts = {}) {
   };
   document.addEventListener('keydown', onKey);
 
+  // Bouton « retour » du téléphone : demande avant de quitter au lieu de fermer la leçon en silence.
+  if (history.state?.hanasoPlayer) history.replaceState({ hanasoPlayer: true }, '');
+  else history.pushState({ hanasoPlayer: true }, '');
+  const onPop = () => { history.pushState({ hanasoPlayer: true }, ''); quit(); };
+  window.addEventListener('popstate', onPop);
+
+  let quitting = false;
   async function quit() {
-    if (P.i > 0 && P.i < P.queue.length) {
-      const ok = await confirmBox('Quitter maintenant ? Ta progression dans cette activité ne sera pas enregistrée.', 'Quitter');
-      if (!ok) return;
-    }
-    destroy();
-    opts.onExit?.();
+    if (quitting) return;
+    quitting = true;
+    try {
+      if (P.i > 0 && P.i < P.queue.length) {
+        const ok = await confirmBox('Quitter maintenant ? Ta progression dans cette activité ne sera pas enregistrée.', 'Quitter');
+        if (!ok) return;
+      }
+      destroy();
+      opts.onExit?.();
+    } finally { quitting = false; }
   }
-  function destroy() {
+  function destroy(replaced = false) {
+    window.removeEventListener('popstate', onPop);
+    if (!replaced && history.state?.hanasoPlayer) history.back();
     stopSpeaking();
     document.removeEventListener('keydown', onKey);
     root.classList.remove('open');

@@ -142,7 +142,7 @@ function parseToken(raw) {
   // particule seule (は, へ, を…) — mais pas un mot en kanji lu « は » comme 歯{は}
   if (SPECIAL_TOKENS[bare] !== undefined && !segs.some(sg => sg.rr)) {
     romaji = SPECIAL_TOKENS[bare];
-    const lead = kana.match(/^[「『（(]+/);
+    const lead = kana.match(/^[「『（(～〜]+/);
     const trail = kana.match(/[。、？！?!,.」』…）)]+$/);
     if (lead) romaji = lead[0].split('').map(c => PUNCT_ROMAJI[c] || '').join('') + romaji;
     if (trail) romaji += trail[0].split('').map(c => PUNCT_ROMAJI[c] || '').join('');
@@ -174,8 +174,8 @@ export function parse(src, { sentence = null } = {}) {
   let romaji = tokens.map(t => t.romaji).join(' ')
     .replace(/\s+([.,?!…:;”)])/g, '$1')
     .replace(/([“(])\s+/g, '$1');
-  const isSentence = sentence ?? /[。？！?!]$/.test(text);
-  if (isSentence) romaji = capitalize(romaji).replace(/([.!?]\s+)([a-zāīūēō])/g, (m, a, b) => a + b.toUpperCase());
+  const isSentence = sentence ?? (/[。？！?!]$/.test(text) || (/…$/.test(text) && tokens.length >= 3));
+  if (isSentence && !/^[～〜]/.test(text)) romaji = capitalize(romaji).replace(/([.!?]\s+)([a-zāīūēō])/g, (m, a, b) => a + b.toUpperCase());
   const res = { src, tokens, text, kana, romaji, isSentence };
   cache.set(key, res);
   return res;

@@ -374,7 +374,7 @@ export default {
             ['声{こえ}', 'Voix'],
             ['危{あぶ}ない', 'Dangereux / Attention !'],
             ['作品{さくひん}', 'Œuvre (d’art)'],
-            ['申{もう}し訳{わけ}ありません', 'Je suis vraiment désolé (très poli)'],
+            ['申{もう}し訳{わけ} ありません', 'Je suis vraiment désolé (très poli)'],
           ],
           tip: {
             t: '～ては いけません',
@@ -393,7 +393,7 @@ export default {
             c: 'Léo visite un vieux temple de Kyoto.',
             l: [
               ['leo', 'すみません、 ここ で 写真{しゃしん} を 撮{と}って も いい です か？', 'Excusez-moi, je peux prendre des photos ici ?'],
-              ['ten', '申{もう}し訳{わけ}ありません。 中{なか} で は 写真{しゃしん} を 撮{と}って は いけません。', 'Je suis désolé. À l’intérieur, les photos sont interdites.'],
+              ['ten', '申{もう}し訳{わけ} ありません。 中{なか} で は 写真{しゃしん} を 撮{と}って は いけません。', 'Je suis désolé. À l’intérieur, les photos sont interdites.'],
               ['leo', 'そう です か。 外{そと} は いい です か？', 'D’accord. Et dehors, c’est permis ?'],
               ['ten', 'はい、 外{そと} は 大丈夫{だいじょうぶ} です。 でも、 その 木{き} に 触{さわ}って は いけません よ。', 'Oui, dehors, pas de problème. Mais ne touchez pas cet arbre.'],
               ['leo', 'あ、 すみません！', 'Oh, pardon !'],
@@ -1467,7 +1467,7 @@ export default {
             c: 'Léo arrive en retard à une réunion.',
             l: [
               ['kacho', '^ベルナール-さん、 遅{おそ}かった です ね。', 'Monsieur Bernard, vous êtes en retard.'],
-              ['leo', '申{もう}し訳{わけ}ありません。 電車{でんしゃ} が 止{と}まって いた ので、 遅{おく}れました。', 'Je suis vraiment désolé. Mon train était arrêté, alors je suis en retard.'],
+              ['leo', '申{もう}し訳{わけ} ありません。 電車{でんしゃ} が 止{と}まって いた ので、 遅{おく}れました。', 'Je suis vraiment désolé. Mon train était arrêté, alors je suis en retard.'],
               ['kacho', 'そう です か。 事故{じこ} です か？', 'Je vois. Un accident ?'],
               ['leo', 'はい、 事故{じこ} が あった ので…', 'Oui, il y a eu un accident…'],
               ['kacho', '大変{たいへん} でした ね。 じゃあ、 会議{かいぎ} を 始{はじ}めましょう。', 'Pas de chance. Bon, commençons la réunion.'],
