@@ -504,6 +504,9 @@ ruby rt { font-size: .5em; color: var(--ink-3); font-weight: 500; }
 .links { display: flex; flex-direction: column; gap: 10px; margin-top: 8px; }
 .info-card { padding: 14px 16px; border-radius: 18px; background: var(--paper-2); color: var(--ink-2); font-size: 14px; }
 .info-card p { margin: 4px 0 0; }
+.voice-help { margin-top: 10px; }
+.voice-help summary { cursor: pointer; color: var(--ink); }
+.voice-help p { margin-top: 8px; line-height: 1.45; }
 
 .subhead { display: flex; align-items: center; gap: 8px; padding: calc(var(--safe-t) + 10px) 0 4px; position: sticky; top: 0; background: var(--paper); z-index: 5; }
 .subhead h1 { font-size: 22px; font-weight: 900; }

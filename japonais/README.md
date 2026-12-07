@@ -32,14 +32,14 @@ et marche hors connexion.
 - **iPhone** (Safari) : ouvre l’adresse → bouton Partager → *Sur l’écran d’accueil*.
 - **Android** (Chrome) : ouvre l’adresse → menu ⋮ → *Installer l’application*.
 
-### Avoir une belle voix japonaise
+### La voix japonaise
 
-L’appli utilise la voix de synthèse du téléphone. Pour la meilleure qualité :
+L’appli utilise la voix de synthèse du téléphone.
 
-- **iPhone** : Réglages → Accessibilité → Contenu énoncé → Voix → **Japonais** → télécharge une voix « améliorée » ou « premium » (par exemple Kyoko ou O-ren).
-- **Android** : Paramètres → *Synthèse vocale* (ou *Sortie de la synthèse vocale*) → moteur Google → Installer les données vocales → **Japonais**.
+- **iPhone** : la voix japonaise de base est intégrée, rien à installer. Apple ne laisse pas les sites et les applis web utiliser les voix téléchargées dans Réglages → Accessibilité → Contenu énoncé (« améliorée », « premium »), quel que soit le navigateur : Hanasō ne peut donc proposer que la voix de base. Si la voix japonaise a disparu ou sonne moins bien après un téléchargement, supprime la voix japonaise téléchargée dans ce même menu.
+- **Android** : Chrome ne propose qu’une voix par langue, celle choisie dans les réglages du téléphone. Pour la changer : Paramètres → cherche « Synthèse vocale » → moteur de Google → ⚙️ → Installer les données vocales → **Japonais** → choisis la voix (I, II, III ou IV). Hanasō l’utilise aussitôt.
 
-Ensuite, dans Hanasō → Réglages → *Voix*, choisis ta voix préférée et teste-la.
+Avec une seule voix, Hanasō change un peu la hauteur de la voix pour distinguer les hommes et les femmes dans les dialogues. Dans Hanasō → Réglages → *Voix japonaise*, tu peux tester la voix et régler la vitesse.
 
 ### Le micro (exercices oraux)
 
