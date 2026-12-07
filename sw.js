@@ -18,6 +18,8 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET' || url.origin !== location.origin) return;
   // /volley/ est une autre appli (Manchette) : elle gère son propre chargement.
   if (url.pathname.includes('/volley/')) return;
+  // /japonais/ est une autre appli (Hanasō) avec son propre service worker.
+  if (url.pathname.includes('/japonais/')) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return res; })

@@ -52,3 +52,14 @@ Version web gratuite, installable sur iPhone depuis Safari (Partager → Sur
 l'écran d'accueil) : `https://dorianduvivier-dot.github.io/workout/volley/`
 (le dossier [`volley/`](volley/) est la version compilée, mise à jour
 automatiquement).
+
+## Hanasō — apprendre à parler japonais
+
+Le dossier [`japonais/`](japonais/) contient **Hanasō 話そう**, une appli gratuite
+pour apprendre le japonais à l'oral en partant de zéro : 144 leçons audio de A1 à B2,
+dialogues et jeux de rôle, phrases à reconstruire et à compléter, révisions espacées,
+atelier de prononciation avec score, objectifs de niveau et de prononciation.
+
+Adresse (après fusion dans `main`) : `https://dorianduvivier-dot.github.io/workout/japonais/`
+— à ajouter sur l'écran d'accueil comme les autres applis. Mode d'emploi (voix japonaise,
+micro…) : [`japonais/README.md`](japonais/README.md).
