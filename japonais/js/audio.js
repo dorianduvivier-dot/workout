@@ -18,19 +18,35 @@ function quality(v) {
   return q;
 }
 
+let voicesSig = '';
 function loadVoices() {
   if (!synth) return;
-  const all = synth.getVoices();
-  voices = all.filter(v => /^ja([-_]|$)/i.test(v.lang)).sort((a, b) => quality(b) - quality(a));
+  const all = synth.getVoices() || [];
+  // Samsung / Chrome Android écrivent parfois « ja_JP » ; iOS liste certaines voix deux fois.
+  const seen = new Set();
+  const list = all.filter(v => /^ja([-_]|$)/i.test(v.lang || '')).filter(v => {
+    const key = v.name + '|' + v.lang.replace('_', '-').toLowerCase();
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  }).sort((a, b) => quality(b) - quality(a));
+  const sig = list.map(v => v.voiceURI + '|' + v.name).join(',');
+  if (sig === voicesSig) return;
+  voicesSig = sig;
+  voices = list;
   listeners.forEach(f => f(voices));
 }
 
+// Relit la liste des voix (par ex. au retour des réglages du téléphone).
+export function refreshVoices() { loadVoices(); }
+
 if (synth) {
   loadVoices();
-  if ('onvoiceschanged' in synth) synth.addEventListener?.('voiceschanged', loadVoices);
-  // Certains navigateurs (iOS) chargent les voix tardivement sans événement.
+  try { synth.addEventListener('voiceschanged', loadVoices); } catch (e) { synth.onvoiceschanged = loadVoices; }
+  // Certains navigateurs (iOS) complètent la liste tardivement, sans événement : on relit pendant ~15 s.
   let tries = 0;
-  const poll = setInterval(() => { loadVoices(); if (voices.length || ++tries > 20) clearInterval(poll); }, 300);
+  const poll = setInterval(() => { loadVoices(); if (++tries > 30) clearInterval(poll); }, 500);
+  document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible') loadVoices(); });
 }
 
 export const ttsSupported = !!synth && typeof SpeechSynthesisUtterance !== 'undefined';
@@ -74,7 +90,12 @@ export function speak(text, { slow = false, gender = null, rate = null, pitch = 
     u.rate = rate ?? (slow ? prefs.slowRate : prefs.rate);
     // Une seule voix disponible : on varie un peu la hauteur pour distinguer les personnages.
     if (pitch != null) u.pitch = pitch;
-    else if (gender && v && voiceGender(v) !== gender && voiceGender(v) !== '?') u.pitch = gender === 'm' ? 0.8 : 1.2;
+    else if (gender && v && voiceGender(v) !== gender) {
+      const g = voiceGender(v);
+      if (g !== '?') u.pitch = gender === 'm' ? 0.8 : 1.2;
+      // genre inconnu (voix « Japonais » d'Android) : léger écart pour distinguer les personnages
+      else if (voices.length === 1) u.pitch = gender === 'm' ? 0.85 : 1.1;
+    }
     let done = false;
     const finish = ok => { if (done) return; done = true; clearTimeout(timer); if (current === u) current = null; resolve(ok); };
     u.onend = () => finish(true);
@@ -157,14 +178,37 @@ export function playUrl(url) {
   });
 }
 
-export function audioHelp() {
+// Plateforme, pour donner les bons conseils sur les voix.
+export function platform() {
   const ua = navigator.userAgent;
-  if (/iPhone|iPad|iPod/.test(ua)) {
-    return 'Sur iPhone : Réglages → Accessibilité → Contenu énoncé → Voix → Japonais, puis télécharge « Kyoko » ou « Otoya » (version améliorée de préférence). Relance ensuite l’appli.';
-  }
-  if (/Android/.test(ua)) {
-    return 'Sur Android : Paramètres → Accessibilité (ou Système → Langues) → Synthèse vocale → Moteur Google → Installer les données vocales → Japonais. Relance ensuite l’appli.';
-  }
-  if (/Mac/.test(ua)) return 'Sur Mac : Réglages Système → Accessibilité → Contenu énoncé → Voix du système → Gérer les voix → Japonais. Ou utilise Chrome, qui a une voix japonaise intégrée.';
+  if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+  if (/Android/.test(ua)) return 'android';
+  if (/Mac/.test(ua)) return 'mac';
+  return 'other';
+}
+
+// Aucune voix japonaise trouvée.
+export function audioHelp() {
+  const p = platform();
+  if (p === 'ios') return 'Sur iPhone, la voix japonaise de base est intégrée au système. Si elle n’apparaît pas : redémarre l’appli (ferme-la complètement). Si tu as téléchargé une voix japonaise « améliorée » ou « premium », supprime-la dans Réglages → Accessibilité → Contenu énoncé → Voix → Japonais : sur iPhone, la version téléchargée peut faire disparaître la voix de base pour les sites web.';
+  if (p === 'android') return 'Sur Android : Paramètres → cherche « Synthèse vocale » → moteur préféré : celui de Google → ⚙️ → Installer les données vocales → Japonais. Reviens ensuite dans Hanasō.';
+  if (p === 'mac') return 'Sur Mac : Réglages Système → Accessibilité → Contenu énoncé → Voix du système → Gérer les voix → Japonais. Ou utilise Chrome, qui a une voix japonaise intégrée.';
   return 'Utilise Chrome ou Edge (voix japonaises intégrées), ou installe une voix japonaise dans les réglages de synthèse vocale de ton système.';
+}
+
+// Pourquoi une seule voix, et comment en changer.
+export function voiceChoiceHelp() {
+  const p = platform();
+  if (p === 'ios') return {
+    why: 'Sur iPhone, Apple ne laisse pas les sites et les applis web utiliser les voix que tu télécharges (« améliorée », « premium ») : seules les voix de base sont proposées, quel que soit le navigateur. Ce n’est malheureusement pas réglable dans Hanasō.',
+    how: 'Si la voix sonne mal ou a disparu depuis un téléchargement, supprime la voix japonaise téléchargée (Réglages → Accessibilité → Contenu énoncé → Voix → Japonais) : la voix de base devrait revenir.',
+  };
+  if (p === 'android') return {
+    why: 'Sur Android, Chrome ne propose qu’une voix par langue : celle choisie dans les réglages du téléphone. C’est donc là que tu la changes, et Hanasō l’utilise aussitôt.',
+    how: 'Paramètres → cherche « Synthèse vocale » → choisis le moteur de Google → ⚙️ → Installer les données vocales → Japonais → touche la voix que tu préfères (I, II, III ou IV : écoute-les avec ▶︎). Reviens ensuite dans Hanasō et appuie sur « Tester ».',
+  };
+  return {
+    why: 'Ton navigateur ne propose qu’une voix japonaise.',
+    how: 'Chrome et Edge proposent souvent plusieurs voix japonaises de bonne qualité.',
+  };
 }

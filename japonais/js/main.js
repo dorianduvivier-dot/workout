@@ -14,7 +14,7 @@ import { startSession } from './player.js';
 import { jpNode, inlineJp } from './display.js';
 import { parse } from './jp.js';
 import {
-  speak, jaVoices, onVoices, setAudioPrefs, ttsSupported, recognitionSupported, recordSupported, audioHelp, unlockAudio, voiceGender,
+  speak, jaVoices, onVoices, setAudioPrefs, ttsSupported, recognitionSupported, recordSupported, audioHelp, unlockAudio, voiceGender, refreshVoices, voiceChoiceHelp,
 } from './audio.js';
 
 const app = $('#app');
@@ -741,6 +741,7 @@ function viewSettings() {
 
   // Voix
   page.append(h('h3', { class: 'section-title' }, 'Voix japonaise'));
+  refreshVoices();
   const vs = jaVoices();
   if (!ttsSupported || !vs.length) {
     page.append(h('div', { class: 'warn-card' }, h('b', null, '⚠️ Aucune voix japonaise trouvée'), h('p', null, audioHelp())));
@@ -748,7 +749,14 @@ function viewSettings() {
     const sel = h('select', { class: 'select', onchange: e => { set('voice', e.target.value); speak('こんにちは。よろしくお願いします。'); } },
       vs.map(v => h('option', { value: v.voiceURI, selected: (s.voice || vs[0].voiceURI) === v.voiceURI }, `${v.name}${voiceGender(v) === 'f' ? ' ♀' : voiceGender(v) === 'm' ? ' ♂' : ''}`)));
     page.append(h('div', { class: 'field' }, sel, h('button', { class: 'btn soft', onclick: () => speak('こんにちは。日本語を話しましょう！') }, icon('speaker'), ' Tester')));
-    if (vs.length === 1) page.append(h('p', { class: 'hint' }, 'Astuce : avec une 2ᵉ voix japonaise (homme/femme), les dialogues sont plus vivants. ' + audioHelp()));
+    if (vs.length === 1) {
+      const help = voiceChoiceHelp();
+      page.append(h('details', { class: 'info-card voice-help', open: true },
+        h('summary', null, h('b', null, 'Pourquoi une seule voix ?')),
+        h('p', null, help.why),
+        h('p', null, help.how),
+        h('p', null, 'Pour que les dialogues restent vivants, Hanasō change un peu la hauteur de la voix pour distinguer les hommes et les femmes.')));
+    }
   }
   const rate = h('input', { type: 'range', min: '0.6', max: '1.2', step: '0.05', value: s.rate, oninput: e => { rateLbl.textContent = Math.round(e.target.value * 100) + ' %'; }, onchange: e => { s.rate = +e.target.value; saveNow(); applySettings(); speak('ゆっくり話してください。'); } });
   const rateLbl = h('span', { class: 'range-val' }, Math.round(s.rate * 100) + ' %');
