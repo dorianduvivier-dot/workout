@@ -245,6 +245,29 @@ main { padding-block: 20px 60px; }
 .pips i.on { background: var(--good); }
 .mini { font-size: 12.5px; color: var(--muted); }
 .links { display: flex; flex-wrap: wrap; gap: 4px 10px; font-size: 13px; }
+.exb { border: 1px solid color-mix(in srgb, var(--c) 35%, var(--line)); border-left: 5px solid var(--c); background: color-mix(in srgb, var(--c) 5%, var(--surface)); border-radius: var(--r); padding: 12px 14px; margin-bottom: 12px; display: flex; flex-direction: column; gap: 10px; }
+.exb-head { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: baseline; }
+.exb-head b { font-size: 16px; }
+.exb-head .grow { flex: 1; }
+.exb-date { font-size: 13px; font-weight: 700; color: var(--warn); }
+.exb-count { font-size: 13px; font-weight: 700; color: var(--muted); }
+.exb-none { margin: 0; font-size: 14px; color: var(--muted); }
+.exb-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 10px; }
+.exs { background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--k); border-radius: 10px; padding: 10px 12px; display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.exs h4 { margin: 0; font-size: 15px; line-height: 1.25; }
+.exs p { margin: 0; font-size: 13px; color: var(--muted); }
+.exl { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; }
+.exl li { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; padding: 6px 0; border-top: 1px solid var(--line); }
+.exl li:first-child { border-top: 0; }
+.exl .exn { flex: 1 1 160px; font-size: 14px; min-width: 0; }
+.exl li.on .exn { color: var(--muted); text-decoration: line-through; }
+.exl .exa { display: flex; gap: 6px; }
+.exl .exa a { font-size: 13px; font-weight: 600; border: 1px solid var(--line); border-radius: 6px; padding: 3px 8px; text-decoration: none; }
+.exd { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--line); background: var(--surface); border-radius: 99px; padding: 3px 10px 3px 4px; font-size: 12.5px; font-weight: 600; cursor: pointer; color: var(--muted); }
+.exd .ck { width: 16px; height: 16px; border-radius: 50%; border: 1.5px solid var(--line); display: inline-grid; place-items: center; font-size: 11px; line-height: 1; }
+.exd[aria-pressed="true"] { color: var(--good); border-color: color-mix(in srgb, var(--good) 45%, var(--line)); }
+.exd[aria-pressed="true"] .ck { background: var(--good); border-color: var(--good); color: #fff; }
+@media (max-width: 560px) { .exl .exn { flex-basis: 100%; } .exl .exd { margin-left: auto; } }
 
 /* Rappels */
 .deck-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 8px; }
@@ -2340,6 +2363,35 @@ SCHEDULE.forEach(wk => wk.forEach(d => d.forEach((code, i) => {
 Object.values(REVIEWS).forEach(r => { if (Array.isArray(r.chapters)) r.chapters = r.chapters.filter(id => CHAPTERS.some(c => c.id === id)); });
 SUBJECTS.apsa.ue = "APSA (épreuves passées)";
 
+/* ---------- 6. Examens blancs et annales (onglet Chapitres) ---------- */
+const EXAM_DATES = {
+  psy: "mar. 15 déc. · 10h15-11h45", adcp: "mer. 16 déc. · 13h30-14h15", si: "jeu. 17 déc. · 8h30-10h30",
+  phys: "jeu. 17 déc. · 11h15-12h00", bio: "jeu. 17 déc. · 11h15-12h00", ssh: "ven. 18 déc. · 9h50-10h20", maps: "ven. 18 déc. · 11h00-11h45"
+};
+/* Libellés « nom : sujet / corrigé » pour regrouper sujet et corrigé sur une même ligne */
+const EXB_RELABEL = {
+  "Session 1 : corrigé": "Session 1 2024-2025 : corrigé", "Session 2 : corrigé": "Session 2 2024-2025 : corrigé",
+  "Sujet 2025-2026": "Examen 2025-2026 : sujet", "Sujet 2024-2025": "Examen 2024-2025 : sujet", "Corrigé 2024-2025": "Examen 2024-2025 : corrigé",
+  "Session 1": "Session 1 2023-2024", "Session 2": "Session 2 2023-2024",
+  "Concours blanc ECB1 : sujet": "Supmed 2022-2023, concours blanc ECB1 : sujet", "Concours blanc ECB1 : corrigé": "Supmed 2022-2023, concours blanc ECB1 : corrigé"
+};
+ANNALES.forEach(a => (a.files || []).forEach(f => { if (EXB_RELABEL[f[0]]) f[0] = EXB_RELABEL[f[0]]; }));
+ANNALES.push(
+  { subj: ["maps"], title: "Examens blancs Médicaments (Supmed, Galien, Cappec)",
+    tip: "Concours blancs de PASS des années précédentes (dossier Mineure santé › Cours prépas › MAPS). Fais les questions sur tes 11 cours et saute le reste.",
+    files: [
+      ["Supmed 2020-2021, concours blanc n°1 : sujet", D("1Hc6X-HbVseSSsxrlvs1US741Mi2Dbxtw")], ["Supmed 2020-2021, concours blanc n°1 : corrigé", D("1G4YOir6fm1z9pBNYfxWR9xSORY3VR01G")],
+      ["Supmed 2021-2022, concours blanc n°1 : corrigé", D("1OvgokxVgJnCfGD7S6T8_u2Y68ph5hGKe")],
+      ["Galien 2020-2021, concours blanc : sujet", D("1AcoPpIxXVL7NxyFsSCJm-0AMny7pxS_V")], ["Galien 2020-2021, concours blanc : corrigé", D("1oxvOQqs5cw942BozFZr-0v1gKo3jmOMt")],
+      ["Galien 2021-2022, examen blanc : sujet", D("1OAwK0kOSnV-WD6nNkAXv4edFH0r_acjp")], ["Galien 2021-2022, examen blanc : corrigé", D("1H9krcfRhdl_WLw3IlWW5jBCVCarNq19a")],
+      ["Galien 2022-2023, examen du 29/04/23 : sujet", D("1K09MicreBA-cvTRt7h8z_ppMshJXOsCp")], ["Galien 2022-2023, examen du 29/04/23 : corrigé", D("1CmhBQ5lFlP7Z71TSkY-BGWCEjS-4rUKB")],
+      ["Cappec 2022-2023, concours blanc : sujet", D("1813ikZcVfCjBFT3YwFn8YyEqinps2HTT")], ["Cappec 2022-2023, concours blanc : corrigé", D("1b8pbP0jRz4nxAn7x2OBFjPz-8zVvRQCb")]
+    ] },
+  { subj: ["ssh"], title: "Concours blanc SSH (prépa)",
+    tip: "Seul le corrigé est dans ton Drive (Mineure santé › Cours prépas › SSH) : cache les réponses et fais-le comme un sujet.",
+    files: [["Concours blanc n°2, courrier + QCM : corrigé", D("1NisRC-hyVvbM1BB0DNjSoX2sYd6BjQ68")]] }
+);
+
 </script>
 <script>
 (function () {
@@ -2695,12 +2747,12 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     const el = document.getElementById("v-chapitres");
     const groups = {};
     CHAPTERS.forEach(c => { const ue = SUBJECTS[c.subj].ue; (groups[ue] = groups[ue] || []).push(c); });
-    let html = '<div class="view-head"><div><h2>Tout le contenu du dossier Drive 2025-2026</h2><p>' + CHAPTERS.length + " chapitres répartis sur " + NW + " semaines (l'anglais, l'anatomie, l'embryologie et les APSA, déjà passées, sont exclus ; la mineure santé, les cours de médicaments et les sciences de l'intervention sont inclus). Les cours marqués « Ouvrir le cours » s'affichent en plein écran. Chaque carte indique quand le chapitre est prévu, les fichiers à ouvrir et ton niveau sur les cartes de rappel.</p></div></div>";
+    let html = '<div class="view-head"><div><h2>Tout le contenu du dossier Drive 2025-2026</h2><p>' + CHAPTERS.length + " chapitres répartis sur " + NW + " semaines (l'anglais, l'anatomie, l'embryologie et les APSA, déjà passées, sont exclus ; la mineure santé, les cours de médicaments et les sciences de l'intervention sont inclus). Les cours marqués « Ouvrir le cours » s'affichent en plein écran. Chaque carte indique quand le chapitre est prévu, les fichiers à ouvrir et ton niveau sur les cartes de rappel. En haut de chaque matière : la date de l'examen et ses examens blancs et annales (sujet et corrigé), à cocher une fois faits.</p></div></div>";
     Object.keys(groups).forEach(ue => {
       const list = groups[ue];
       const parts = list.reduce((n, c) => n + c.parts, 0);
       const done = list.reduce((n, c) => n + (sessionsOf[c.id] || []).filter(s => state.done[s.key]).length, 0);
-      html += '<div class="ue"><h3>' + esc(ue) + "<small>" + done + "/" + parts + ' séances faites</small></h3><div class="chgrid">';
+      html += '<div class="ue"><h3>' + esc(ue) + "<small>" + done + "/" + parts + ' séances faites</small></h3>' + exbBlock(list) + '<div class="chgrid">';
       list.forEach(c => {
         const ses = sessionsOf[c.id] || [];
         const when = ses.map(s => DAY_NAMES[DAYS[s.g].d].slice(0, 3) + ". " + fmt(dateOf(s.g))).join(", ");
@@ -2712,6 +2764,44 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
       html += "</div></div>";
     });
     el.innerHTML = html;
+  }
+  /* Examens blancs et annales d'une matière : une ligne par épreuve (sujet + corrigé), cochable */
+  function exbRows(files) {
+    const rows = [], by = {};
+    files.forEach(f => {
+      const dir = f[1].indexOf("/folders/") > -1;
+      const m = f[0].match(/^(.*?) : (sujet|corrigé|correction)$/i);
+      const name = m ? m[1] : f[0];
+      const kind = dir ? "Dossier" : m ? (m[2].toLowerCase() === "sujet" ? "Sujet" : "Corrigé") : "Ouvrir";
+      const k = dir ? "dir:" + f[1] : name;
+      if (!by[k]) { by[k] = { name, dir, links: [] }; rows.push(by[k]); }
+      by[k].links.push([kind, f[1]]);
+    });
+    return rows;
+  }
+  function exbBlock(list) {
+    const subjs = new Set(list.map(c => c.subj));
+    const sets = (typeof ANNALES !== "undefined" ? ANNALES : []).filter(a => a.subj.some(s => subjs.has(s)) && (a.files || []).length);
+    const dates = typeof EXAM_DATES !== "undefined" ? [...new Set([...subjs].map(s => EXAM_DATES[s]).filter(Boolean))] : [];
+    if (!sets.length && !dates.length) return "";
+    const exb = state.exb || {};
+    let total = 0, fait = 0, body = "";
+    sets.forEach((a, j) => {
+      const rows = exbRows(a.files), tests = rows.filter(r => !r.dir), dirs = rows.filter(r => r.dir);
+      body += '<div class="exs" style="--k:' + kv(j + 2) + '"><h4>' + esc(a.title) + "</h4>" + (a.tip ? "<p>" + esc(a.tip) + "</p>" : "") +
+        (tests.length ? '<ul class="exl">' + tests.map(r => {
+          const key = r.links[0][1], on = !!exb[key]; total++; if (on) fait++;
+          return '<li class="' + (on ? "on" : "") + '"><span class="exn">' + esc(r.name) + '</span><span class="exa">' +
+            r.links.map(l => '<a href="' + l[1] + '" target="_blank" rel="noopener">' + l[0] + "</a>").join("") + "</span>" +
+            '<button class="exd" data-exb="' + esc(key) + '" aria-pressed="' + on + '" aria-label="' + esc(r.name) + ' fait"><span class="ck">' + (on ? "✓" : "") + "</span>Fait</button></li>";
+        }).join("") + "</ul>" : "") +
+        (dirs.length ? '<div class="links">' + dirs.map(r => '<a href="' + r.links[0][1] + '" target="_blank" rel="noopener">Dossier : ' + esc(r.name) + "</a>").join("") + "</div>" : "") + "</div>";
+    });
+    if (!sets.length) body = '<p class="exb-none">Aucun examen blanc ni annale dans ton Drive pour cette matière. Entraîne-toi avec les boutons « S\'entraîner » et la fiche rapide de chaque chapitre.</p>';
+    return '<section class="exb s-' + SUBJECTS[list[0].subj].color + '"><div class="exb-head"><b>Examens blancs et annales</b>' +
+      (dates.length ? '<span class="exb-date">Examen : ' + esc(dates.join(" / ")) + "</span>" : "") + '<span class="grow"></span>' +
+      (total ? '<span class="exb-count">' + fait + "/" + total + (total > 1 ? " faits" : " fait") + "</span>" : "") + "</div>" +
+      (sets.length ? '<div class="exb-grid">' + body + "</div>" : body) + "</section>";
   }
 
   let rappelFilter = "all";
@@ -3096,6 +3186,7 @@ SUBJECTS.apsa.ue = "APSA (épreuves passées)";
     if (t.dataset.quizCh) { const c = CH[t.dataset.quizCh]; const n = Math.min(10, c.cards.length); startQuiz(pickCards([c.id], n), "Interro · " + c.title, { minutes: 15 }); return; }
     if (t.dataset.quizIds) { const ids = [...new Set(t.dataset.quizIds.split(","))]; const n = ids.length >= 5 ? 20 : 10; startQuiz(pickCards(ids, n), "Interro sur " + n, { minutes: n === 20 ? 25 : 15 }); return; }
     if (t.dataset.quizSmart) { const d = shuffle(dueCards()).sort((a, b) => (state.boxes[cardId(a[0], a[1])] === 0 ? 0 : 1) - (state.boxes[cardId(b[0], b[1])] === 0 ? 0 : 1)); startQuiz(shuffle(d.slice(0, 10)), "Questions à revoir", { minutes: 15 }); return; }
+    if (t.dataset.exb) { state.exb = state.exb || {}; if (state.exb[t.dataset.exb]) delete state.exb[t.dataset.exb]; else state.exb[t.dataset.exb] = 1; save(); renderChapters(); return; }
     if (t.dataset.openCh) { openChapter(t.dataset.openCh); return; }
     if (t.dataset.quick) { openQuick([t.dataset.quick], null, null); return; }
     if (t.dataset.week !== undefined) { curWeek = Number(t.dataset.week); renderWeek(); return; }

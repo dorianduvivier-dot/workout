@@ -225,3 +225,32 @@ SCHEDULE.forEach(wk => wk.forEach(d => d.forEach((code, i) => {
 })));
 Object.values(REVIEWS).forEach(r => { if (Array.isArray(r.chapters)) r.chapters = r.chapters.filter(id => CHAPTERS.some(c => c.id === id)); });
 SUBJECTS.apsa.ue = "APSA (épreuves passées)";
+
+/* ---------- 6. Examens blancs et annales (onglet Chapitres) ---------- */
+const EXAM_DATES = {
+  psy: "mar. 15 déc. · 10h15-11h45", adcp: "mer. 16 déc. · 13h30-14h15", si: "jeu. 17 déc. · 8h30-10h30",
+  phys: "jeu. 17 déc. · 11h15-12h00", bio: "jeu. 17 déc. · 11h15-12h00", ssh: "ven. 18 déc. · 9h50-10h20", maps: "ven. 18 déc. · 11h00-11h45"
+};
+/* Libellés « nom : sujet / corrigé » pour regrouper sujet et corrigé sur une même ligne */
+const EXB_RELABEL = {
+  "Session 1 : corrigé": "Session 1 2024-2025 : corrigé", "Session 2 : corrigé": "Session 2 2024-2025 : corrigé",
+  "Sujet 2025-2026": "Examen 2025-2026 : sujet", "Sujet 2024-2025": "Examen 2024-2025 : sujet", "Corrigé 2024-2025": "Examen 2024-2025 : corrigé",
+  "Session 1": "Session 1 2023-2024", "Session 2": "Session 2 2023-2024",
+  "Concours blanc ECB1 : sujet": "Supmed 2022-2023, concours blanc ECB1 : sujet", "Concours blanc ECB1 : corrigé": "Supmed 2022-2023, concours blanc ECB1 : corrigé"
+};
+ANNALES.forEach(a => (a.files || []).forEach(f => { if (EXB_RELABEL[f[0]]) f[0] = EXB_RELABEL[f[0]]; }));
+ANNALES.push(
+  { subj: ["maps"], title: "Examens blancs Médicaments (Supmed, Galien, Cappec)",
+    tip: "Concours blancs de PASS des années précédentes (dossier Mineure santé › Cours prépas › MAPS). Fais les questions sur tes 11 cours et saute le reste.",
+    files: [
+      ["Supmed 2020-2021, concours blanc n°1 : sujet", D("1Hc6X-HbVseSSsxrlvs1US741Mi2Dbxtw")], ["Supmed 2020-2021, concours blanc n°1 : corrigé", D("1G4YOir6fm1z9pBNYfxWR9xSORY3VR01G")],
+      ["Supmed 2021-2022, concours blanc n°1 : corrigé", D("1OvgokxVgJnCfGD7S6T8_u2Y68ph5hGKe")],
+      ["Galien 2020-2021, concours blanc : sujet", D("1AcoPpIxXVL7NxyFsSCJm-0AMny7pxS_V")], ["Galien 2020-2021, concours blanc : corrigé", D("1oxvOQqs5cw942BozFZr-0v1gKo3jmOMt")],
+      ["Galien 2021-2022, examen blanc : sujet", D("1OAwK0kOSnV-WD6nNkAXv4edFH0r_acjp")], ["Galien 2021-2022, examen blanc : corrigé", D("1H9krcfRhdl_WLw3IlWW5jBCVCarNq19a")],
+      ["Galien 2022-2023, examen du 29/04/23 : sujet", D("1K09MicreBA-cvTRt7h8z_ppMshJXOsCp")], ["Galien 2022-2023, examen du 29/04/23 : corrigé", D("1CmhBQ5lFlP7Z71TSkY-BGWCEjS-4rUKB")],
+      ["Cappec 2022-2023, concours blanc : sujet", D("1813ikZcVfCjBFT3YwFn8YyEqinps2HTT")], ["Cappec 2022-2023, concours blanc : corrigé", D("1b8pbP0jRz4nxAn7x2OBFjPz-8zVvRQCb")]
+    ] },
+  { subj: ["ssh"], title: "Concours blanc SSH (prépa)",
+    tip: "Seul le corrigé est dans ton Drive (Mineure santé › Cours prépas › SSH) : cache les réponses et fais-le comme un sujet.",
+    files: [["Concours blanc n°2, courrier + QCM : corrigé", D("1NisRC-hyVvbM1BB0DNjSoX2sYd6BjQ68")]] }
+);
