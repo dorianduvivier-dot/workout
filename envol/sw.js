@@ -1,8 +1,8 @@
 // Envol : fonctionne hors connexion. Réseau d'abord (pour recevoir les mises à jour), cache en secours.
-const VERSION = 'envol-v1';
+const VERSION = 'envol-v2';
 const SHELL = [
   './', 'index.html', 'css/app.css', 'fonts/archivo.woff2', 'manifest.webmanifest', 'icon.svg', 'icon-192.png', 'icon-512.png', 'apple-touch-icon.png',
-  ...['main', 'ui', 'data', 'dates', 'engine', 'store', 'art', 'chart', 'today', 'live', 'planning', 'charges', 'goals', 'settings'].map(f => `js/${f}.js`),
+  ...['main', 'ui', 'data', 'dates', 'engine', 'store', 'art', 'chart', 'corps', 'gestes', 'exos', 'today', 'live', 'planning', 'charges', 'goals', 'settings'].map(f => `js/${f}.js`),
 ];
 
 self.addEventListener('install', e => e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));

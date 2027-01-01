@@ -1,5 +1,6 @@
 import './today.js';
 import './planning.js';
+import './exos.js';
 import './charges.js';
 import './goals.js';
 import './settings.js';

@@ -5,6 +5,8 @@ import { EX, SEANCES, MUSCU } from '../js/data.js';
 import { add } from '../js/dates.js';
 import { fresh } from '../js/store.js';
 import * as M from '../js/engine.js';
+import { squelette, entre, image, LONG } from '../js/corps.js';
+import { GESTES, instant, arret } from '../js/gestes.js';
 
 const LUNDI = '2027-01-04';
 const etat = (level = 'inter') => { const s = fresh(LUNDI); s.profile = { level, bw: 75 }; return s; };
@@ -150,4 +152,50 @@ test('tractions : le poids du corps compte', () => {
   const s = etat(); M.addManual(s, 'trac', 0, 8, LUNDI);
   assert.ok(Math.abs(M.refOf(s, 'trac').e1 - 95) < 0.01);
   assert.equal(M.chargeFor(s, EX.trac, 95, 8), 0);
+});
+
+/* ---------- Le mannequin ---------- */
+const dist = (a, b) => Math.hypot(a[0] - b[0], a[1] - b[1], a[2] - b[2]);
+
+test('mouvements : chaque exercice a ses positions et ses conseils', () => {
+  assert.deepEqual(Object.keys(GESTES).sort(), Object.keys(EX).sort());
+  for (const [id, g] of Object.entries(GESTES)) {
+    for (const k of ['i', 'a', 'b', 's']) assert.ok(g[k]?.length > 15, `${id} : texte ${k}`);
+    assert.equal(g.t.length, g.p.length, id); assert.ok(g.p[g.ab[0]] && g.p[g.ab[1]], id);
+  }
+});
+
+test('mannequin : membres de longueur fixe et points atteints, du début à la fin', () => {
+  for (const [id, g] of Object.entries(GESTES)) for (let i = 0; i < g.p.length; i++) for (const u of [0, 0.25, 0.5, 0.75]) {
+    const vers = (i + 1) % g.p.length; if (g.saut && vers === 0 && u) continue;
+    const J = squelette(entre(g.p[i], g.p[vers], u));
+    for (const c of ['d', 'g']) {
+      const m = J[c], ok = (a, b, l, n) => assert.ok(Math.abs(dist(a, b) - l) < 0.001, `${id} ${i}+${u} ${n} : ${dist(a, b).toFixed(3)}`);
+      ok(m.S, m.E, LONG.bras, 'bras'); ok(m.E, m.M, LONG.avant, 'avant-bras'); ok(m.h, m.K, LONG.cuisse, 'cuisse'); ok(m.K, m.c, LONG.tibia, 'tibia');
+      assert.ok(m.orteil[1] > -0.03 && m.talon[1] > -0.03 && m.K[1] > 0, `${id} ${i}+${u} : pied ou genou sous le sol`);
+    }
+    if (!u) assert.ok(J.manque < 0.015, `${id} position ${i} : cible trop loin de ${(J.manque * 100).toFixed(1)} cm`);
+  }
+});
+
+test('mannequin : aucun membre ne saute d’une position à l’autre', () => {
+  for (const [id, g] of Object.entries(GESTES)) for (let i = 0; i < g.p.length; i++) {
+    const v = (i + 1) % g.p.length, paires = [[squelette(g.p[i]), squelette(entre(g.p[i], g.p[v], 0))], [squelette(g.p[v]), squelette(entre(g.p[i], g.p[v], 1))]];
+    for (const [A, B] of paires) for (const c of ['d', 'g']) for (const k of ['E', 'M', 'K', 'c', 'orteil']) assert.ok(dist(A[c][k], B[c][k]) < 0.005, `${id} ${i} ${c}.${k} : ${dist(A[c][k], B[c][k]).toFixed(3)}`);
+  }
+});
+
+test('mannequin : les deux positions sont vraiment différentes, et le dessin est valide', () => {
+  for (const [id, g] of Object.entries(GESTES)) {
+    const [A, B] = g.ab.map(k => squelette(g.p[k])), bouge = Math.max(...['d', 'g'].flatMap(c => ['M', 'K', 'c', 'S', 'orteil'].map(k => dist(A[c][k], B[c][k]))));
+    assert.ok(bouge > 0.08, `${id} : ${bouge}`);
+    for (const yaw of [g.v, g.v + 90, g.v + 180, g.v + 270]) { const r = image(g, g.p[g.ab[0]], yaw, { mus: EX[id].mus, sec: EX[id].sec }); assert.ok(!/NaN|undefined|Infinity/.test(r.svg), id); assert.ok(r.svg.length < 30000, `${id} : ${r.svg.length}`); }
+  }
+});
+
+test('mannequin : les arrêts tombent sur la bonne position', () => {
+  for (const [id, g] of Object.entries(GESTES)) for (const q of [0, 1]) {
+    const { de, vers, u } = instant(g, arret(g, q) + 1e-6), pres = u < 0.01 ? de : u > 0.99 ? vers : -1;
+    assert.equal(pres, g.ab[q], `${id} ${q}`);
+  }
 });

@@ -10,6 +10,8 @@ export const route = (name, view) => { routes[name] = view; };
 export const act = (map) => Object.assign(acts, map);
 export const go = h => { if (location.hash === h) render(); else location.hash = h; };
 export const back = () => { if (history.length > 1) history.back(); else go('#/'); };
+// Change de page sans empiler : le retour ramène à la liste, pas à la fiche d'avant.
+export const remplacer = h => { pile.pop(); history.replaceState(null, '', h); render(); };
 export const parts = () => location.hash.replace(/^#\/?/, '').split('/');
 
 export function theme() {
@@ -54,7 +56,7 @@ export function render() {
   v.after?.(app);
 }
 function tabs(on) {
-  return `<div class="tabs"><nav aria-label="Navigation">${[['', 'jour', 'Aujourd’hui'], ['planning', 'plan', 'Planning'], ['charges', 'charges', 'Charges'], ['objectifs', 'but', 'Objectifs']]
+  return `<div class="tabs"><nav aria-label="Navigation">${[['', 'jour', 'Aujourd’hui'], ['planning', 'plan', 'Planning'], ['exos', 'exos', 'Exercices'], ['charges', 'charges', 'Charges'], ['objectifs', 'but', 'Objectifs']]
     .map(([h, i, t]) => `<a href="#/${h}" ${on === h ? 'aria-current="page"' : ''}>${ico(i)}${t}</a>`).join('')}</nav></div>`;
 }
 

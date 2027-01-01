@@ -6,6 +6,7 @@ import * as M from './engine.js';
 import { ball, ico } from './art.js';
 import { route, act, go, sheet, close, seg, stepper, render, toast, $, barre } from './ui.js';
 import { checkGoals } from './goals.js';
+import { fiche, scene, animer, relancer, vignette } from './exos.js';
 
 const { fmt, num } = M;
 const load = it => EX[it.ex].kind === 'load';
@@ -107,9 +108,10 @@ route('live', () => {
     <p>${load(it) ? test ? 'Série test : autant de répétitions propres que possible. Fais-toi assurer.' : it.est && !it.done.length ? `Première fois : trouve la charge qui te laisse ${it.rir || 'zéro'} répétition${it.rir > 1 ? 's' : ''} en réserve.` : it.rir ? `Arrête-toi avec ${it.rir} répétition${it.rir > 1 ? 's' : ''} en réserve.` : 'Va jusqu’à la dernière répétition propre.' : 'Chaque répétition à pleine vitesse.'}</p>${load(it) ? '' : `<ul class="cues" style="margin-top:10px;--good:currentColor">${ex.cues.map(c => `<li>${ico('ok')}<span>${c}</span></li>`).join('')}</ul>`}
     ${l.hint ? `<p class="hint" style="margin-top:10px">${ico('haut', 's')}<span>${l.hint}</span></p>` : prev && load(it) ? `<p class="dim sm" style="margin-top:8px">Dernière fois : ${prev.map(serie).join(', ')}</p>` : ''}
     <div class="wrapr" style="margin-top:14px"><button class="chip" data-a="ltech">${ico('info', 's')}Technique</button><button class="chip" data-a="lswap">${ico('swap', 's')}Machine prise ?</button></div>
+    <div class="place"><button data-a="ltech" aria-label="Voir le mouvement en grand">${scene(it.ex, true)}</button></div>
     <div class="foot">${load(it) ? `<div class="box"><div class="two kr">${stepper('lkg', 'lkg', fmt(d.kg), ex.unit ? `kg ${ex.unit}` : 'kg')}${stepper('lreps', 'lreps', d.reps, 'répétitions', 'numeric')}</div>
       <div style="margin-top:12px">${seg('lfeel', d.feel, [[2, 'Facile'], [1, 'Comme prévu'], [0, 'À fond']])}</div></div>` : ''}
-    <button class="btn y xl" data-a="lok">${ico('ok')}Série validée</button></div></div>` };
+    <button class="btn y xl" data-a="lok">${ico('ok')}Série validée</button></div></div>`, after: () => animer(true) };
 });
 
 function totals(l) {
@@ -170,10 +172,10 @@ act({
   },
   lrest: ({ d }) => { L().rest.end += d * 1000; save(); tick(); },
   lskiprest: () => { enter(L().rest.next); redo(); },
-  ltech: () => { const ex = curEx(); sheet(ex.name, () => tech(ex)); },
+  ltech: () => { const ex = curEx(); relancer(ex.id); sheet(ex.name, () => fiche(ex), () => animer()); },
   lswap: () => {
     const it = L().items[L().cur.i], ids = [...new Set([...(EX[it.ex].alt || []), ...Object.keys(EX).filter(k => EX[k].alt?.includes(it.ex))])];
-    sheet('Remplacer par', () => `<p class="dim" style="margin-bottom:8px">La charge est recalculée pour l’exercice choisi.</p><ul class="list">${ids.map(id => `<li><button class="item" data-a="ldoswap" data-ex="${id}"><span class="grow"><h3>${EX[id].name}</h3><span class="sm dim">${EX[id].eq}</span></span>${ico('d')}</button></li>`).join('')}</ul>
+    sheet('Remplacer par', () => `<p class="dim" style="margin-bottom:8px">La charge est recalculée pour l’exercice choisi.</p><ul class="list">${ids.map(id => `<li><button class="item" data-a="ldoswap" data-ex="${id}">${vignette(id)}<span class="grow"><h3>${EX[id].name}</h3><span class="sm dim">${EX[id].eq}</span></span>${ico('d')}</button></li>`).join('')}</ul>
       <button class="switch" data-a="lkeep" role="switch" aria-checked="false"><span>Garder ce choix pour les prochaines séances</span><span class="sw"></span></button>`);
   },
   lkeep: (_, el) => el.setAttribute('aria-checked', String(el.getAttribute('aria-checked') !== 'true')),
@@ -208,5 +210,3 @@ function swapItem(l, i, id) {
   const neu = ex.kind === 'plyo' ? { ...base, reps: it.reps } : { ...base, rir: it.rir, test: it.test, ...M.target(S, id, { reps: Math.min(ex.range[1], Math.max(ex.range[0], it.reps)), rir: it.rir }, w, l.date) };
   if (it.done.length) { it.sets = it.done.length; it.ss = null; l.items.splice(i + 1, 0, neu); } else l.items[i] = neu;
 }
-export const tech = (ex, eq = true) => `${eq ? `<p class="dim">${ex.eq}</p>` : ''}<ul class="cues" style="margin-top:8px">${ex.cues.map(c => `<li>${ico('ok')}<span>${c}</span></li>`).join('')}<li class="no">${ico('x')}<span>${ex.avoid}</span></li></ul>
-  <a class="link" target="_blank" rel="noopener" href="https://www.youtube.com/results?search_query=${encodeURIComponent(ex.name + ' technique exécution')}">${ico('video', 's')}Voir le mouvement en vidéo</a>`;
