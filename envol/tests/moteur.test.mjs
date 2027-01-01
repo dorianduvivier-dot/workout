@@ -38,7 +38,7 @@ test('semaines : blocs, allègement, test, cycle suivant', () => {
 test('chaque séance, chaque semaine, chaque niveau : objectifs cohérents', () => {
   for (const level of ['deb', 'inter', 'conf']) for (const known of [false, true]) {
     const s = etat(level);
-    if (known) { M.addManual(s, 'dc', 60, 8, LUNDI); M.addManual(s, 'sq', 80, 8, LUNDI); M.addManual(s, 'tbas', 55, 8, LUNDI); M.addManual(s, 'presse', 140, 8, LUNDI); }
+    if (known) { M.addManual(s, 'dc', 60, 8, LUNDI); M.addManual(s, 'sq', 80, 8, LUNDI); M.addManual(s, 'tir', 55, 8, LUNDI); M.addManual(s, 'presse', 140, 8, LUNDI); }
     for (let n = 0; n < 12; n++) for (const t of MUSCU) {
       const d = add(LUNDI, n * 7), b = M.buildSession(s, t, d);
       assert.ok(b.minutes >= 40 && b.minutes <= 80, `${t} S${n + 1} : ${b.minutes} min`);
@@ -147,7 +147,7 @@ test('full body : tout le corps à chaque séance, assez de séries sur la semai
 });
 
 test('le programme suit la liste demandée : 17 exercices, sans soulevé de terre', () => {
-  const liste = ['dc', 'inch', 'lat', 'mils', 'tbas', 'rowm', 'crunchm', 'lext', 'lcurl', 'presse', 'traca', 'dipa', 'sq', 'tbarre', 'mol', 'curlh', 'mart'];
+  const liste = ['dc', 'inch', 'lat', 'mils', 'tbas', 'rowm', 'crunchm', 'lext', 'lcurl', 'presse', 'traca', 'dipa', 'sq', 'tir', 'mol', 'curlh', 'mart'];
   const slots = MUSCU.flatMap(t => SEANCES[t].slots), prog = new Set(slots.map(x => x.ex));
   for (const id of liste) assert.ok(prog.has(id), id);
   assert.deepEqual([...prog].filter(id => EX[id].kind === 'load' && !liste.includes(id)), ['trip']);
@@ -179,7 +179,7 @@ test('machines assistées : moins d’aide, c’est un progrès', () => {
 });
 
 test('estimation : un gros mouvement connu sert à estimer ses voisins', () => {
-  const s = etat(), avant = M.refOf(s, 'traca').e1; M.addManual(s, 'tbas', 90, 8, LUNDI);
+  const s = etat(), avant = M.refOf(s, 'traca').e1; M.addManual(s, 'rowm', 90, 8, LUNDI);
   assert.ok(M.refOf(s, 'traca').e1 > avant * 1.2 && M.refOf(s, 'traca').est);
   const c = M.refOf(s, 'curlh').e1; M.addManual(s, 'mart', 30, 10, LUNDI); assert.equal(M.refOf(s, 'curlh').e1, c);   // un petit exercice n'estime pas les autres
 });

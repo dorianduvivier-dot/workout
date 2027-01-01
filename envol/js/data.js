@@ -118,7 +118,7 @@ const E = {
     avoid: 'Charger trop lourd si les coudes tirent.', alt: ['trih', 'trip'] },
 
   // ---------- Tirer ----------
-  tir: { name: 'Tirage vertical poitrine', eq: 'Poulie haute', mus: ['lats'], sec: ['biceps'], step: 5, range: [6, 8], coef: [0.65, 0.9, 1.1],
+  tir: { name: 'Tirage vertical à la barre', eq: 'Poulie haute, barre longue', mus: ['lats'], sec: ['biceps'], step: 5, range: [6, 8], coef: [0.65, 0.9, 1.1],
     cues: ['Cuisses bien calées, poitrine vers la barre.', 'Tire les coudes vers les poches arrière.', 'Laisse remonter en gardant la tension, bras presque tendus.'],
     avoid: 'Se balancer vers l’arrière.', alt: ['traca', 'tirn'] },
   trac: { name: 'Tractions lestées', eq: 'Barre fixe', unit: 'de lest', bw: true, mus: ['lats'], sec: ['biceps'], step: 2.5, range: [6, 8], from: ['tir', 1.12],
@@ -139,7 +139,7 @@ const E = {
   rowb: { name: 'Rowing barre buste penché', eq: 'Barre', mus: ['lats', 'traps'], sec: ['biceps', 'lowerback'], step: 2.5, range: [6, 8], from: ['tir', 0.95],
     cues: ['Buste penché vers 45°, dos verrouillé.', 'Tire la barre vers le nombril.', 'Contrôle la descente.'],
     avoid: 'Arrondir le dos. S’il fatigue, prends une version assise.', alt: [] },
-  tbas: { name: 'Tirage horizontal prise serrée', eq: 'Poulie basse', mus: ['lats', 'traps'], sec: ['biceps', 'rear'], step: 5, range: [6, 8], from: ['tir', 0.95],
+  tbas: { name: 'Tirage horizontal prise serrée', eq: 'Poulie basse', mus: ['lats', 'traps'], sec: ['biceps', 'rear'], step: 5, range: [8, 10], from: ['tir', 0.95],
     cues: ['Genoux souples, buste droit.', 'Tire vers le nombril, omoplates serrées une seconde.', 'Laisse-toi étirer sans arrondir le bas du dos.'],
     avoid: 'Utiliser le buste comme un levier.', alt: ['tbarre', 'rowm', 'rowh'] },
   tbarre: { name: 'Tirage horizontal à la barre', eq: 'Poulie basse, barre longue', mus: ['lats', 'traps'], sec: ['biceps', 'rear'], step: 5, range: [8, 10], from: ['tir', 0.85],
@@ -263,7 +263,7 @@ export const SEANCES = {
       { id: 'fb1', ex: 'pogo', plyo: [[2, 12], [3, 12], [3, 15]], rest: 60 },
       { id: 'fb2', ex: 'traca', sets: [4, 4, 4], rest: 120, main: true },
       { id: 'fb3', ex: 'inch', sets: [3, 4, 4], rest: 120, main: true },
-      { id: 'fb4', ex: 'tbarre', sets: [2, 2, 3], rest: 90 },
+      { id: 'fb4', ex: 'tbas', sets: [2, 2, 3], rest: 90 },
       { id: 'fb5', ex: 'mils', sets: [3, 3, 3], rest: 120, main: true },
       { id: 'fb6', ex: 'lext', sets: [2, 2, 2], rest: 60, ss: 'A', doux: true },
       { id: 'fb7', ex: 'lcurl', sets: [2, 2, 2], rest: 60, ss: 'A', doux: true },
@@ -272,12 +272,12 @@ export const SEANCES = {
     ],
   },
   fullC: {
-    why: 'C’est la séance la plus loin du prochain volley : le bon moment pour les sauts les plus exigeants et le squat lourd. Le haut du corps suit, avec un peu moins de séries, pour arriver frais au couché du lundi.',
+    why: 'C’est la séance la plus loin du prochain volley : le bon moment pour les sauts les plus exigeants et le squat lourd. Le tirage vertical prend le relais parce qu’il laisse le bas du dos tranquille après le squat. Le haut du corps a un peu moins de séries, pour arriver frais au couché du lundi.',
     warm: ['5 min de vélo', 'Mobilité chevilles et hanches, 1 min de chaque côté', '10 squats, 10 fentes, 10 montées de genoux', '3 sauts progressifs : 50 %, 70 %, 90 %'],
     slots: [
       { id: 'fc1', ex: 'sqj', plyo: [[3, 4], [4, 4], [5, 4]], rest: 90 },
       { id: 'fc2', ex: 'sq', sets: [4, 4, 4], rest: 180, main: true },
-      { id: 'fc3', ex: 'tbas', sets: [3, 3, 4], rest: 120, main: true },
+      { id: 'fc3', ex: 'tir', sets: [3, 3, 4], rest: 120, main: true },
       { id: 'fc4', ex: 'dipa', sets: [3, 3, 3], rest: 120, main: true },
       { id: 'fc5', ex: 'lcurl', sets: [3, 3, 4], rest: 60, ss: 'A' },
       { id: 'fc6', ex: 'lat', sets: [3, 3, 3], rest: 60, ss: 'A' },
@@ -288,7 +288,7 @@ export const SEANCES = {
 };
 
 // Mouvements qu'on propose de renseigner au démarrage : ils servent à estimer tous les autres.
-export const REPERES = ['dc', 'tbas', 'sq', 'presse'];
+export const REPERES = ['dc', 'tir', 'sq', 'presse'];
 
 // Points : niveaux aux noms de volley.
 export const RANGS = [

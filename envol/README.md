@@ -14,9 +14,9 @@ Elle s'installe comme une vraie appli, marche hors connexion, et garde tout sur 
 | --- | --- | --- |
 | Lundi soir | **Full body A** : couché et tirage lourds, jambes moyennes | Jambes avec de la réserve, volley le lendemain |
 | Mardi soir | Volley | |
-| Mercredi soir | **Full body B** : tractions, haut des pecs, épaules, bras | Jambes légères, entre les deux volleys |
+| Mercredi soir | **Full body B** : tractions, tirage serré, haut des pecs, épaules, bras | Jambes légères, entre les deux volleys |
 | Jeudi soir | Volley | |
-| Dimanche matin | **Full body C** : sauts, squat lourd, puis le haut du corps | Environ 58 h avant le volley suivant |
+| Dimanche matin | **Full body C** : sauts, squat lourd, tirage vertical, dips | Environ 58 h avant le volley suivant |
 
 Tout se déplace au doigt, pour une semaine précise ou pour toutes. « L'avis du coach » prévient quand un placement gêne le volley et propose un meilleur ordre.
 
@@ -24,7 +24,7 @@ Tout se déplace au doigt, pour une semaine précise ou pour toutes. « L'avis d
 
 - **12 semaines** en 3 blocs de 4 : Fondations, Construction, Puissance. Semaines 4 et 8 allégées, semaine 12 de test, puis un nouveau cycle repart de tes nouvelles charges.
 - **Masse d'abord** : chaque grand muscle travaille à chaque séance, avec une priorité différente à chaque fois. 10 à 16 séries par semaine pour chaque muscle du haut, 9 pour les quadriceps. Gros mouvements en 6 à 8 répétitions avec 1 à 3 en réserve, isolation en 8 à 15 plus près de l'échec.
-- **17 exercices choisis**, plus une extension triceps : couché, incliné, militaire Smith, dips assistés, tractions assistées, trois tirages horizontaux, élévations latérales, curls, squat, presse, leg extension, leg curl, mollets, abdos. Pas de soulevé de terre.
+- **17 exercices choisis**, plus une extension triceps : couché, incliné, militaire Smith, dips assistés, tractions assistées, tirage vertical à la barre, deux tirages horizontaux, élévations latérales, curls, squat, presse, leg extension, leg curl, mollets, abdos. Pas de soulevé de terre.
 - **Tractions et dips assistés** : la charge notée est l'aide de la machine, elle baisse quand tu progresses.
 - **Un exercice de saut par séance, au début** : saut vertical le lundi, rebonds le mercredi, squat jump le dimanche. De 48 à 85 sauts par semaine.
 - Chaque exercice a ses variantes si la machine est prise.
