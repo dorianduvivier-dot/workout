@@ -79,7 +79,7 @@ act({
     if (i >= 0) S.logs.splice(i, 1); else markDone(a, add(mon, a.day)); commit();
   },
   pdel: ({ id }) => { const a = plan().find(x => x.id === id); close(); toast(`${actName(a)} retiré`, 'Annuler', edit(p => p.filter(x => x.id !== id))); },
-  padd: ({ day }) => sheet('Ajouter', () => `<ul class="list">${Object.entries(TYPES).map(([k, T]) => `<li><button class="item" data-a="pnew" data-type="${k}" data-day="${day ?? 5}"><span class="dot t-${k}"></span><span class="grow"><h3>${T.long}</h3><span class="sm dim">${T.sub}</span></span>${ico('plus')}</button></li>`).join('')}</ul>`),
+  padd: ({ day }) => sheet('Ajouter', () => `<ul class="list">${Object.entries(TYPES).filter(([, T]) => !T.ancien).map(([k, T]) => `<li><button class="item" data-a="pnew" data-type="${k}" data-day="${day ?? 5}"><span class="dot t-${k}"></span><span class="grow"><h3>${T.long}</h3><span class="sm dim">${T.sub}</span></span>${ico('plus')}</button></li>`).join('')}</ul>`),
   pnew: ({ type, day }) => { const id = 'x' + Date.now().toString(36); edit(p => [...p, { id, type, day: +day, moment: type === 'match' ? 'aprem' : 'soir' }]); actSheet(id); },
   popt: () => { const b = M.optimise(plan()); toast('Séances réorganisées', 'Annuler', edit(() => b)); },
   preset: () => { const old = S.weeks[mon]; delete S.weeks[mon]; commit(); const m = mon; toast('Retour à la semaine type', 'Annuler', () => { S.weeks[m] = old; commit(); }); },

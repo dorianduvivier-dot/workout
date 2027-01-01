@@ -6,6 +6,7 @@ import * as M from './engine.js';
 import { ball, net, ico, body } from './art.js';
 import { route, act, go, esc, gear, head, sheet, commit, toast } from './ui.js';
 import { startLive } from './live.js';
+import { vignette } from './exos.js';
 
 const { fmt } = M;
 export const actName = a => esc(a.type === 'autre' && a.label ? a.label : TYPES[a.type].name);
@@ -14,8 +15,8 @@ export const actName = a => esc(a.type === 'autre' && a.label ? a.label : TYPES[
 export const dose = it => it.kg === undefined ? `${it.sets} × ${it.reps}` : `${it.sets} × ${it.reps}`;
 export function itemRow(it, next) {
   const ex = EX[it.ex], bridge = it.ss ? '<span class="ssl" title="Superset"></span>' : '';
-  return `<li><button class="item" data-a="exo" data-ex="${it.ex}" data-slot="${it.slot}">${bridge}<span class="grow"><h3>${ex.name}</h3><span class="sm dim">${ex.eq}${it.ss && next?.ss === it.ss ? ', en superset avec le suivant' : ''}</span></span>
-  <span class="n">${it.kg === undefined ? dose(it) : `${ex.bw && !it.kg ? 'Poids du corps' : fmt(it.kg) + ' kg'}`}<small>${it.kg === undefined ? 'à fond, sans fatigue' : `${dose(it)}${it.est ? ', à caler' : ''}`}</small></span></button></li>`;
+  return `<li><button class="item" data-a="mvt" data-ex="${it.ex}">${bridge}${vignette(it.ex)}<span class="grow"><h3>${ex.name}</h3><span class="sm dim">${ex.eq}${it.ss && next?.ss === it.ss ? ', en superset avec le suivant' : ''}</span></span>
+  <span class="n">${it.kg === undefined ? dose(it) : `${ex.bw && !it.kg ? 'Poids du corps' : fmt(it.kg) + ' kg'}`}<small>${it.kg === undefined ? 'à fond, sans fatigue' : `${ex.aide && it.kg ? 'd’aide, ' : ''}${dose(it)}${it.est ? ', à caler' : ''}`}</small></span></button></li>`;
 }
 export const itemList = items => `<ul class="list">${items.map((it, i) => itemRow(it, items[i + 1])).join('')}</ul>`;
 
@@ -82,8 +83,9 @@ act({
   exo: ({ ex }) => go('#/exo/' + ex),
 });
 
-// Aperçu d'une séance : #/seance/hautA/2027-01-04/a1
+// Aperçu d'une séance : #/seance/fullA/2027-01-04/a1
 route('seance', (type, d, slot) => {
+  type = TYPES[type]?.ancien || type;
   const b = M.buildSession(S, type, d, key()), w = b.week, T = TYPES[type], sauts = M.sauts(b.items), mus = new Set(), sec = new Set();
   for (const it of b.items) { EX[it.ex].mus.forEach(m => mus.add(m)); EX[it.ex].sec.forEach(m => sec.add(m)); }
   const fait = S.logs.find(l => l.slot === slot && monday(l.date) === monday(d));
