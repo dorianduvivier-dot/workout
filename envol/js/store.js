@@ -1,12 +1,12 @@
 // L'état de l'appli, gardé sur le téléphone (localStorage).
-import { SEMAINE_TYPE } from './data.js';
+import { SEMAINE_TYPE, TYPES } from './data.js';
 import { key, add, monday, dow } from './dates.js';
 
 const KEY = 'envol-v1';
 
 export function fresh(today = key()) {
   return {
-    v: 1, ready: false,
+    v: 1, prog: 2, ready: false,
     // En fin de semaine on démarre lundi prochain ; la séance du dimanche sert de calibrage.
     start: dow(today) <= 2 ? monday(today) : add(monday(today), 7),
     profile: { level: 'inter', bw: null },
@@ -28,6 +28,12 @@ export function hydrate(raw) {
   s.profile = { ...base.profile, ...raw.profile };
   s.jump = { ...base.jump, ...raw.jump };
   s.opt = { ...base.opt, ...raw.opt };
+  // Programme 2 : trois full body à la place de Haut A, Haut B et Jambes. Les jours choisis, les charges et l'historique restent.
+  if ((raw.prog || 1) < 2) {
+    const neuf = l => l.map(a => TYPES[a.type]?.ancien ? { ...a, type: TYPES[a.type].ancien } : a);
+    s.plan = neuf(s.plan); s.weeks = Object.fromEntries(Object.entries(s.weeks).map(([k, l]) => [k, neuf(l)]));
+    s.swaps = {}; s.prog = 2;   // les remplacements visaient des emplacements qui n'existent plus
+  }
   return s;
 }
 

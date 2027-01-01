@@ -12,24 +12,26 @@ Elle s'installe comme une vraie appli, marche hors connexion, et garde tout sur 
 
 | Jour | Activité | Pourquoi là |
 | --- | --- | --- |
-| Lundi soir | **Haut A** : pecs et dos lourds, épaules, bras | Rien pour les jambes la veille du volley |
+| Lundi soir | **Full body A** : couché et tirage lourds, jambes moyennes | Jambes avec de la réserve, volley le lendemain |
 | Mardi soir | Volley | |
-| Mercredi soir | **Haut B** : dos en largeur, haut des pecs, épaules, bras | 48 h après la séance A, mêmes muscles sous d'autres angles |
+| Mercredi soir | **Full body B** : tractions, haut des pecs, épaules, bras | Jambes légères, entre les deux volleys |
 | Jeudi soir | Volley | |
-| Dimanche matin | **Jambes + détente** | Environ 58 h avant le volley suivant |
+| Dimanche matin | **Full body C** : sauts, squat lourd, puis le haut du corps | Environ 58 h avant le volley suivant |
 
 Tout se déplace au doigt, pour une semaine précise ou pour toutes. « L'avis du coach » prévient quand un placement gêne le volley et propose un meilleur ordre.
 
 ## Le programme
 
 - **12 semaines** en 3 blocs de 4 : Fondations, Construction, Puissance. Semaines 4 et 8 allégées, semaine 12 de test, puis un nouveau cycle repart de tes nouvelles charges.
-- **Masse d'abord** : chaque muscle du haut du corps est travaillé deux fois par semaine, 11 à 13 séries au début, 13 à 15 au dernier bloc. Gros mouvements en 6 à 8 répétitions avec 1 à 3 en réserve, isolation en 8 à 15 beaucoup plus près de l'échec.
-- **Pliométrie au début de la séance jambes**, quand les jambes sont fraîches : de 48 à environ 80 sauts, du squat jump au saut en contrebas, avec du saut sur place à fond à chaque séance pour la détente sèche.
+- **Masse d'abord** : chaque grand muscle travaille à chaque séance, avec une priorité différente à chaque fois. 10 à 16 séries par semaine pour chaque muscle du haut, 9 pour les quadriceps. Gros mouvements en 6 à 8 répétitions avec 1 à 3 en réserve, isolation en 8 à 15 plus près de l'échec.
+- **17 exercices choisis**, plus une extension triceps : couché, incliné, militaire Smith, dips assistés, tractions assistées, trois tirages horizontaux, élévations latérales, curls, squat, presse, leg extension, leg curl, mollets, abdos. Pas de soulevé de terre.
+- **Tractions et dips assistés** : la charge notée est l'aide de la machine, elle baisse quand tu progresses.
+- **Un exercice de saut par séance, au début** : saut vertical le lundi, rebonds le mercredi, squat jump le dimanche. De 48 à 85 sauts par semaine.
 - Chaque exercice a ses variantes si la machine est prise.
 
 ## Les mouvements
 
-L'onglet *Exercices* range les 54 mouvements par muscle, à feuilleter même hors séance. Chaque fiche montre :
+L'onglet *Exercices* range 57 mouvements par muscle, à feuilleter même hors séance. Chaque fiche montre :
 
 - un **mannequin animé** qui tourne quand on glisse le doigt dessus, avec les muscles qui travaillent en jaune ;
 - les deux positions clés côte à côte, **étirement** et **contraction** (impulsion et envol pour les sauts), avec ce qu'il faut vérifier dans chacune ;
@@ -42,7 +44,7 @@ En séance, le même mannequin apparaît sous la charge ; un appui ouvre la fich
 - **RM théorique** (formule d'Epley) : `charge × (1 + répétitions ÷ 30)`. 60 kg × 8 donne 76 kg.
 - *Charges → un exercice → Nouvelle perf* : entre ta charge et ton maximum de répétitions, tout se recalcule.
 - En séance, l'appli note chaque série et ton ressenti, puis ajuste la référence de −3 % à +5 % au plus.
-- **Paliers** aux semaines 4, 8 et 12 pour les sept mouvements principaux et pour la détente, sèche ou avec élan.
+- **Paliers** aux semaines 4, 8 et 12 pour les huit mouvements principaux et pour la détente, sèche ou avec élan.
 - **Objectifs perso** : une charge pour une date (l'appli dit si c'est réaliste et adapte le rythme), une détente, ou un objectif libre.
 
 ## Données

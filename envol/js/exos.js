@@ -115,9 +115,9 @@ const video = ex => `<a class="link" target="_blank" rel="noopener" href="https:
 // L'emplacement d'un exercice dans les séances, ou celui qu'il peut remplacer.
 export function slotOf(id) {
   const w = M.weekInfo(S, key());
-  for (const t of MUSCU) for (const sl of SEANCES[t].slots) if (M.slotEx(S, sl, w) === id || (Array.isArray(sl.ex) ? sl.ex.includes(id) : sl.ex === id)) return sl;
-  for (const t of MUSCU) for (const sl of SEANCES[t].slots) if (!Array.isArray(sl.ex) && (EX[sl.ex].alt || []).includes(id)) return sl;
-  return null;
+  const tous = MUSCU.flatMap(t => SEANCES[t].slots), fort = l => l.sort((a, b) => !!a.doux - !!b.doux || (b.sets?.[0] || 0) - (a.sets?.[0] || 0))[0];
+  // Présent dans plusieurs séances : on prend la plus chargée.
+  return fort(tous.filter(sl => M.slotEx(S, sl, w) === id)) || fort(tous.filter(sl => Array.isArray(sl.ex) ? sl.ex.includes(id) : sl.ex === id)) || fort(tous.filter(sl => !Array.isArray(sl.ex) && (EX[sl.ex].alt || []).includes(id))) || null;
 }
 const auProgramme = id => { const w = M.weekInfo(S, key()); return MUSCU.some(t => SEANCES[t].slots.some(sl => M.slotEx(S, sl, w) === id)); };
 
@@ -125,7 +125,7 @@ const auProgramme = id => { const w = M.weekInfo(S, key()); return MUSCU.some(t 
 const GROUPES = { pecs: 'Pecs', dos: 'Dos', epaules: 'Épaules', bras: 'Bras', jambes: 'Jambes', abdos: 'Abdos', sauts: 'Sauts' };
 const OU = { chest: 'pecs', lats: 'dos', traps: 'dos', delts: 'epaules', rear: 'epaules', cuff: 'epaules', triceps: 'bras', biceps: 'bras', abs: 'abdos' };
 export const groupe = id => EX[id].kind === 'plyo' ? 'sauts' : OU[EX[id].mus[0]] || 'jambes';
-const duGroupe = g => Object.keys(EX).filter(id => groupe(id) === g).sort((a, b) => auProgramme(b) - auProgramme(a));
+const duGroupe = g => Object.keys(EX).filter(id => groupe(id) === g && !EX[id].hors).sort((a, b) => auProgramme(b) - auProgramme(a));
 let grp = 'pecs', suite = [];
 
 const ligne = id => `<li><button class="item" data-a="mvt" data-ex="${id}">${vignette(id)}<span class="grow"><h3>${EX[id].name}</h3><span class="sm dim">${EX[id].eq}</span>${auProgramme(id) ? '<br><span class="tag">Dans ton programme</span>' : ''}</span>${ico('d')}</button></li>`;
@@ -139,15 +139,15 @@ route('exos', () => ({
 export const onglets = (id, v) => EX[id].kind === 'plyo' ? '' : seg('efiche', v, [['mvt', 'Mouvement'], ['exo', 'Mes charges']], `data-ex="${id}"`);
 export const vueMvt = id => {
   const ex = EX[id]; if (!ex) return { tab: 'exos', html: head('Exercice inconnu', '', true) };
-  const sl = slotOf(id), mien = sl && !Array.isArray(sl.ex) && M.slotEx(S, sl, M.weekInfo(S, key()));
-  const alts = [...new Set([...(ex.alt || []), ...Object.keys(EX).filter(k => EX[k].alt?.includes(id))])];
+  const sl = slotOf(id), mien = sl && !ex.hors && !Array.isArray(sl.ex) && M.slotEx(S, sl, M.weekInfo(S, key()));
+  const alts = [...new Set([...(ex.alt || []), ...Object.keys(EX).filter(k => EX[k].alt?.includes(id))])].filter(k => !EX[k].hors);
   const l = suite.includes(id) ? suite : duGroupe(groupe(id)), i = l.indexOf(id), pr = l[i - 1], sv = l[i + 1];
   const pas = (x, t) => x ? `<button data-a="esuite" data-ex="${x}" class="${t}"><span class="sm dim">${t === 'av' ? 'Précédent' : 'Suivant'}</span><strong>${EX[x].name}</strong></button>` : '<span></span>';
   return {
     tab: 'exos',
     html: `${head(ex.name, '', true)}<section style="padding-top:4px">${onglets(id, 'mvt')}<div style="margin-top:14px">${fiche(ex)}</div></section>
       <section><h2>Muscles travaillés</h2>${body(ex.mus, ex.sec)}<div style="margin-top:10px">${video(ex)}</div></section>
-      ${alts.length ? `<section><h2>Variantes</h2>${mien && mien !== id ? `<p class="dim" style="margin-bottom:12px">Ton programme prévoit ${EX[mien].name.toLowerCase()}.</p><button class="btn soft w" data-a="cuse" data-slot="${sl.id}" data-ex="${id}">Utiliser celui-ci à la place</button>` : '<p class="dim">Si la machine est prise ou si le mouvement te gêne.</p>'}<ul class="list" style="margin-top:6px">${alts.map(ligne).join('')}</ul></section>` : ''}
+      ${alts.length ? `<section><h2>Variantes</h2>${mien && mien !== id ? `<p class="dim" style="margin-bottom:12px">Ton programme prévoit ${EX[mien].name.toLowerCase()}.</p><button class="btn soft w" data-a="cuse" data-de="${mien}" data-ex="${id}">Utiliser celui-ci à la place</button>` : '<p class="dim">Si la machine est prise ou si le mouvement te gêne.</p>'}<ul class="list" style="margin-top:6px">${alts.map(ligne).join('')}</ul></section>` : ''}
       <section><nav class="suite" aria-label="Autres exercices">${pas(pr, 'av')}${pas(sv, 'ap')}</nav></section>`,
     after: () => animer(),
   };
@@ -160,9 +160,8 @@ act({
   mvt: ({ ex }, el) => { const l = [...(el.closest('ul')?.querySelectorAll('[data-a=mvt]') || [])].map(x => x.dataset.ex); if (!el.closest('section')?.querySelector('[data-a=cuse]') && l.length > 1) suite = l; relancer(ex); go('#/mvt/' + ex); },
   esuite: ({ ex }) => { relancer(ex); remplacer('#/mvt/' + ex); },
   efiche: ({ v, ex }) => remplacer(`#/${v}/${ex}`),
-  cuse: ({ slot, ex: id }) => {
-    const sl = MUSCU.flatMap(t => SEANCES[t].slots).find(s => s.id === slot), old = S.swaps[slot];
-    if (sl.ex === id) delete S.swaps[slot]; else S.swaps[slot] = id;
-    commit(); toast(`${EX[id].name} ajouté à tes séances`, 'Annuler', () => { if (old) S.swaps[slot] = old; else delete S.swaps[slot]; commit(); });
+  cuse: ({ de, ex: id }) => {
+    const old = { ...S.swaps }; M.remplacer(S, de, id, M.weekInfo(S, key()));
+    commit(); toast(`C’est noté : ${EX[id].name}`, 'Annuler', () => { S.swaps = old; commit(); });
   },
 });

@@ -16,7 +16,7 @@ export const dose = it => it.kg === undefined ? `${it.sets} × ${it.reps}` : `${
 export function itemRow(it, next) {
   const ex = EX[it.ex], bridge = it.ss ? '<span class="ssl" title="Superset"></span>' : '';
   return `<li><button class="item" data-a="mvt" data-ex="${it.ex}">${bridge}${vignette(it.ex)}<span class="grow"><h3>${ex.name}</h3><span class="sm dim">${ex.eq}${it.ss && next?.ss === it.ss ? ', en superset avec le suivant' : ''}</span></span>
-  <span class="n">${it.kg === undefined ? dose(it) : `${ex.bw && !it.kg ? 'Poids du corps' : fmt(it.kg) + ' kg'}`}<small>${it.kg === undefined ? 'à fond, sans fatigue' : `${dose(it)}${it.est ? ', à caler' : ''}`}</small></span></button></li>`;
+  <span class="n">${it.kg === undefined ? dose(it) : `${ex.bw && !it.kg ? 'Poids du corps' : fmt(it.kg) + ' kg'}`}<small>${it.kg === undefined ? 'à fond, sans fatigue' : `${ex.aide && it.kg ? 'd’aide, ' : ''}${dose(it)}${it.est ? ', à caler' : ''}`}</small></span></button></li>`;
 }
 export const itemList = items => `<ul class="list">${items.map((it, i) => itemRow(it, items[i + 1])).join('')}</ul>`;
 
@@ -83,8 +83,9 @@ act({
   exo: ({ ex }) => go('#/exo/' + ex),
 });
 
-// Aperçu d'une séance : #/seance/hautA/2027-01-04/a1
+// Aperçu d'une séance : #/seance/fullA/2027-01-04/a1
 route('seance', (type, d, slot) => {
+  type = TYPES[type]?.ancien || type;
   const b = M.buildSession(S, type, d, key()), w = b.week, T = TYPES[type], sauts = M.sauts(b.items), mus = new Set(), sec = new Set();
   for (const it of b.items) { EX[it.ex].mus.forEach(m => mus.add(m)); EX[it.ex].sec.forEach(m => sec.add(m)); }
   const fait = S.logs.find(l => l.slot === slot && monday(l.date) === monday(d));

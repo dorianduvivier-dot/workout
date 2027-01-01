@@ -15,12 +15,12 @@ export function checkGoals() {
   const out = [];
   for (const g of S.goals) {
     if (g.done) continue;
-    if (g.type === 'charge' && M.hist(S, g.ex).some(x => x.d >= g.from && x.kg >= g.kg && x.reps >= g.reps)) { g.done = key(); out.push(goalName(g)); }
+    if (g.type === 'charge' && M.hist(S, g.ex).some(x => x.d >= g.from && M.aussiDur(EX[g.ex], x.kg, g.kg) && x.reps >= g.reps)) { g.done = key(); out.push(goalName(g)); }
     if (g.type === 'detente' && M.jumps(S, g.k).some(x => x.d >= g.from && x.cm >= g.cm)) { g.done = key(); out.push(goalName(g)); }
   }
   return out;
 }
-export const goalName = g => g.type === 'charge' ? `${EX[g.ex].name} ${fmt(g.kg)} kg × ${g.reps}` : g.type === 'detente' ? `${DET[g.k]} ${fmt(g.cm)} cm` : g.txt;
+export const goalName = g => g.type === 'charge' ? `${EX[g.ex].name} ${M.kgTxt(EX[g.ex], g.kg)} × ${g.reps}` : g.type === 'detente' ? `${DET[g.k]} ${fmt(g.cm)} cm` : g.txt;
 
 /* ---------- Filet à l'échelle ---------- */
 function netView() {
@@ -45,7 +45,7 @@ function etapes(g) {
 
 route('objectifs', () => {
   const t = key(), w = M.weekInfo(S, t), jp = M.jumpPaliers(S, t), got = new Set(M.badges(S, t)), now = M.jumpNow(S), r = M.rang(M.points(S));
-  const mains = MUSCU.flatMap(k => SEANCES[k].slots.filter(s => s.main).map(s => M.slotEx(S, s, w)));
+  const mains = [...new Set(MUSCU.flatMap(k => SEANCES[k].slots.filter(s => s.main).map(s => M.slotEx(S, s, w))))];
   const open = S.goals.filter(g => !g.done), done = S.goals.filter(g => g.done), st = M.streak(S, t);
   const logs = S.logs.slice().sort((a, b) => a.date < b.date ? 1 : -1).slice(0, 15);
   return {
@@ -61,7 +61,7 @@ route('objectifs', () => {
       <button class="btn w" data-a="gnew">${ico('plus', 's')}Me fixer un objectif</button>
       ${done.length ? `<ul class="list" style="margin-top:12px">${done.map(g => `<li class="row" style="min-height:48px">${ico('ok', 's')}<span class="grow">${esc(goalName(g))}</span><span class="sm dim">${short(g.done)}</span></li>`).join('')}</ul>` : ''}</section>
     <section><h2>Paliers du cycle</h2><p class="dim" style="margin-bottom:4px">Ce que tu devrais réussir au maximum à la fin de chaque bloc.</p>
-      ${mains.map(id => { const p = M.paliers(S, id, t); return `<button style="display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--line)" data-a="exo" data-ex="${id}"><span class="between"><h3>${EX[id].name}</h3><span class="sm dim" style="white-space:nowrap">${p.est ? 'départ estimé' : `aujourd’hui ${fmt(p.now.kg)} × ${p.now.reps}`}</span></span>${ladder(`${fmt(p.start.kg)} × ${p.start.reps}`, p.steps.map(s => ({ ...s, lab: `Semaine ${s.n}`, txt: `${fmt(s.kg)} × ${s.reps}` })))}</button>`; }).join('')}</section>
+      ${mains.map(id => { const p = M.paliers(S, id, t); return `<button style="display:block;width:100%;padding:14px 0;border-bottom:1px solid var(--line)" data-a="exo" data-ex="${id}"><span class="between"><h3>${EX[id].name}${EX[id].aide ? '<br><span class="sm dim" style="font-weight:400">en kg d’aide, à faire baisser</span>' : ''}</h3><span class="sm dim" style="white-space:nowrap">${p.est ? 'départ estimé' : `aujourd’hui ${fmt(p.now.kg)} × ${p.now.reps}`}</span></span>${ladder(`${fmt(p.start.kg)} × ${p.start.reps}`, p.steps.map(s => ({ ...s, lab: `Semaine ${s.n}`, txt: `${fmt(s.kg)} × ${s.reps}` })))}</button>`; }).join('')}</section>
     <section><div class="between"><h2>Badges</h2><span class="sm dim">${got.size} sur ${BADGES.length}</span></div><ul class="bdg">${BADGES.map(b => `<li class="${got.has(b.id) ? 'on' : ''}">${ball()}<b>${b.name}</b>${b.txt}</li>`).join('')}</ul>
       <p class="dim" style="margin-top:12px">${st ? `${st} semaine${st > 1 ? 's' : ''} d’affilée avec tes trois séances. ` : ''}Niveau « ${r.name} »${r.next ? `, prochain : « ${r.next} »` : ''}.</p></section>
     ${logs.length ? `<section><h2>Dernières activités</h2><ul class="list">${logs.map(l => `<li><button class="item" data-a="hlog" data-id="${l.id}"><span class="dot t-${l.type}">${ico('ok')}</span><span class="grow"><h3>${TYPES[l.type].name}</h3><span class="sm dim">${short(l.date)}${l.min ? `, ${l.min} min` : ''}</span></span>${l.prs?.length ? `<span class="tag y">${l.prs.length} record${l.prs.length > 1 ? 's' : ''}</span>` : ''}${ico('d', 's')}</button></li>`).join('')}</ul></section>` : ''}`,
@@ -75,7 +75,7 @@ function jumpSheet() {
   sheet('Mesurer ta détente', () => {
     const sec = S.jump.kind === 'sec', log = M.jumps(S);
     const cm = Math.round((mz.touch - mz.reach) * 10) / 10;
-    return `${kinds()}<ol class="cues" style="margin-top:10px"><li><b>1</b><span>Debout contre un mur, pieds à plat, lève le bras au plus haut : c’est ton allonge.</span></li><li><b>2</b><span>${sec ? 'Sans aucun pas d’élan : flexion rapide, lance les bras, touche le plus haut possible.' : 'Prends ton élan de smash et touche le plus haut possible.'} Un peu de magnésie aide à voir la marque.</span></li><li><b>3</b><span>Garde le meilleur de 3 essais, toujours à l’échauffement d’une séance jambes.</span></li></ol>
+    return `${kinds()}<ol class="cues" style="margin-top:10px"><li><b>1</b><span>Debout contre un mur, pieds à plat, lève le bras au plus haut : c’est ton allonge.</span></li><li><b>2</b><span>${sec ? 'Sans aucun pas d’élan : flexion rapide, lance les bras, touche le plus haut possible.' : 'Prends ton élan de smash et touche le plus haut possible.'} Un peu de magnésie aide à voir la marque.</span></li><li><b>3</b><span>Garde le meilleur de 3 essais, toujours au même moment : juste après l’échauffement du full body C.</span></li></ol>
       <div class="two" style="margin-top:14px">${stepper('mreach', 'mreach', fmt(mz.reach), 'allonge, en cm')}${stepper('mtouch', 'mtouch', fmt(mz.touch), 'touche, en cm')}</div>
       <p style="text-align:center;margin:18px 0 6px">Détente<br><strong class="n" style="font-size:54px;line-height:1">${cm > 0 ? fmt(cm) : '–'} cm</strong></p>
       <label class="f">Hauteur de ton filet</label>${seg('mnet', S.jump.net, [[224, '2,24 m'], [235, '2,35 m'], [243, '2,43 m']])}
@@ -93,9 +93,9 @@ export function goalSheet(init = {}) {
   gz = { type: 'charge', ex: def, kg: p.kg, reps: p.reps, cm: (M.jumpNow(S) ?? 50) + 4, txt: '', by: fins[fins.length - 1][0], ...init };
   sheet('Nouvel objectif', () => {
     const v = gz.type === 'charge' ? M.verdict(S, gz.ex, gz.kg, gz.reps, gz.by, t) : null, r = gz.type === 'charge' && M.refOf(S, gz.ex);
-    const opts = MUSCU.map(k => `<optgroup label="${TYPES[k].name}">${[...new Set(SEANCES[k].slots.flatMap(s => Array.isArray(s.ex) ? [] : [s.ex, ...(EX[s.ex].alt || [])]))].filter(id => EX[id].kind === 'load').map(id => `<option value="${id}" ${id === gz.ex ? 'selected' : ''}>${EX[id].name}</option>`).join('')}</optgroup>`).join('');
+    const opts = MUSCU.map(k => `<optgroup label="${TYPES[k].name}">${[...new Set(SEANCES[k].slots.flatMap(s => Array.isArray(s.ex) ? [] : [s.ex, ...(EX[s.ex].alt || [])]))].filter(id => EX[id].kind === 'load' && !EX[id].hors).map(id => `<option value="${id}" ${id === gz.ex ? 'selected' : ''}>${EX[id].name}</option>`).join('')}</optgroup>`).join('');
     return `${seg('gtype', gz.type, [['charge', 'Charge'], ['detente', 'Détente'], ['libre', 'Libre']])}
-      ${gz.type === 'charge' ? `<label class="f" for="gex">Exercice</label><select class="in" id="gex" data-c="gex">${opts}</select><div class="two kr" style="margin-top:16px">${stepper('gkg', 'gkg', fmt(gz.kg), 'kg')}${stepper('greps', 'greps', gz.reps, 'répétitions', 'numeric')}</div>` : ''}
+      ${gz.type === 'charge' ? `<label class="f" for="gex">Exercice</label><select class="in" id="gex" data-c="gex">${opts}</select><div class="two kr" style="margin-top:16px">${stepper('gkg', 'gkg', fmt(gz.kg), EX[gz.ex].unit ? `kg ${EX[gz.ex].unit}` : 'kg')}${stepper('greps', 'greps', gz.reps, 'répétitions', 'numeric')}</div>` : ''}
       ${gz.type === 'detente' ? `<div style="max-width:220px;margin:18px auto 0">${stepper('gcm', 'gcm', fmt(gz.cm), `cm, ${DET[S.jump.kind].toLowerCase()}`)}</div>` : ''}
       ${gz.type === 'libre' ? `<label class="f" for="gtxt">Ton objectif</label><input class="in" id="gtxt" data-i="gtxt" maxlength="60" value="${esc(gz.txt)}" placeholder="10 tractions d’affilée, dormir 8 h…">` : ''}
       <label class="f" for="gby">Pour quand</label><div class="wrapr">${fins.map(([d, l]) => `<button class="chip" data-a="gfin" data-v="${d}" aria-pressed="${gz.by === d}">${l}</button>`).join('')}</div><input class="in" id="gby" type="date" style="margin-top:8px" data-c="gby" min="${t}" value="${gz.by}">

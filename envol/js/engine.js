@@ -1,18 +1,29 @@
 // Le moteur : RM théorique, objectifs de chaque semaine, adaptation, analyse du planning, points.
 // Fonctions pures : elles reçoivent l'état « s » et ne modifient que ce qui est documenté.
-import { EX, SEANCES, NIVEAUX, MUSCU, RANGS, BADGES } from './data.js';
+import { EX, SEANCES, NIVEAUX, MUSCU, TYPES, JOURS, RANGS, BADGES, estMuscu } from './data.js';
 import { add, diff, monday } from './dates.js';
 
 /* ---------- RM théorique (formule d'Epley) ---------- */
 export const rm = (total, n) => n <= 1 ? total : total * (1 + n / 30);
 export const inv = (e1, n) => n <= 1 ? e1 : e1 / (1 + n / 30);
 const poids = s => s.profile.bw || 75;
-const lest = (s, ex) => ex.bw ? poids(s) : 0;
-// e1 est toujours la charge totale (poids du corps compris pour tractions et dips).
-export const e1Of = (s, ex, kg, reps, rir = 0) => rm(kg + lest(s, ex), reps + rir);
-const snap = (x, step, mode = 'round') => Math[mode](x / step + (mode === 'floor' ? 1e-6 : 0)) * step;
-export const chargeFor = (s, ex, e1, n, mode = 'floor') => Math.max(ex.bw ? 0 : ex.step, snap(inv(e1, n) - lest(s, ex), ex.step, mode));
-export const rmShown = (s, ex, e1) => Math.max(0, e1 - lest(s, ex));
+// Charge réellement soulevée : poids du corps compris pour tractions et dips, moins l'aide sur une machine assistée.
+export const total = (s, ex, kg) => ex.aide ? Math.max(1, poids(s) - kg) : kg + (ex.bw ? poids(s) : 0);
+// e1 est toujours calculé sur cette charge totale.
+export const e1Of = (s, ex, kg, reps, rir = 0) => rm(total(s, ex, kg), reps + rir);
+const snap = (x, step, mode = 'round') => Math[mode](x / step + (mode === 'floor' ? 1e-6 : mode === 'ceil' ? -1e-6 : 0)) * step;
+// Ce qu'il faut régler sur la barre ou la machine pour soulever « tot ».
+const reglage = (s, ex, tot, mode = 'round') => ex.aide
+  ? Math.min(snap(poids(s) * 0.85, ex.step, 'floor'), Math.max(0, snap(poids(s) - tot, ex.step, { floor: 'ceil', ceil: 'floor', round: 'round' }[mode])))
+  : Math.max(ex.bw ? 0 : ex.step, snap(tot - (ex.bw ? poids(s) : 0), ex.step, mode));
+// Un cran plus dur (n = 1) ou plus facile (n = -1).
+export const cran = (ex, kg, n = 1) => ex.aide ? Math.max(0, kg - n * ex.step) : Math.max(ex.bw ? 0 : ex.step, kg + n * ex.step);
+const allege = (s, ex, kg) => ex.aide ? Math.min(reglage(s, ex, 1), cran(ex, kg, -1)) : cran(ex, kg, -1);
+export const aussiDur = (ex, kg, ref) => ex.aide ? kg <= ref : kg >= ref;
+export const kgTxt = (ex, kg) => ex.bw && !kg ? 'poids du corps' : `${fmt(kg)} kg${ex.aide ? ' d’aide' : ''}`;
+export const chargeFor = (s, ex, e1, n, mode = 'floor') => reglage(s, ex, inv(e1, n), mode);
+// Sur une machine assistée on montre la charge soulevée : arrivée au poids du corps, l'aide ne sert plus.
+export const rmShown = (s, ex, e1) => ex.aide ? e1 : Math.max(0, e1 - (ex.bw ? poids(s) : 0));
 
 /* ---------- Semaines du programme ---------- */
 export function weekInfo(s, dateKey) {
@@ -28,13 +39,16 @@ export const mondayOf = (s, n, dateKey) => add(s.start, ((weekInfo(s, dateKey).c
 
 /* ---------- Référence d'un exercice ---------- */
 export const hist = (s, id) => s.lifts[id] || [];
+// Famille d'un exercice : le mouvement de référence au bout de la chaîne, et le rapport avec lui.
+const famille = id => { let k = 1; while (EX[id].from) { k *= EX[id].from[1]; id = EX[id].from[0]; } return { base: id, k }; };
 export function refOf(s, id) {
-  const ex = EX[id], h = hist(s, id);
+  const h = hist(s, id);
   if (h.length) { const l = h[h.length - 1]; return { e1: l.e1, date: l.d, est: false }; }
-  let total;
-  if (ex.coef) total = poids(s) * ex.coef[{ deb: 0, inter: 1, conf: 2 }[s.profile.level]];
-  else total = refOf(s, ex.from[0]).e1 / (hist(s, ex.from[0]).length ? 1 : 0.9) * ex.from[1];
-  return { e1: total * 0.9, date: null, est: true };   // départ volontairement prudent
+  // Sans donnée, on part d'un gros mouvement voisin déjà renseigné : la référence d'abord, sinon le plus récent.
+  const { base, k } = famille(id), voisins = Object.keys(s.lifts).filter(x => EX[x] && hist(s, x).length && (x === base || EX[x].range?.[1] <= 8) && famille(x).base === base);
+  const v = voisins.includes(base) ? base : voisins.sort((a, b) => hist(s, a).at(-1).d < hist(s, b).at(-1).d ? 1 : -1)[0];
+  const e = v ? hist(s, v).at(-1).e1 / famille(v).k : poids(s) * EX[base].coef[{ deb: 0, inter: 1, conf: 2 }[s.profile.level]];
+  return { e1: e * k * 0.9, date: null, est: true };   // départ volontairement prudent
 }
 
 /* ---------- Rythme de progression ---------- */
@@ -56,7 +70,7 @@ export function verdict(s, id, kg, reps, by, dateKey) {
   if (need <= 0.0002) return { k: 'fait', txt: 'Tu y es déjà d’après tes données : vise plus haut.' , possible };
   if (need <= base * 1.1) return { k: 'ok', txt: 'Réaliste à ton rythme.', possible };
   if (need <= base * 1.6) return { k: 'dur', txt: 'Ambitieux, mais jouable si tu ne rates pas de séance.', possible };
-  return { k: 'non', txt: `Trop rapide pour cette date. À ton rythme, vise plutôt ${fmt(possible)} kg × ${reps}.`, possible };
+  return { k: 'non', txt: `Trop rapide pour cette date. À ton rythme, vise plutôt ${kgTxt(EX[id], possible)} × ${reps}.`, possible };
 }
 
 /* ---------- Prescription d'une semaine ---------- */
@@ -81,23 +95,29 @@ export function target(s, id, pr, w, dateKey, ahead = 0) {
   const ex = EX[id], r = refOf(s, id), lo = ex.range[0], hi = ex.range[1];
   const since = r.date ? Math.max(0, Math.floor(diff(monday(r.date), monday(dateKey)) / 7)) : 0;
   const e = r.e1 * Math.pow(1 + rateFor(s, id, dateKey), Math.min(2, since) + ahead);
-  const repsAt = kg => 30 * (e / (kg + lest(s, ex)) - 1) - pr.rir;
-  let kg = Math.max(ex.bw ? 0 : ex.step, snap(inv(e, pr.reps + pr.rir) - lest(s, ex), ex.step));
-  if (repsAt(kg) < lo - 0.3 && kg > (ex.bw ? 0 : ex.step)) kg -= ex.step;
+  const repsAt = kg => 30 * (e / total(s, ex, kg) - 1) - pr.rir;
+  let kg = reglage(s, ex, inv(e, pr.reps + pr.rir));
+  if (repsAt(kg) < lo - 0.3) kg = allege(s, ex, kg);
   let reps = pr.reps;
-  if (!w.deload) reps = Math.max(ex.bw ? 1 : lo, Math.min(hi, Math.round(repsAt(kg) - 0.15)));
+  if (!w.deload) reps = Math.max(ex.bw && !ex.aide ? 1 : lo, Math.min(hi, Math.round(repsAt(kg) - 0.15)));
   return { kg, reps, rir: pr.rir, est: r.est, e };
 }
 
 // Exercice d'un emplacement : choix perso d'abord, sinon celui du programme.
 export const slotEx = (s, slot, w) => s.swaps[slot.id] && EX[s.swaps[slot.id]] ? s.swaps[slot.id] : Array.isArray(slot.ex) ? slot.ex[w.bloc] : slot.ex;
 
+// Tous les emplacements où un exercice est prévu : un remplacement s'applique partout à la fois.
+export const slotsDe = (s, id, w) => MUSCU.flatMap(t => SEANCES[t].slots).filter(sl => slotEx(s, sl, w) === id);
+export function remplacer(s, de, par, w) {
+  for (const sl of slotsDe(s, de, w)) if (sl.ex === par) delete s.swaps[sl.id]; else s.swaps[sl.id] = par;
+}
+
 // today : permet d'afficher une séance future avec la progression prévue d'ici là.
 export function buildSession(s, type, dateKey, today = dateKey) {
   const w = weekInfo(s, dateKey), ahead = Math.max(0, diff(monday(today), monday(dateKey)) / 7);
   const items = SEANCES[type].slots.map(slot => {
     const id = slotEx(s, slot, w), ex = EX[id], pr = presc(slot, ex, w);
-    return { slot: slot.id, ex: id, ss: slot.ss || null, main: !!slot.main, ...pr, ...(ex.kind === 'load' ? target(s, id, pr, w, ahead ? today : dateKey, ahead) : {}) };
+    return { slot: slot.id, ex: id, ss: slot.ss || null, main: !!slot.main, doux: !!slot.doux, ...pr, ...(ex.kind === 'load' ? target(s, id, pr, w, ahead ? today : dateKey, ahead) : {}) };
   });
   return { type, week: w, items, minutes: minutes(items), why: SEANCES[type].why, warm: SEANCES[type].warm };
 }
@@ -150,7 +170,7 @@ export function learn(s, it, sets, d, deload) {
     const r = rirOf(x.feel, it.rir);
     let raw = e1Of(s, ex, x.kg, x.reps, r);
     // Objectif tenu comme prévu : la progression planifiée est acquise, même si l'arrondi des disques la masque.
-    if (it.e && !it.est && x.feel >= 1 && x.kg >= it.kg && x.reps >= it.reps) raw = Math.max(raw, it.e);
+    if (it.e && !it.est && x.feel >= 1 && aussiDur(ex, x.kg, it.kg) && x.reps >= it.reps) raw = Math.max(raw, it.e);
     perf = Math.max(perf, e1Of(s, ex, x.kg, x.reps)); somme += raw;
     if (!best || raw > best.raw) best = { kg: x.kg, reps: x.reps, rir: r, raw };
   }
@@ -178,9 +198,9 @@ export function baseline(s, id, dateKey) {
 export function perfAt(s, ex, e) {
   const [lo, hi] = ex.range;
   let kg = chargeFor(s, ex, e, hi, 'round');
-  let reps = Math.floor(30 * (e / (kg + lest(s, ex)) - 1) + 0.05);
-  if (reps < lo && kg > ex.step) { kg -= ex.step; reps = Math.floor(30 * (e / (kg + lest(s, ex)) - 1) + 0.05); }
-  return { kg, reps: Math.max(ex.bw ? 1 : lo, Math.min(hi, reps)) };
+  const n = () => Math.floor(30 * (e / total(s, ex, kg) - 1) + 0.05);
+  if (n() < lo) kg = allege(s, ex, kg);
+  return { kg, reps: Math.max(ex.bw && !ex.aide ? 1 : lo, Math.min(hi, n())) };
 }
 export function paliers(s, id, dateKey) {
   const b = baseline(s, id, dateKey), ex = EX[id], rate = baseRate(s), now = refOf(s, id);
@@ -189,7 +209,7 @@ export function paliers(s, id, dateKey) {
   const steps = [4, 8, 12].map(n => {
     let t = perfAt(s, ex, e0 * Math.pow(1 + rate, Math.max(1, n - n0)));
     // Un palier doit toujours demander plus que le précédent.
-    if (e1Of(s, ex, t.kg, t.reps) <= last.e + 1e-6) t = last.reps < ex.range[1] ? { kg: last.kg, reps: last.reps + 1 } : { kg: last.kg + ex.step, reps: ex.range[0] };
+    if (e1Of(s, ex, t.kg, t.reps) <= last.e + 1e-6) t = last.reps < ex.range[1] || (ex.aide && !last.kg) ? { kg: last.kg, reps: last.reps + 1 } : { kg: cran(ex, last.kg), reps: ex.range[0] };
     while (e1Of(s, ex, t.kg, t.reps) <= last.e + 1e-6) t.reps++;
     last = { ...t, e: e1Of(s, ex, t.kg, t.reps) };
     return { n, ...t, ok: !now.est && now.e1 >= last.e * 0.999 };
@@ -234,29 +254,44 @@ const HEURE = { matin: 10, aprem: 15, soir: 20 };
 const heures = (a, b) => ((b.day - a.day) * 24 + HEURE[b.moment] - HEURE[a.moment] + 168) % 168;
 export function analyse(plan) {
   const out = []; let cost = 0;
-  const legs = plan.filter(a => a.type === 'legs'), vol = plan.filter(isVolley), mus = plan.filter(a => MUSCU.includes(a.type));
-  const quoi = v => v.type === 'match' ? 'un match' : 'le volley';
-  for (const l of legs) for (const v of vol) {
-    const k = v.type === 'match' ? 1.5 : 1;
-    if (v.day === l.day) { cost += 100 * k; out.push({ k: 'non', txt: `Jambes et ${v.type === 'match' ? 'match' : 'volley'} le même jour : tu sauteras moins haut et les genoux encaissent double.` }); }
-    else if (gap(l, v) <= 4) { cost += 60 * k; out.push({ k: 'dur', txt: `Jambes la veille d’${v.type === 'match' ? 'un match' : 'un volley'} : les courbatures arrivent pile pour ${quoi(v)}.` }); }
-    else if (gap(l, v) <= 6) cost += 8 * k;
+  const vol = plan.filter(isVolley), mus = plan.filter(a => MUSCU.includes(a.type)), legs = mus.filter(a => TYPES[a.type].jambes === 2);
+  const quoi = v => v.type === 'match' ? 'un match' : 'un volley';
+  for (const m of mus) {
+    const j = TYPES[m.type].jambes;
+    for (const v of vol) {
+      const k = v.type === 'match' ? 1.5 : 1;
+      if (v.day === m.day) {
+        cost += [30, 50, 100][j] * k;
+        out.push(j === 2 ? { k: 'non', txt: `Jambes lourdes et ${v.type === 'match' ? 'match' : 'volley'} le même jour : tu sauteras moins haut et les genoux encaissent double.` }
+          : { k: 'dur', txt: `Full body et ${v.type === 'match' ? 'match' : 'volley'} le même jour : tu feras les deux à moitié. Change de jour si tu peux.` });
+      } else if (gap(m, v) <= 4) {
+        cost += [0, 6, 60][j] * k;
+        if (j === 2) out.push({ k: 'dur', txt: `Jambes lourdes la veille d’${quoi(v)} : les courbatures arrivent pile au mauvais moment.` });
+        else if (v.type === 'match') out.push({ k: 'info', txt: 'Full body la veille d’un match : enlève une série par exercice pour arriver frais.' });
+      } else if (gap(m, v) <= 6 && j === 2) cost += 8 * k;
+    }
+    // Entre deux volleys, la séance aux jambes légères est la mieux placée.
+    if (j && vol.some(v => v.day !== m.day && gap(m, v) <= 4) && vol.some(v => v.day !== m.day && gap(v, m) <= 4)) cost += 5 * j;
   }
-  const haut = mus.filter(a => a.type !== 'legs');
-  for (const x of haut) for (const y of haut) if (x !== y && x.day !== y.day && gap(x, y) <= 4) { cost += 25; out.push({ k: 'dur', txt: 'Deux séances du haut du corps deux jours de suite : laisse 48 h entre les deux pour pousser aussi fort la deuxième fois.' }); }
-  for (const p of haut) for (const v of vol) if (v.type === 'match' && gap(p, v) <= 4) { cost += 12; out.push({ k: 'info', txt: 'Haut du corps la veille d’un match : tes épaules seront un peu lourdes au service et au smash.' }); }
+  for (const x of mus) for (const y of mus) if (x !== y && x.day !== y.day) {
+    if (gap(x, y) <= 4) { cost += 25; out.push({ k: 'dur', txt: 'Deux full body deux jours de suite : les mêmes muscles n’ont pas le temps de récupérer. Laisse au moins un jour entre les deux.' }); }
+    else if (gap(x, y) === 5) {
+      const bien = TYPES[x.type].jambes === 2 && TYPES[y.type].jambes < 2; cost += bien ? 2 : 8;
+      out.push({ k: 'info', txt: `Environ ${heures(x, y)}\u00a0h entre ${JOURS[x.day].toLowerCase()} et ${JOURS[y.day].toLowerCase()} : ${bien ? 'ça passe, parce que la première séance charge surtout les jambes et la suivante le haut du corps' : 'c’est un peu court pour les mêmes muscles'}. Un jour de repos entre les deux, c’est encore mieux si ton emploi du temps le permet.` });
+    }
+  }
   const days = {}; for (const m of mus) days[m.day] = (days[m.day] || 0) + 1;
   for (const d in days) if (days[d] > 1) { cost += 40; out.push({ k: 'dur', txt: 'Deux séances de muscu le même jour : la seconde sera bâclée.' }); }
   const used = new Set(plan.map(a => a.day)).size;
   if (used === 7) { cost += 15; out.push({ k: 'dur', txt: 'Aucun jour de repos complet : garde-en au moins un, c’est là que le muscle se construit.' }); }
   if (legs.length && vol.length && !out.some(o => o.k === 'non' || o.k === 'dur')) {
     const h = Math.min(...legs.flatMap(l => vol.map(v => heures(l, v))));
-    out.unshift({ k: 'ok', txt: `Jambes bien placées : environ ${h} h de récupération avant le prochain volley.` });
+    out.unshift({ k: 'ok', txt: `Jambes lourdes bien placées : environ ${h}\u00a0h de récupération avant le prochain volley.` });
   }
   const seen = new Set();
   return { cost, notes: out.filter(o => !seen.has(o.txt) && seen.add(o.txt)) };
 }
-// Garde les créneaux de muscu et cherche le meilleur ordre Haut A / Haut B / Jambes.
+// Garde les créneaux de muscu et cherche le meilleur ordre des trois séances.
 export function optimise(plan) {
   const mus = plan.filter(a => MUSCU.includes(a.type));
   if (mus.length < 2) return null;
@@ -280,11 +315,11 @@ export function volume(s, dateKey) {
   }
   return v;
 }
-export const tonnage = (s, items) => items.reduce((a, it) => a + (EX[it.ex].kind === 'load' ? it.sets.reduce((b, x) => b + (x.kg + lest(s, EX[it.ex])) * x.reps * (/par (haltère|côté)/.test(EX[it.ex].unit || '') ? 2 : 1), 0) : 0), 0);
+export const tonnage = (s, items) => items.reduce((a, it) => a + (EX[it.ex].kind === 'load' ? it.sets.reduce((b, x) => b + total(s, EX[it.ex], x.kg) * x.reps * (/par (haltère|côté)/.test(EX[it.ex].unit || '') ? 2 : 1), 0) : 0), 0);
 
 export function weekStats(s, mon) {
   const plan = planFor(s, mon), done = plan.filter(a => isDone(s, mon, a));
-  return { plan, done: done.length, total: plan.length, full: plan.length > 0 && done.length === plan.length, muscu: new Set(s.logs.filter(l => MUSCU.includes(l.type) && monday(l.date) === mon).map(l => l.type)).size === 3 };
+  return { plan, done: done.length, total: plan.length, full: plan.length > 0 && done.length === plan.length, muscu: new Set(s.logs.filter(l => estMuscu(l.type) && monday(l.date) === mon).map(l => TYPES[l.type].ancien || l.type)).size === 3 };
 }
 // Semaines d'affilée avec les trois séances (la semaine en cours ne casse rien).
 export function streak(s, today) {
@@ -305,7 +340,7 @@ export function rang(p) {
   return { i, name: RANGS[i][1], next: next ? next[1] : null, left: next ? next[0] - p : 0, pct: next ? (p - RANGS[i][0]) / (next[0] - RANGS[i][0]) : 1 };
 }
 export function badges(s, today) {
-  const ms = s.logs.filter(l => MUSCU.includes(l.type)), j = s.jump.log, gain = Math.max(0, ...['sec', 'elan'].filter(k => jumps(s, k).length).map(k => jumpBest(s, k) - jumps(s, k)[0].cm));
+  const ms = s.logs.filter(l => estMuscu(l.type)), j = s.jump.log, gain = Math.max(0, ...['sec', 'elan'].filter(k => jumps(s, k).length).map(k => jumpBest(s, k) - jumps(s, k)[0].cm));
   const ok = {
     first: ms.length > 0, ten: ms.length >= 10, pr1: ms.some(l => (l.prs || []).length),
     week: [...new Set(s.logs.map(l => monday(l.date)))].some(m => weekStats(s, m).full),

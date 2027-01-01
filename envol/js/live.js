@@ -38,8 +38,8 @@ function enter(o) {
   l.draft = { kg: it.kg ?? 0, reps: it.reps, feel: it.test && it.done.length === it.sets - 1 ? 0 : 1 };
   if (load(it) && prev) {
     const ex = EX[it.ex]; l.draft.kg = prev.kg;
-    if (!l.week.deload && prev.feel === 2 && prev.reps >= it.reps) { l.draft.kg = prev.kg + ex.step; l.hint = `C’était facile : on passe à ${fmt(l.draft.kg)} kg.`; }
-    else if (prev.feel === 0 && prev.reps < it.reps - 1 && prev.kg > ex.step) { l.draft.kg = prev.kg - ex.step; l.hint = `On baisse à ${fmt(l.draft.kg)} kg pour garder de belles répétitions.`; }
+    if (!l.week.deload && prev.feel === 2 && prev.reps >= it.reps) { l.draft.kg = M.cran(ex, prev.kg); if (l.draft.kg !== prev.kg) l.hint = `C’était facile : on passe à ${M.kgTxt(ex, l.draft.kg)}.`; }
+    else if (prev.feel === 0 && prev.reps < it.reps - 1 && (ex.aide || prev.kg > ex.step)) { l.draft.kg = M.cran(ex, prev.kg, -1); l.hint = `On passe à ${M.kgTxt(ex, l.draft.kg)} pour garder de belles répétitions.`; }
   }
 }
 function lastTime(id) {
@@ -77,7 +77,7 @@ const vanes = () => `<div class="vanes" aria-hidden="true">${L().items.map((it, 
 function top(mid) { return `<div class="head"><button class="ib" data-a="lquit" aria-label="Quitter">${ico('x')}</button><span class="mid">${mid}</span><button class="ib" data-a="llist" aria-label="Toute la séance">${ico('liste')}</button></div>${vanes()}`; }
 function what(o) {
   const it = L().items[o.i], ex = EX[it.ex], n = `Série ${it.done.length + 1} sur ${it.sets}`;
-  return load(it) ? `${n}, ${ex.bw && !it.kg ? 'poids du corps' : fmt(it.done.length ? it.done[it.done.length - 1].kg : it.kg) + ' kg'} × ${it.reps}` : `${n}, ${it.reps} répétitions`;
+  return load(it) ? `${n}, ${M.kgTxt(ex, it.done.length ? it.done[it.done.length - 1].kg : it.kg)} × ${it.reps}` : `${n}, ${it.reps} répétitions`;
 }
 
 route('live', () => {
@@ -104,10 +104,10 @@ route('live', () => {
   const it = l.items[l.cur.i], ex = EX[it.ex], d = l.draft, prev = lastTime(it.ex), test = it.test && l.cur.k === it.sets - 1;
   return { full: true, bar: '#1B3FD6', html: `<div class="live">${top(`Série ${l.cur.k + 1} sur ${it.sets}${it.ss ? ', superset' : ''}`)}
     <h1>${ex.name}</h1><p class="dim">${ex.eq}${load(it) ? `. Repos ${mmss(it.rest)}` : ''}</p>
-    <div class="goal n">${load(it) ? `${ex.bw && !it.kg ? '' : `${fmt(d.kg)}<small>kg ×</small>`}${test ? 'max' : it.reps}${ex.bw && !it.kg ? '<small>répétitions</small>' : ''}` : `${it.reps}<small>${ex.id !== 'pogo' && ex.id !== 'corde' ? 'sauts' : 'répétitions'}</small>`}</div>
-    <p>${load(it) ? test ? 'Série test : autant de répétitions propres que possible. Fais-toi assurer.' : it.est && !it.done.length ? `Première fois : trouve la charge qui te laisse ${it.rir || 'zéro'} répétition${it.rir > 1 ? 's' : ''} en réserve.` : it.rir ? `Arrête-toi avec ${it.rir} répétition${it.rir > 1 ? 's' : ''} en réserve.` : 'Va jusqu’à la dernière répétition propre.' : 'Chaque répétition à pleine vitesse.'}</p>${load(it) ? '' : `<ul class="cues" style="margin-top:10px;--good:currentColor">${ex.cues.map(c => `<li>${ico('ok')}<span>${c}</span></li>`).join('')}</ul>`}
+    <div class="goal n">${load(it) ? `${ex.bw && !d.kg ? '' : `${fmt(d.kg)}<small>kg${ex.aide ? ' d’aide' : ''} ×</small>`}${test ? 'max' : it.reps}${ex.bw && !d.kg ? '<small>répétitions</small>' : ''}` : `${it.reps}<small>${ex.id !== 'pogo' && ex.id !== 'corde' ? 'sauts' : 'répétitions'}</small>`}</div>
+    <p>${load(it) ? test ? 'Série test : autant de répétitions propres que possible. Fais-toi assurer.' : it.est && !it.done.length ? `Première fois : trouve ${ex.aide ? 'l’aide' : 'la charge'} qui te laisse ${it.rir || 'zéro'} répétition${it.rir > 1 ? 's' : ''} en réserve.` : it.doux && it.rir ? `Jambes légères avant le volley : garde ${it.rir} répétition${it.rir > 1 ? 's' : ''} en réserve.` : it.rir ? `Arrête-toi avec ${it.rir} répétition${it.rir > 1 ? 's' : ''} en réserve.` : 'Va jusqu’à la dernière répétition propre.' : 'Chaque répétition à pleine vitesse.'}</p>${load(it) ? '' : `<ul class="cues" style="margin-top:10px;--good:currentColor">${ex.cues.map(c => `<li>${ico('ok')}<span>${c}</span></li>`).join('')}</ul>`}
     ${l.hint ? `<p class="hint" style="margin-top:10px">${ico('haut', 's')}<span>${l.hint}</span></p>` : prev && load(it) ? `<p class="dim sm" style="margin-top:8px">Dernière fois : ${prev.map(serie).join(', ')}</p>` : ''}
-    <div class="wrapr" style="margin-top:14px"><button class="chip" data-a="ltech">${ico('info', 's')}Technique</button><button class="chip" data-a="lswap">${ico('swap', 's')}Machine prise ?</button></div>
+    <div class="wrapr" style="margin-top:14px"><button class="chip" data-a="ltech">${ico('info', 's')}Technique</button><button class="chip" data-a="lswap">${ico('swap', 's')}Remplacer</button></div>
     <div class="place"><button data-a="ltech" aria-label="Voir le mouvement en grand">${scene(it.ex, true)}</button></div>
     <div class="foot">${load(it) ? `<div class="box"><div class="two kr">${stepper('lkg', 'lkg', fmt(d.kg), ex.unit ? `kg ${ex.unit}` : 'kg')}${stepper('lreps', 'lreps', d.reps, 'répétitions', 'numeric')}</div>
       <div style="margin-top:12px">${seg('lfeel', d.feel, [[2, 'Facile'], [1, 'Comme prévu'], [0, 'À fond']])}</div></div>` : ''}
@@ -174,14 +174,14 @@ act({
   lskiprest: () => { enter(L().rest.next); redo(); },
   ltech: () => { const ex = curEx(); relancer(ex.id); sheet(ex.name, () => fiche(ex), () => animer()); },
   lswap: () => {
-    const it = L().items[L().cur.i], ids = [...new Set([...(EX[it.ex].alt || []), ...Object.keys(EX).filter(k => EX[k].alt?.includes(it.ex))])];
+    const it = L().items[L().cur.i], ids = [...new Set([...(EX[it.ex].alt || []), ...Object.keys(EX).filter(k => EX[k].alt?.includes(it.ex))])].filter(k => !EX[k].hors);
     sheet('Remplacer par', () => `<p class="dim" style="margin-bottom:8px">La charge est recalculée pour l’exercice choisi.</p><ul class="list">${ids.map(id => `<li><button class="item" data-a="ldoswap" data-ex="${id}">${vignette(id)}<span class="grow"><h3>${EX[id].name}</h3><span class="sm dim">${EX[id].eq}</span></span>${ico('d')}</button></li>`).join('')}</ul>
       <button class="switch" data-a="lkeep" role="switch" aria-checked="false"><span>Garder ce choix pour les prochaines séances</span><span class="sw"></span></button>`);
   },
   lkeep: (_, el) => el.setAttribute('aria-checked', String(el.getAttribute('aria-checked') !== 'true')),
   ldoswap: ({ ex: id }) => {
     const l = L(), it = l.items[l.cur.i], keep = $('[data-a=lkeep]')?.getAttribute('aria-checked') === 'true';
-    if (keep) S.swaps[it.slot] = id;
+    if (keep) M.remplacer(S, it.ex, id, M.weekInfo(S, l.date));
     swapItem(l, l.cur.i, id); close(); enter(nextOpenFrom(id)); redo(); toast(`${EX[id].name}, c’est noté`);
   },
   llist: () => sheet('Ta séance', () => `<ul class="list">${L().items.map((it, i) => `<li><button class="item" data-a="ljump" data-i="${i}" ${it.done.length >= it.sets ? 'disabled' : ''}><span class="dot t-${L().type} ${it.done.length >= it.sets || it.skip ? '' : 'todo'}">${it.done.length >= it.sets ? ico('ok') : ''}</span><span class="grow"><h3>${EX[it.ex].name}</h3><span class="sm dim">${it.skip ? 'Passé' : it.done.length ? it.done.map(x => x.kg === undefined ? x.reps : serie(x)).join(', ') : 'À faire'}</span></span><span class="n">${it.done.length}/${it.sets}</span></button></li>`).join('')}</ul>
@@ -206,7 +206,7 @@ function nextOpenFrom(id) { const i = L().items.findIndex(it => it.ex === id && 
 // Remplace l'exercice i ; les séries déjà faites restent dans la séance sous l'ancien nom.
 function swapItem(l, i, id) {
   const it = l.items[i], w = M.weekInfo(S, l.date), ex = EX[id], left = it.sets - it.done.length;
-  const base = { slot: it.slot, ex: id, ss: it.ss, main: it.main, rest: it.rest, sets: left, done: [], skip: false };
+  const base = { slot: it.slot, ex: id, ss: it.ss, main: it.main, doux: it.doux, rest: it.rest, sets: left, done: [], skip: false };
   const neu = ex.kind === 'plyo' ? { ...base, reps: it.reps } : { ...base, rir: it.rir, test: it.test, ...M.target(S, id, { reps: Math.min(ex.range[1], Math.max(ex.range[0], it.reps)), rir: it.rir }, w, l.date) };
   if (it.done.length) { it.sets = it.done.length; it.ss = null; l.items.splice(i + 1, 0, neu); } else l.items[i] = neu;
 }
