@@ -1,0 +1,134 @@
+// node --test envol/tests/
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { EX, SEANCES, MUSCU } from '../js/data.js';
+import { add } from '../js/dates.js';
+import { fresh } from '../js/store.js';
+import * as M from '../js/engine.js';
+
+const LUNDI = '2027-01-04';
+const etat = (level = 'inter') => { const s = fresh(LUNDI); s.profile = { level, bw: 75 }; return s; };
+
+test('RM théorique : 50 kg × 8 puis 60 kg × 8', () => {
+  const s = etat();
+  M.addManual(s, 'dc', 50, 8, LUNDI);
+  assert.ok(Math.abs(M.refOf(s, 'dc').e1 - 63.33) < 0.01);
+  assert.equal(M.chargeFor(s, EX.dc, M.refOf(s, 'dc').e1, 8), 50);
+  M.addManual(s, 'dc', 60, 8, add(LUNDI, 21));
+  assert.ok(Math.abs(M.refOf(s, 'dc').e1 - 76) < 0.01);
+  assert.equal(M.rm(100, 1), 100);
+});
+
+test('démarrage : en début de semaine on part tout de suite, sinon lundi prochain', () => {
+  assert.equal(fresh('2027-01-01').start, '2027-01-04');
+  assert.equal(fresh('2027-01-05').start, '2027-01-04');
+});
+
+test('semaines : blocs, allègement, test, cycle suivant', () => {
+  const s = etat();
+  const w = n => M.weekInfo(s, add(LUNDI, (n - 1) * 7));
+  assert.deepEqual([4, 8].map(n => w(n).deload), [true, true]);
+  assert.equal(w(12).test, true); assert.equal(w(12).deload, false);
+  assert.equal(w(13).n, 1); assert.equal(w(13).cycle, 2);
+  assert.equal(M.weekInfo(s, '2027-01-01').pre, true);
+});
+
+test('chaque séance, chaque semaine, chaque niveau : objectifs cohérents', () => {
+  for (const level of ['deb', 'inter', 'conf']) for (const known of [false, true]) {
+    const s = etat(level);
+    if (known) { M.addManual(s, 'dc', 60, 8, LUNDI); M.addManual(s, 'sq', 80, 8, LUNDI); M.addManual(s, 'tir', 55, 8, LUNDI); M.addManual(s, 'rdl', 80, 8, LUNDI); }
+    for (let n = 0; n < 12; n++) for (const t of MUSCU) {
+      const d = add(LUNDI, n * 7), b = M.buildSession(s, t, d);
+      assert.ok(b.minutes >= 40 && b.minutes <= 95, `${t} S${n + 1} : ${b.minutes} min`);
+      for (const it of b.items) {
+        const ex = EX[it.ex];
+        if (ex.kind === 'plyo') { assert.ok(it.sets > 0 && it.reps > 0); continue; }
+        assert.ok(it.kg >= ex.step, `${it.ex} ${it.kg}`);
+        assert.ok(Math.abs(it.kg / ex.step - Math.round(it.kg / ex.step)) < 1e-6);
+        assert.ok(it.reps >= ex.range[0] && it.reps <= ex.range[1], `${it.ex} ${it.reps}`);
+      }
+      assert.equal(M.order(b.items).length, b.items.reduce((a, i) => a + i.sets, 0));
+    }
+  }
+});
+
+test('mouvements principaux en 6 à 8 répétitions', () => {
+  for (const t of MUSCU) for (const sl of SEANCES[t].slots) if (sl.main) assert.deepEqual(EX[sl.ex].range, [6, 8]);
+});
+
+test('le programme monte quand tu réussis, s’ajuste quand c’est dur', () => {
+  const s = etat(); M.addManual(s, 'dc', 60, 8, LUNDI);
+  const debut = M.refOf(s, 'dc').e1;
+  for (let n = 0; n < 11; n++) {
+    const d = add(LUNDI, n * 7), b = M.buildSession(s, 'push', d), it = b.items.find(i => i.ex === 'dc');
+    M.learn(s, it, Array.from({ length: it.sets }, () => ({ kg: it.kg, reps: it.reps, feel: 1 })), d, b.week.deload);
+  }
+  const fin = M.refOf(s, 'dc').e1;
+  assert.ok(fin > debut * 1.02 && fin < debut * 1.15, `${debut} -> ${fin}`);
+  const r = M.learn(s, { ex: 'dc', kg: 65, reps: 7, rir: 1, e: 80 }, [{ kg: 40, reps: 6, feel: 0 }], add(LUNDI, 84), false);
+  assert.ok(r.apres >= fin * 0.969 && !r.record);
+});
+
+test('une seule série facile sur quatre ne fait pas bondir la charge', () => {
+  const s = etat(); M.addManual(s, 'dc', 60, 8, LUNDI);
+  const it = { ex: 'dc', kg: 60, reps: 6, rir: 2, e: 76.5 }, un = JSON.parse(JSON.stringify(s)), tout = JSON.parse(JSON.stringify(s));
+  const serie = feel => ({ kg: 60, reps: 6, feel });
+  const a = M.learn(un, it, [2, 1, 1, 1].map(serie), add(LUNDI, 7), false).apres, b = M.learn(tout, it, [2, 2, 2, 2].map(serie), add(LUNDI, 7), false).apres;
+  assert.ok(a > 76 && a < 76 * 1.035, String(a)); assert.ok(b > a);
+});
+
+test('une séance allégée ne fait jamais baisser la référence', () => {
+  const s = etat(); M.addManual(s, 'dc', 60, 8, LUNDI); const avant = M.refOf(s, 'dc').e1;
+  M.learn(s, { ex: 'dc', kg: 52.5, reps: 8, rir: 4, e: 77 }, [{ kg: 52.5, reps: 8, feel: 1 }], add(LUNDI, 21), true);
+  assert.equal(M.refOf(s, 'dc').e1, avant);
+});
+
+test('première séance sans donnée : on apprend directement la vraie charge', () => {
+  const s = etat(); assert.equal(M.refOf(s, 'hack').est, true);
+  M.learn(s, { ex: 'hack', kg: 80, reps: 8, rir: 3, est: true, e: 110 }, [{ kg: 120, reps: 8, feel: 1 }], LUNDI, false);
+  assert.ok(Math.abs(M.refOf(s, 'hack').e1 - M.rm(120, 11)) < 1e-9);
+});
+
+test('paliers : chaque étape demande plus que la précédente', () => {
+  for (const level of ['deb', 'inter', 'conf']) for (const [id, kg] of [['dc', 50], ['epm', 35], ['tir', 60], ['sq', 100], ['rowm', 50], ['trac', 5]]) {
+    const s = etat(level); M.addManual(s, id, kg, 8, LUNDI);
+    const p = M.paliers(s, id, LUNDI), e = x => M.e1Of(s, EX[id], x.kg, x.reps);
+    assert.deepEqual(p.start, { kg, reps: 8 });
+    const l = [p.start, ...p.steps].map(e);
+    for (let i = 1; i < 4; i++) assert.ok(l[i] > l[i - 1], `${level} ${id} ${JSON.stringify(p)}`);
+    assert.ok(l[3] < l[0] * 1.25, `${level} ${id} trop ambitieux ${JSON.stringify(p)}`);
+    assert.ok(p.steps.every(x => !x.ok));
+  }
+});
+
+test('record : battre vraiment une perf, pas une estimation', () => {
+  const s = etat(); M.addManual(s, 'dc', 60, 8, LUNDI);
+  const it = { ex: 'dc', kg: 60, reps: 6, rir: 2, e: 77 };
+  assert.equal(M.learn(s, it, [{ kg: 60, reps: 6, feel: 1 }], add(LUNDI, 7), false).record, false);
+  assert.equal(M.learn(s, it, [{ kg: 62.5, reps: 8, feel: 0 }], add(LUNDI, 14), false).record, true);
+});
+
+test('objectif perso : verdict et rythme adapté', () => {
+  const s = etat(); M.addManual(s, 'dc', 50, 8, LUNDI);
+  assert.equal(M.verdict(s, 'dc', 52.5, 8, add(LUNDI, 84), LUNDI).k, 'ok');
+  assert.equal(M.verdict(s, 'dc', 70, 8, add(LUNDI, 21), LUNDI).k, 'non');
+  s.goals.push({ id: 'g', type: 'charge', ex: 'dc', kg: 55, reps: 8, by: add(LUNDI, 70) });
+  assert.ok(M.rateFor(s, 'dc', LUNDI) > M.baseRate(s));
+});
+
+test('planning : la semaine type est saine, jambes la veille du volley non', () => {
+  const s = etat();
+  assert.equal(M.analyse(s.plan).notes[0].k, 'ok');
+  assert.match(M.analyse(s.plan).notes[0].txt, /58 h/);
+  assert.equal(M.optimise(s.plan), null);
+  const mauvais = s.plan.map(a => a.type === 'legs' ? { ...a, type: 'push' } : a.type === 'push' ? { ...a, type: 'legs' } : a);
+  assert.ok(M.analyse(mauvais).notes.some(n => n.k === 'dur'));
+  const mieux = M.optimise(mauvais);
+  assert.equal(mieux.find(a => a.type === 'legs').day, 6);
+});
+
+test('tractions : le poids du corps compte', () => {
+  const s = etat(); M.addManual(s, 'trac', 0, 8, LUNDI);
+  assert.ok(Math.abs(M.refOf(s, 'trac').e1 - 95) < 0.01);
+  assert.equal(M.chargeFor(s, EX.trac, 95, 8), 0);
+});

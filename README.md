@@ -63,3 +63,10 @@ atelier de prononciation avec score, objectifs de niveau et de prononciation.
 Adresse (après fusion dans `main`) : `https://dorianduvivier-dot.github.io/workout/japonais/`
 — à ajouter sur l'écran d'accueil comme les autres applis. Mode d'emploi (voix japonaise,
 micro…) : [`japonais/README.md`](japonais/README.md).
+
+## Envol — planning muscu et volley
+
+Le dossier [`envol/`](envol/) contient une application web installable : planning
+de la semaine modifiable, séances Push / Pull / Jambes guidées, pliométrie pour
+la détente, charges avec RM théorique et objectifs sur 12 semaines. Mode
+d'emploi : [`envol/README.md`](envol/README.md).
