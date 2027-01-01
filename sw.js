@@ -20,6 +20,8 @@ self.addEventListener('fetch', e => {
   if (url.pathname.includes('/volley/')) return;
   // /japonais/ est une autre appli (Hanasō) avec son propre service worker.
   if (url.pathname.includes('/japonais/')) return;
+  // /envol/ est une autre appli (planning muscu et volley) avec son propre service worker.
+  if (url.pathname.includes('/envol/')) return;
   e.respondWith(
     fetch(e.request, { cache: 'no-cache' })
       .then(res => { const copy = res.clone(); caches.open(VERSION).then(c => c.put(e.request, copy)); return res; })
