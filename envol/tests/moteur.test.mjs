@@ -39,7 +39,7 @@ test('chaque séance, chaque semaine, chaque niveau : objectifs cohérents', () 
     if (known) { M.addManual(s, 'dc', 60, 8, LUNDI); M.addManual(s, 'sq', 80, 8, LUNDI); M.addManual(s, 'tir', 55, 8, LUNDI); M.addManual(s, 'rdl', 80, 8, LUNDI); }
     for (let n = 0; n < 12; n++) for (const t of MUSCU) {
       const d = add(LUNDI, n * 7), b = M.buildSession(s, t, d);
-      assert.ok(b.minutes >= 40 && b.minutes <= 95, `${t} S${n + 1} : ${b.minutes} min`);
+      assert.ok(b.minutes >= 40 && b.minutes <= (t === 'legs' ? 80 : 75), `${t} S${n + 1} : ${b.minutes} min`);
       for (const it of b.items) {
         const ex = EX[it.ex];
         if (ex.kind === 'plyo') { assert.ok(it.sets > 0 && it.reps > 0); continue; }
@@ -52,6 +52,11 @@ test('chaque séance, chaque semaine, chaque niveau : objectifs cohérents', () 
   }
 });
 
+test('moins de sauts en semaine allégée et en semaine de test', () => {
+  const s = etat(), n = k => M.sauts(M.buildSession(s, 'legs', add(LUNDI, (k - 1) * 7)).items);
+  assert.ok(n(4) < n(3) && n(8) < n(7) && n(12) < n(11)); assert.ok(n(1) < n(5) && n(5) < n(9));
+});
+
 test('mouvements principaux en 6 à 8 répétitions', () => {
   for (const t of MUSCU) for (const sl of SEANCES[t].slots) if (sl.main) assert.deepEqual(EX[sl.ex].range, [6, 8]);
 });
@@ -60,7 +65,7 @@ test('le programme monte quand tu réussis, s’ajuste quand c’est dur', () =>
   const s = etat(); M.addManual(s, 'dc', 60, 8, LUNDI);
   const debut = M.refOf(s, 'dc').e1;
   for (let n = 0; n < 11; n++) {
-    const d = add(LUNDI, n * 7), b = M.buildSession(s, 'push', d), it = b.items.find(i => i.ex === 'dc');
+    const d = add(LUNDI, n * 7), b = M.buildSession(s, 'hautA', d), it = b.items.find(i => i.ex === 'dc');
     M.learn(s, it, Array.from({ length: it.sets }, () => ({ kg: it.kg, reps: it.reps, feel: 1 })), d, b.week.deload);
   }
   const fin = M.refOf(s, 'dc').e1;
@@ -121,10 +126,24 @@ test('planning : la semaine type est saine, jambes la veille du volley non', () 
   assert.equal(M.analyse(s.plan).notes[0].k, 'ok');
   assert.match(M.analyse(s.plan).notes[0].txt, /58 h/);
   assert.equal(M.optimise(s.plan), null);
-  const mauvais = s.plan.map(a => a.type === 'legs' ? { ...a, type: 'push' } : a.type === 'push' ? { ...a, type: 'legs' } : a);
+  const mauvais = s.plan.map(a => a.type === 'legs' ? { ...a, type: 'hautA' } : a.type === 'hautA' ? { ...a, type: 'legs' } : a);
   assert.ok(M.analyse(mauvais).notes.some(n => n.k === 'dur'));
   const mieux = M.optimise(mauvais);
   assert.equal(mieux.find(a => a.type === 'legs').day, 6);
+});
+
+test('haut du corps : chaque muscle deux fois par semaine, plus de 10 séries', () => {
+  const s = etat(), v = M.volume(s, LUNDI);
+  for (const m of ['chest', 'lats', 'delts', 'triceps', 'biceps']) {
+    assert.ok(v[m] >= 10, `${m} : ${v[m]}`);
+    for (const t of ['hautA', 'hautB']) assert.ok(M.buildSession(s, t, LUNDI).items.some(i => [...EX[i.ex].mus, ...EX[i.ex].sec].includes(m)), `${m} absent de ${t}`);
+  }
+});
+
+test('détente sèche et avec élan : deux suivis séparés', () => {
+  const s = etat(); s.jump.log = [{ d: LUNDI, cm: 50, k: 'sec' }, { d: LUNDI, cm: 62, k: 'elan' }, { d: add(LUNDI, 28), cm: 53, k: 'sec' }];
+  assert.equal(M.jumpNow(s), 53); assert.equal(M.jumpNow(s, 'elan'), 62); assert.equal(M.jumpPaliers(s, add(LUNDI, 28)).from, 50);
+  assert.ok(M.badges(s, LUNDI).includes('jump3'));
 });
 
 test('tractions : le poids du corps compte', () => {

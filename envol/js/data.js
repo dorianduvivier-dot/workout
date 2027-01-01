@@ -2,24 +2,24 @@
 
 // Types d'activité du planning.
 export const TYPES = {
-  push:   { name: 'Push', long: 'Push', sub: 'Pecs, épaules, triceps', muscu: true },
-  pull:   { name: 'Pull', long: 'Pull', sub: 'Dos, biceps, arrière d’épaule', muscu: true },
-  legs:   { name: 'Jambes', long: 'Jambes + détente', sub: 'Plio, cuisses, mollets, abdos', muscu: true },
+  hautA:  { name: 'Haut A', long: 'Haut du corps A', sub: 'Pecs et dos lourds, épaules, bras', muscu: true },
+  hautB:  { name: 'Haut B', long: 'Haut du corps B', sub: 'Dos en largeur, haut des pecs, bras', muscu: true },
+  legs:   { name: 'Jambes', long: 'Jambes + détente', sub: 'Sauts, cuisses, mollets, abdos', muscu: true },
   volley: { name: 'Volley', long: 'Volley', sub: 'Entraînement' },
   match:  { name: 'Match', long: 'Match', sub: 'Jour de match' },
   autre:  { name: 'Autre', long: 'Autre', sub: 'Activité libre' },
 };
-export const MUSCU = ['push', 'pull', 'legs'];
+export const MUSCU = ['hautA', 'hautB', 'legs'];
 
 export const MOMENTS = { matin: 'Matin', aprem: 'Après-midi', soir: 'Soir' };
 export const JOURS = ['Lundi', 'Mardi', 'Mercredi', 'Jeudi', 'Vendredi', 'Samedi', 'Dimanche'];
 export const MOIS = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
 
-// Semaine type. Push le lundi : le dos récupère des jambes du dimanche.
+// Semaine type. Haut du corps deux fois, à 48 h d'écart ; jambes loin du volley.
 export const SEMAINE_TYPE = [
-  { id: 'a1', type: 'push', day: 0, moment: 'soir' },
+  { id: 'a1', type: 'hautA', day: 0, moment: 'soir' },
   { id: 'a2', type: 'volley', day: 1, moment: 'soir' },
-  { id: 'a3', type: 'pull', day: 2, moment: 'soir' },
+  { id: 'a3', type: 'hautB', day: 2, moment: 'soir' },
   { id: 'a4', type: 'volley', day: 3, moment: 'soir' },
   { id: 'a5', type: 'legs', day: 6, moment: 'matin' },
 ];
@@ -48,7 +48,7 @@ export const MUSCLES = {
    range : fourchette de répétitions.             from : [exercice de référence, rapport] pour estimer une charge de départ.
    unit : ce que représente la charge.            bw : le poids du corps compte dans l'effort. */
 const E = {
-  // ---------- Push ----------
+  // ---------- Pousser ----------
   dc: { name: 'Développé couché', eq: 'Barre', mus: ['chest'], sec: ['triceps', 'delts'], step: 2.5, range: [6, 8], coef: [0.65, 0.95, 1.25],
     cues: ['Omoplates serrées et basses, pieds ancrés au sol.', 'Descends la barre en 2 secondes vers le bas des pecs, coudes à environ 45° du buste.', 'Pousse fort, sans décoller les fesses du banc.'],
     avoid: 'Faire rebondir la barre sur la poitrine.', alt: ['chestp', 'dch', 'dips'] },
@@ -104,7 +104,7 @@ const E = {
     cues: ['Bras légèrement inclinés vers l’arrière.', 'Descends la barre derrière le sommet du crâne.', 'Seuls les avant-bras bougent.'],
     avoid: 'Charger trop lourd si les coudes tirent.', alt: ['trih', 'trip'] },
 
-  // ---------- Pull ----------
+  // ---------- Tirer ----------
   tir: { name: 'Tirage vertical poitrine', eq: 'Poulie haute', mus: ['lats'], sec: ['biceps'], step: 5, range: [6, 8], coef: [0.65, 0.9, 1.1],
     cues: ['Cuisses bien calées, poitrine vers la barre.', 'Tire les coudes vers les poches arrière.', 'Laisse remonter en gardant la tension, bras presque tendus.'],
     avoid: 'Se balancer vers l’arrière.', alt: ['trac', 'tirn'] },
@@ -195,15 +195,7 @@ const E = {
     cues: ['Enroule le buste vertèbre par vertèbre.', 'Serre une seconde.', 'Reviens lentement.'],
     avoid: 'Pousser avec les jambes.', alt: ['crunch'] },
 
-  // ---------- Explosif / pliométrie (sans charge à suivre) ----------
-  mbpush: { kind: 'plyo', name: 'Lancer de médecine-ball', eq: 'Médecine-ball 3 à 5 kg, contre un mur', mus: ['chest'], sec: ['triceps'], alt: ['popex'],
-    cues: ['Depuis la poitrine, lance le plus fort possible.', 'Chaque lancer est un sprint : arrête si la vitesse baisse.', 'Ça réveille le système nerveux avant le couché, sans fatiguer.'], avoid: 'En faire un exercice d’endurance.' },
-  popex: { kind: 'plyo', name: 'Pompes explosives', eq: 'Au sol ou mains surélevées', mus: ['chest'], sec: ['triceps'], alt: ['mbpush'],
-    cues: ['Décolle les mains du sol.', 'Amortis coudes fléchis.', 'Mains sur un banc si c’est trop dur.'], avoid: 'Laisser le bassin s’affaisser.' },
-  slam: { kind: 'plyo', name: 'Slam de médecine-ball', eq: 'Ballon lesté 4 à 8 kg', mus: ['lats', 'abs'], sec: ['delts'], alt: ['mbtete'],
-    cues: ['Monte sur la pointe des pieds, bras tendus au-dessus de la tête.', 'Écrase le ballon au sol avec tout le corps : c’est ton smash.', 'Repositionne-toi entre chaque répétition.'], avoid: 'Arrondir le dos pour ramasser le ballon.' },
-  mbtete: { kind: 'plyo', name: 'Lancer par-dessus la tête', eq: 'Médecine-ball 2 à 3 kg, contre un mur', mus: ['lats', 'abs'], sec: ['delts'], alt: ['slam'],
-    cues: ['Un pied devant, ballon derrière la tête.', 'Fouette vers le mur avec le buste puis les bras.', 'Change de pied avant à chaque série.'], avoid: 'Lancer avec les bras seulement.' },
+  // ---------- Pliométrie (sans charge à suivre) ----------
   pogo: { kind: 'plyo', name: 'Pogos', eq: 'Poids du corps', mus: ['calves'], sec: [], alt: ['corde'],
     cues: ['Petits rebonds sur l’avant du pied, genoux presque tendus.', 'Le sol brûle : contact le plus bref possible.', 'Construit le « ressort » de la cheville.'], avoid: 'Plier les genoux.' },
   corde: { kind: 'plyo', name: 'Corde à sauter', eq: 'Corde', mus: ['calves'], sec: [], alt: ['pogo'],
@@ -217,7 +209,7 @@ const E = {
   appr: { kind: 'plyo', name: 'Saut d’attaque avec élan', eq: 'Élan de 3 pas, à côté d’un mur ou d’une cible', mus: ['quads', 'glutes'], sec: ['calves'], alt: ['cmj'],
     cues: ['Ton élan de smash, à fond, bras compris.', 'Vise un repère et essaie de le dépasser.', 'Récupère complètement : seule la qualité compte.'], avoid: 'Enchaîner fatigué.' },
   cmj: { kind: 'plyo', name: 'Saut vertical sur place', eq: 'Poids du corps', mus: ['quads', 'glutes'], sec: ['calves'], alt: ['appr'],
-    cues: ['Flexion rapide, bras qui lancent vers le haut.', 'Cherche la hauteur maximale à chaque saut.', 'Réception souple, on se replace.'], avoid: 'Descendre trop bas avant de sauter.' },
+    cues: ['C’est ta détente sèche : flexion rapide, bras qui lancent vers le haut.', 'Cherche la hauteur maximale à chaque saut.', 'Réception souple, on se replace.'], avoid: 'Descendre trop bas avant de sauter.' },
 };
 for (const [id, e] of Object.entries(E)) { e.id = id; e.kind = e.kind || 'load'; e.sec = e.sec || []; }
 export const EX = E;
@@ -225,33 +217,35 @@ export const EX = E;
 /* Séances. Chaque ligne est un emplacement :
    ex : exercice (ou un par bloc).  sets : séries par bloc.  rest : repos en secondes.
    ss : superset (les lignes qui partagent la même lettre s'alternent).  main : mouvement principal, suivi dans les objectifs.
+   doux : travail de prévention, toujours 2 répétitions en réserve au moins.
    plyo : [séries, répétitions] par bloc. */
 export const SEANCES = {
-  push: {
-    why: 'Lundi, tes jambes et tes lombaires récupèrent du dimanche : on pousse, tout est assis ou allongé. Et tu arrives au volley du mardi avec des jambes disponibles.',
-    warm: ['5 min de rameur ou de vélo, tranquille', 'Élastique : 15 rotations externes et 15 écartés', '10 pompes lentes'],
+  hautA: {
+    why: 'Pecs et dos dans la même séance : pendant que l’un travaille, l’autre récupère. Tout est assis, allongé ou buste appuyé, donc rien pour les jambes la veille du volley.',
+    warm: ['5 min de rameur, tranquille', 'Élastique : 15 rotations externes et 15 écartés', '10 pompes lentes'],
     slots: [
-      { id: 'p1', ex: 'mbpush', plyo: [[3, 5], [3, 6], [3, 6]], rest: 60 },
-      { id: 'p2', ex: 'dc', sets: [4, 4, 4], rest: 150, main: true },
-      { id: 'p3', ex: 'inch', sets: [3, 3, 4], rest: 120 },
-      { id: 'p4', ex: 'epm', sets: [3, 3, 3], rest: 120, main: true },
-      { id: 'p5', ex: 'pec', sets: [2, 3, 3], rest: 75 },
-      { id: 'p6', ex: 'lat', sets: [3, 4, 4], rest: 75, ss: 'A' },
-      { id: 'p7', ex: 'trih', sets: [3, 3, 3], rest: 75, ss: 'A' },
+      { id: 'a1', ex: 'dc', sets: [4, 4, 5], rest: 150, main: true },
+      { id: 'a2', ex: 'rowm', sets: [4, 4, 4], rest: 120, main: true },
+      { id: 'a3', ex: 'epm', sets: [3, 3, 3], rest: 120, main: true },
+      { id: 'a4', ex: 'tirn', sets: [2, 3, 3], rest: 90 },
+      { id: 'a5', ex: 'trih', sets: [3, 3, 3], rest: 75, ss: 'A' },
+      { id: 'a6', ex: 'curl', sets: [3, 3, 3], rest: 75, ss: 'A' },
+      { id: 'a7', ex: 'lat', sets: [3, 4, 4], rest: 60, ss: 'B' },
+      { id: 'a8', ex: 'rotex', sets: [2, 2, 2], rest: 60, ss: 'B', doux: true },
     ],
   },
-  pull: {
-    why: 'Mercredi, entre deux volleys : du dos et des biceps, buste appuyé pour ne pas charger les lombaires. On termine par l’arrière d’épaule et la coiffe, qui encaissent tes smashs.',
+  hautB: {
+    why: '48 h après la séance A, tu retravailles les mêmes muscles sous d’autres angles : tirage vertical pour la largeur du dos, incliné pour le haut des pecs, et une deuxième dose d’épaules et de bras.',
     warm: ['5 min de rameur', 'Élastique : 15 face pulls et 15 rotations externes', '10 tirages légers à la poulie haute'],
     slots: [
-      { id: 't1', ex: 'slam', plyo: [[3, 5], [3, 6], [3, 6]], rest: 60 },
-      { id: 't2', ex: 'tir', sets: [4, 4, 4], rest: 120, main: true },
-      { id: 't3', ex: 'rowm', sets: [3, 3, 4], rest: 120, main: true },
-      { id: 't4', ex: 'tbas', sets: [2, 3, 3], rest: 90 },
-      { id: 't5', ex: 'ois', sets: [3, 3, 3], rest: 75, ss: 'A' },
-      { id: 't6', ex: 'curl', sets: [3, 3, 3], rest: 75, ss: 'A' },
-      { id: 't7', ex: 'rotex', sets: [2, 2, 2], rest: 60, ss: 'B' },
-      { id: 't8', ex: 'mart', sets: [2, 2, 3], rest: 60, ss: 'B' },
+      { id: 'b1', ex: 'tir', sets: [4, 4, 4], rest: 120, main: true },
+      { id: 'b2', ex: 'inch', sets: [4, 4, 4], rest: 120, main: true },
+      { id: 'b3', ex: 'tbas', sets: [3, 3, 4], rest: 90 },
+      { id: 'b4', ex: 'pec', sets: [3, 3, 4], rest: 75, ss: 'A' },
+      { id: 'b5', ex: 'ois', sets: [3, 3, 4], rest: 75, ss: 'A' },
+      { id: 'b6', ex: 'curli', sets: [3, 3, 4], rest: 75, ss: 'B' },
+      { id: 'b7', ex: 'trip', sets: [3, 3, 4], rest: 75, ss: 'B' },
+      { id: 'b8', ex: 'latp', sets: [3, 3, 3], rest: 60 },
     ],
   },
   legs: {
@@ -260,12 +254,12 @@ export const SEANCES = {
     slots: [
       { id: 'j1', ex: 'pogo', plyo: [[2, 12], [3, 12], [3, 15]], rest: 60 },
       { id: 'j2', ex: ['sqj', 'box', 'drop'], plyo: [[3, 4], [4, 4], [4, 4]], rest: 90 },
-      { id: 'j3', ex: 'appr', plyo: [[3, 3], [4, 3], [4, 3]], rest: 90 },
+      { id: 'j3', ex: 'cmj', plyo: [[3, 4], [4, 4], [5, 4]], rest: 90 },
       { id: 'j4', ex: 'sq', sets: [4, 4, 4], rest: 180, main: true },
       { id: 'j5', ex: 'rdl', sets: [3, 3, 3], rest: 150, main: true },
-      { id: 'j6', ex: 'lext', sets: [2, 3, 3], rest: 75, ss: 'A' },
-      { id: 'j7', ex: 'lcurl', sets: [2, 3, 3], rest: 75, ss: 'A' },
-      { id: 'j8', ex: 'mol', sets: [3, 4, 4], rest: 60, ss: 'B' },
+      { id: 'j6', ex: 'lext', sets: [3, 3, 3], rest: 75, ss: 'A' },
+      { id: 'j7', ex: 'lcurl', sets: [3, 3, 3], rest: 75, ss: 'A' },
+      { id: 'j8', ex: 'mol', sets: [4, 4, 4], rest: 60, ss: 'B' },
       { id: 'j9', ex: 'crunch', sets: [3, 3, 3], rest: 60, ss: 'B' },
     ],
   },

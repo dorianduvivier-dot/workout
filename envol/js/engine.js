@@ -63,15 +63,17 @@ export function verdict(s, id, kg, reps, by, dateKey) {
 const RIR = [[3, 2, 1], [2, 2, 1], [2, 1, 1]];   // répétitions à garder en réserve, par bloc puis par semaine
 export function presc(slot, ex, w) {
   const b = w.bloc;
+  if (slot.doux) { const p = presc({ ...slot, doux: false }, ex, w); return { ...p, rir: Math.max(2, p.rir) }; }
   if (ex.kind === 'plyo') {
     const [sets, reps] = slot.plyo[b];
-    if (w.deload) return { sets: Math.max(2, sets - 1), reps, rest: slot.rest };
+    if (w.deload || w.test) return { sets: Math.max(2, sets - 1), reps, rest: slot.rest };
     return { sets, reps, rest: slot.rest };
   }
-  const [lo, hi] = ex.range, base = slot.sets[b];
-  if (w.test) return { sets: slot.main ? 3 : 2, reps: Math.round((lo + hi) / 2), rir: 1, rest: slot.rest, test: !!slot.main };
+  // L'isolation se pousse plus près de l'échec : moins risqué que sur un gros mouvement, et ça compte pour le muscle.
+  const [lo, hi] = ex.range, base = slot.sets[b], iso = hi > 8 ? 1 : 0;
+  if (w.test) return { sets: slot.main ? 3 : 2, reps: Math.round((lo + hi) / 2), rir: 1 - iso, rest: slot.rest, test: !!slot.main };
   if (w.deload) return { sets: Math.max(2, Math.round(base * 0.6)), reps: hi, rir: 4, rest: slot.rest };
-  return { sets: base, reps: [hi, Math.round((lo + hi) / 2), lo][w.pos], rir: RIR[b][w.pos], rest: slot.rest };
+  return { sets: base, reps: [hi, Math.round((lo + hi) / 2), lo][w.pos], rir: RIR[b][w.pos] - iso, rest: slot.rest };
 }
 
 // Charge et répétitions visées pour un exercice, une semaine donnée. ahead : semaines d'avance sur aujourd'hui.
@@ -120,7 +122,7 @@ export function minutes(items) {
   const t = order(items).reduce((a, o) => a + work(items[o.i]) + o.rest, 0) + items.length * 60 + 480;
   return Math.round(t / 300) * 5;
 }
-export const sauts = items => items.filter(i => ['pogo', 'corde', 'sqj', 'box', 'drop', 'appr', 'cmj'].includes(i.ex)).reduce((a, i) => a + i.sets * i.reps, 0);
+export const sauts = items => items.filter(i => EX[i.ex].kind === 'plyo').reduce((a, i) => a + i.sets * i.reps, 0);
 
 // Échauffement chargé avant le premier mouvement lourd.
 export function ramp(kg, ex) {
@@ -208,10 +210,12 @@ export function roadmap(s, slot, id, dateKey) {
 }
 
 /* ---------- Détente ---------- */
-export const jumpNow = s => s.jump.log.length ? s.jump.log[s.jump.log.length - 1].cm : null;
-export const jumpBest = s => s.jump.log.length ? Math.max(...s.jump.log.map(x => x.cm)) : null;
+// k : 'sec' (sur place) ou 'elan' ; chaque type a sa propre courbe.
+export const jumps = (s, k = s.jump.kind) => s.jump.log.filter(x => x.k === k);
+export const jumpNow = (s, k) => jumps(s, k).at(-1)?.cm ?? null;
+export const jumpBest = (s, k) => jumps(s, k).length ? Math.max(...jumps(s, k).map(x => x.cm)) : null;
 export function jumpPaliers(s, dateKey) {
-  const l = s.jump.log; if (!l.length) return null;
+  const l = jumps(s); if (!l.length) return null;
   const start = add(s.start, (weekInfo(s, dateKey).cycle - 1) * 84);
   const before = l.filter(x => x.d <= start), from = (before.length ? before[before.length - 1] : l[0]).cm, best = Math.max(...l.filter(x => x.d >= start).map(x => x.cm), from);
   return { from, best, steps: [[4, 0.025], [8, 0.055], [12, 0.08]].map(([n, p]) => { const cm = Math.round(from * (1 + p)); return { n, cm, ok: best >= cm && cm > from }; }) };
@@ -238,8 +242,9 @@ export function analyse(plan) {
     else if (gap(l, v) <= 4) { cost += 60 * k; out.push({ k: 'dur', txt: `Jambes la veille d’${v.type === 'match' ? 'un match' : 'un volley'} : les courbatures arrivent pile pour ${quoi(v)}.` }); }
     else if (gap(l, v) <= 6) cost += 8 * k;
   }
-  for (const l of legs) for (const p of plan.filter(a => a.type === 'pull')) if (gap(l, p) <= 4) { cost += 10; out.push({ k: 'info', txt: 'Pull juste après les jambes : garde le rowing buste appuyé, tes lombaires sortent du soulevé roumain.' }); }
-  for (const p of plan.filter(a => a.type === 'push')) for (const v of vol) if (v.type === 'match' && gap(p, v) <= 4) { cost += 12; out.push({ k: 'info', txt: 'Push la veille d’un match : tes épaules seront un peu lourdes au service et au smash.' }); }
+  const haut = mus.filter(a => a.type !== 'legs');
+  for (const x of haut) for (const y of haut) if (x !== y && x.day !== y.day && gap(x, y) <= 4) { cost += 25; out.push({ k: 'dur', txt: 'Deux séances du haut du corps deux jours de suite : laisse 48 h entre les deux pour pousser aussi fort la deuxième fois.' }); }
+  for (const p of haut) for (const v of vol) if (v.type === 'match' && gap(p, v) <= 4) { cost += 12; out.push({ k: 'info', txt: 'Haut du corps la veille d’un match : tes épaules seront un peu lourdes au service et au smash.' }); }
   const days = {}; for (const m of mus) days[m.day] = (days[m.day] || 0) + 1;
   for (const d in days) if (days[d] > 1) { cost += 40; out.push({ k: 'dur', txt: 'Deux séances de muscu le même jour : la seconde sera bâclée.' }); }
   const used = new Set(plan.map(a => a.day)).size;
@@ -251,7 +256,7 @@ export function analyse(plan) {
   const seen = new Set();
   return { cost, notes: out.filter(o => !seen.has(o.txt) && seen.add(o.txt)) };
 }
-// Garde les créneaux de muscu et cherche le meilleur ordre Push / Pull / Jambes.
+// Garde les créneaux de muscu et cherche le meilleur ordre Haut A / Haut B / Jambes.
 export function optimise(plan) {
   const mus = plan.filter(a => MUSCU.includes(a.type));
   if (mus.length < 2) return null;
@@ -300,7 +305,7 @@ export function rang(p) {
   return { i, name: RANGS[i][1], next: next ? next[1] : null, left: next ? next[0] - p : 0, pct: next ? (p - RANGS[i][0]) / (next[0] - RANGS[i][0]) : 1 };
 }
 export function badges(s, today) {
-  const ms = s.logs.filter(l => MUSCU.includes(l.type)), j = s.jump.log, gain = j.length ? jumpBest(s) - j[0].cm : 0;
+  const ms = s.logs.filter(l => MUSCU.includes(l.type)), j = s.jump.log, gain = Math.max(0, ...['sec', 'elan'].filter(k => jumps(s, k).length).map(k => jumpBest(s, k) - jumps(s, k)[0].cm));
   const ok = {
     first: ms.length > 0, ten: ms.length >= 10, pr1: ms.some(l => (l.prs || []).length),
     week: [...new Set(s.logs.map(l => monday(l.date)))].some(m => weekStats(s, m).full),

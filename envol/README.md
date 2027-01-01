@@ -12,9 +12,9 @@ Elle s'installe comme une vraie appli, marche hors connexion, et garde tout sur 
 
 | Jour | Activité | Pourquoi là |
 | --- | --- | --- |
-| Lundi soir | **Push** : pecs, épaules, triceps | Le dos et les jambes récupèrent du dimanche |
+| Lundi soir | **Haut A** : pecs et dos lourds, épaules, bras | Rien pour les jambes la veille du volley |
 | Mardi soir | Volley | |
-| Mercredi soir | **Pull** : dos, biceps, arrière d'épaule, coiffe | Buste appuyé, rien pour les jambes entre deux volleys |
+| Mercredi soir | **Haut B** : dos en largeur, haut des pecs, épaules, bras | 48 h après la séance A, mêmes muscles sous d'autres angles |
 | Jeudi soir | Volley | |
 | Dimanche matin | **Jambes + détente** | Environ 58 h avant le volley suivant |
 
@@ -23,8 +23,8 @@ Tout se déplace au doigt, pour une semaine précise ou pour toutes. « L'avis d
 ## Le programme
 
 - **12 semaines** en 3 blocs de 4 : Fondations, Construction, Puissance. Semaines 4 et 8 allégées, semaine 12 de test, puis un nouveau cycle repart de tes nouvelles charges.
-- **Hypertrophie d'abord** : les gros mouvements en 6 à 8 répétitions, l'isolation en 8 à 15, en gardant 1 à 3 répétitions en réserve.
-- **Pliométrie au début de la séance jambes**, quand les jambes sont fraîches : de 45 à environ 70 sauts, du squat jump au saut en contrebas. Lundi et mercredi, 3 courtes séries de médecine-ball pour la puissance du smash, sans saut.
+- **Masse d'abord** : chaque muscle du haut du corps est travaillé deux fois par semaine, 11 à 13 séries au début, 13 à 15 au dernier bloc. Gros mouvements en 6 à 8 répétitions avec 1 à 3 en réserve, isolation en 8 à 15 beaucoup plus près de l'échec.
+- **Pliométrie au début de la séance jambes**, quand les jambes sont fraîches : de 48 à environ 80 sauts, du squat jump au saut en contrebas, avec du saut sur place à fond à chaque séance pour la détente sèche.
 - Chaque exercice a ses variantes si la machine est prise.
 
 ## Les charges et les objectifs
@@ -32,7 +32,7 @@ Tout se déplace au doigt, pour une semaine précise ou pour toutes. « L'avis d
 - **RM théorique** (formule d'Epley) : `charge × (1 + répétitions ÷ 30)`. 60 kg × 8 donne 76 kg.
 - *Charges → un exercice → Nouvelle perf* : entre ta charge et ton maximum de répétitions, tout se recalcule.
 - En séance, l'appli note chaque série et ton ressenti, puis ajuste la référence de −3 % à +5 % au plus.
-- **Paliers** aux semaines 4, 8 et 12 pour les six mouvements principaux et pour la détente.
+- **Paliers** aux semaines 4, 8 et 12 pour les sept mouvements principaux et pour la détente, sèche ou avec élan.
 - **Objectifs perso** : une charge pour une date (l'appli dit si c'est réaliste et adapte le rythme), une détente, ou un objectif libre.
 
 ## Données

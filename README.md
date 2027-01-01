@@ -67,6 +67,6 @@ micro…) : [`japonais/README.md`](japonais/README.md).
 ## Envol — planning muscu et volley
 
 Le dossier [`envol/`](envol/) contient une application web installable : planning
-de la semaine modifiable, séances Push / Pull / Jambes guidées, pliométrie pour
+de la semaine modifiable, séances guidées (haut du corps deux fois, jambes une fois), pliométrie pour
 la détente, charges avec RM théorique et objectifs sur 12 semaines. Mode
 d'emploi : [`envol/README.md`](envol/README.md).

@@ -15,7 +15,7 @@ export function fresh(today = key()) {
     swaps: {},            // exercice choisi à la place de celui du programme : { p2: 'chestp' }
     lifts: {},            // { dc: [{ d, kg, reps, rir, raw, e1, src }] }
     goals: [],            // { id, type: 'charge' | 'detente' | 'libre', … }
-    jump: { reach: null, net: 243, log: [] },
+    jump: { reach: null, net: 243, kind: 'sec', log: [] },
     logs: [],             // séances faites
     live: null,           // séance en cours
     badges: {},

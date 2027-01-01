@@ -63,7 +63,7 @@ route('', () => {
       ${others.length ? `<p class="sm dim" style="margin-top:10px">Aussi aujourd’hui : ${others.map(actName).join(', ')}.</p>` : ''}</section>
     ${show ? `<section><h2>${when ? `${when} : ${TYPES[show.type].name}` : 'Au programme'}</h2>${itemList(show.items)}
       <p class="sm dim" style="margin-top:10px">${show.why}</p>${when && !S.live ? `<div style="margin-top:12px"><button class="btn soft sml" data-a="start" data-type="${show.type}" data-slot="${nx.a.id}" data-early="1">Faire cette séance maintenant</button></div>` : ''}</section>` : ''}
-    <section><h2>Ta détente</h2>${jp ? `<div class="between"><span class="n" style="font-size:44px;line-height:1">${fmt(M.jumpNow(S))} cm</span><span class="sm dim">départ ${fmt(jp.from)} cm, cap ${jp.steps[2].cm} cm</span></div><div class="bar" style="margin-top:10px"><i style="width:${Math.max(3, Math.min(100, (jp.best - jp.from) / (jp.steps[2].cm - jp.from) * 100))}%"></i></div>` : `<p class="dim">Mesure ta détente une fois pour suivre tes progrès.</p>`}
+    <section><h2>${S.jump.kind === 'sec' ? 'Ta détente sèche' : 'Ta détente avec élan'}</h2>${jp ? `<div class="between"><span class="n" style="font-size:44px;line-height:1">${fmt(M.jumpNow(S))} cm</span><span class="sm dim">départ ${fmt(jp.from)} cm, cap ${jp.steps[2].cm} cm</span></div><div class="bar" style="margin-top:10px"><i style="width:${Math.max(3, Math.min(100, (jp.best - jp.from) / (jp.steps[2].cm - jp.from) * 100))}%"></i></div>` : `<p class="dim">Mesure ta détente une fois pour suivre tes progrès.</p>`}
       <div style="margin-top:12px"><button class="btn soft sml" data-a="mesure">${jp ? 'Nouvelle mesure' : 'Mesurer ma détente'}</button></div></section>
     <section><div class="between"><h2>${r.name}</h2><span class="sm dim">${pts} points</span></div><div class="bar"><i style="width:${Math.round(r.pct * 100)}%"></i></div>${r.next ? `<p class="sm dim" style="margin-top:8px">Encore ${r.left} points pour passer « ${r.next} ».</p>` : ''}</section>`,
   };
@@ -82,7 +82,7 @@ act({
   exo: ({ ex }) => go('#/exo/' + ex),
 });
 
-// Aperçu d'une séance : #/seance/push/2027-01-04/a1
+// Aperçu d'une séance : #/seance/hautA/2027-01-04/a1
 route('seance', (type, d, slot) => {
   const b = M.buildSession(S, type, d, key()), w = b.week, T = TYPES[type], sauts = M.sauts(b.items), mus = new Set(), sec = new Set();
   for (const it of b.items) { EX[it.ex].mus.forEach(m => mus.add(m)); EX[it.ex].sec.forEach(m => sec.add(m)); }

@@ -22,7 +22,7 @@ function slotOf(id) {
 
 route('charges', () => {
   const t = key(), w = M.weekInfo(S, t);
-  tab = tab || 'push';
+  tab = tab || 'hautA';
   const ids = SEANCES[tab].slots.map(sl => M.slotEx(S, sl, w)).filter(id => EX[id].kind === 'load');
   const extra = Object.keys(S.lifts).filter(id => S.lifts[id].length && !MUSCU.some(k => SEANCES[k].slots.some(sl => M.slotEx(S, sl, w) === id)) && SEANCES[tab].slots.some(sl => sl === slotOf(id)));
   const row = id => {
@@ -61,7 +61,7 @@ route('exo', id => {
       <button class="btn w" data-a="csave" data-ex="${id}">Enregistrer cette perf</button></div></section>
     ${h.length ? `<section><h2>Évolution</h2><svg class="chart" role="img" aria-label="RM théorique au fil du temps"></svg></section>` : ''}
     ${mode.length ? `<section><h2>Objectifs semaine par semaine</h2><ul class="road">${mode.map(x => `<li class="${x.now ? 'now' : x.past ? x.real ? 'past' : 'miss' : ''}">S${x.n}${x.deload ? ', allégée' : x.test ? ', tests' : ''}<b class="n">${x.past ? x.real ? `${fmt(x.real.kg)} × ${x.real.reps}` : 'Pas fait' : `${fmt(x.kg)} × ${x.reps}`}</b>${x.past ? 'fait' : `${x.sets} séries`}</li>`).join('')}</ul>
-      <p class="sm dim" style="margin-top:10px">Chaque case donne la charge en kg × les répétitions de tes séries de travail. Tu gardes 1 à 3 répétitions en réserve, donc c’est normalement un peu sous ton max.</p></section>` : ''}
+      <p class="sm dim" style="margin-top:10px">Chaque case donne la charge en kg × les répétitions de tes séries de travail. Tu gardes presque toujours quelques répétitions en réserve, donc c’est normalement un peu sous ton max.</p></section>` : ''}
     <section><h2>Ton objectif</h2>${g ? `<button class="panel item" data-a="gopen" data-id="${g.id}"><span class="grow"><h3>${fmt(g.kg)} kg × ${g.reps}</h3><span class="sm dim">pour le ${med(g.by)}</span></span>${ico('d')}</button>` : `<button class="btn soft w" data-a="cgoal" data-ex="${id}">${ico('but', 's')}Me fixer un objectif</button>`}</section>
     ${techBlock}
     ${h.length ? `<section><h2>Historique</h2><ul class="list">${h.slice().reverse().slice(0, 20).map(x => `<li class="row" style="min-height:54px"><span class="grow">${short(x.d)}<br><span class="sm dim">${x.src === 'max' ? 'perf saisie' : 'en séance'}</span></span><b class="n" style="font-size:19px">${fmt(x.kg)} kg × ${x.reps}</b><button class="ib dim" data-a="cdel" data-ex="${id}" data-d="${x.d}" data-src="${x.src}" aria-label="Supprimer la perf du ${short(x.d)}">${ico('bin', 's')}</button></li>`).join('')}</ul></section>` : ''}`,

@@ -7,6 +7,8 @@ import { ico, ball } from './art.js';
 import { route, act, go, esc, gear, head, seg, stepper, sheet, close, commit, toast, refill, $ } from './ui.js';
 
 const { fmt, num } = M;
+const DET = { sec: 'Détente sèche', elan: 'Détente avec élan' };
+const kinds = extra => seg('jkind', S.jump.kind, [['sec', 'Sèche'], ['elan', 'Avec élan']], extra);
 
 // Valide automatiquement les objectifs atteints ; renvoie leurs noms.
 export function checkGoals() {
@@ -14,11 +16,11 @@ export function checkGoals() {
   for (const g of S.goals) {
     if (g.done) continue;
     if (g.type === 'charge' && M.hist(S, g.ex).some(x => x.d >= g.from && x.kg >= g.kg && x.reps >= g.reps)) { g.done = key(); out.push(goalName(g)); }
-    if (g.type === 'detente' && S.jump.log.some(x => x.d >= g.from && x.cm >= g.cm)) { g.done = key(); out.push(goalName(g)); }
+    if (g.type === 'detente' && M.jumps(S, g.k).some(x => x.d >= g.from && x.cm >= g.cm)) { g.done = key(); out.push(goalName(g)); }
   }
   return out;
 }
-export const goalName = g => g.type === 'charge' ? `${EX[g.ex].name} ${fmt(g.kg)} kg × ${g.reps}` : g.type === 'detente' ? `Détente ${fmt(g.cm)} cm` : g.txt;
+export const goalName = g => g.type === 'charge' ? `${EX[g.ex].name} ${fmt(g.kg)} kg × ${g.reps}` : g.type === 'detente' ? `${DET[g.k]} ${fmt(g.cm)} cm` : g.txt;
 
 /* ---------- Filet à l'échelle ---------- */
 function netView() {
@@ -49,12 +51,12 @@ route('objectifs', () => {
   return {
     tab: 'objectifs',
     html: `${head('Objectifs', gear)}
-    <div class="jump"><div class="between"><h2 style="margin:0">Détente</h2>${now ? `<strong class="n" style="font-size:25px">${fmt(now)} cm</strong>` : ''}</div>${netView()}
+    <div class="jump"><div class="between"><h2>${DET[S.jump.kind]}</h2>${now ? `<strong class="n" style="font-size:25px">${fmt(now)} cm</strong>` : ''}</div><div class="onblue">${kinds()}</div>${netView()}
       ${jp ? `<div style="--field2:#ffffff3d;--dim:#D6DFFF;--ink:#fff;--good:#fff">${ladder(`${fmt(jp.from)} cm`, jp.steps.map(s => ({ ...s, lab: `Semaine ${s.n}`, txt: `${s.cm} cm` })))}</div>` : '<p>Mesure ta hauteur de touche : tu verras ta main par rapport au filet, et tes paliers à 4, 8 et 12 semaines.</p>'}
       <button class="btn y w" style="margin-top:16px" data-a="mesure">${jp ? 'Nouvelle mesure' : 'Mesurer ma détente'}</button></div>
     <section><div class="between"><h2>Tes objectifs</h2></div>${open.length ? open.map(g => {
       const left = diff(t, g.by);
-      return `<button class="panel" style="display:block;width:100%;margin-bottom:10px" data-a="gopen" data-id="${g.id}"><span class="between"><h3>${esc(goalName(g))}</h3><span class="sm dim" style="white-space:nowrap">${left >= 0 ? `${left} j` : 'date passée'}</span></span>${g.type === 'charge' ? ladder(`${fmt(g.p0.kg)} × ${g.p0.reps}`, etapes(g)) : g.type === 'detente' && now ? `<div class="bar" style="margin-top:10px"><i style="width:${Math.max(3, Math.min(100, (now - g.cm0) / Math.max(1, g.cm - g.cm0) * 100))}%"></i></div>` : ''}</button>`;
+      return `<button class="panel" style="display:block;width:100%;margin-bottom:10px" data-a="gopen" data-id="${g.id}"><span class="between"><h3>${esc(goalName(g))}</h3><span class="sm dim" style="white-space:nowrap">${left >= 0 ? `${left} j` : 'date passée'}</span></span>${g.type === 'charge' ? ladder(`${fmt(g.p0.kg)} × ${g.p0.reps}`, etapes(g)) : g.type === 'detente' && M.jumpNow(S, g.k) ? `<div class="bar" style="margin-top:10px"><i style="width:${Math.max(3, Math.min(100, (M.jumpNow(S, g.k) - g.cm0) / Math.max(1, g.cm - g.cm0) * 100))}%"></i></div>` : ''}</button>`;
     }).join('') : '<p class="dim" style="margin-bottom:12px">Une charge, une hauteur, une habitude : fixe-toi un cap et l’appli adapte les charges pour y arriver.</p>'}
       <button class="btn w" data-a="gnew">${ico('plus', 's')}Me fixer un objectif</button>
       ${done.length ? `<ul class="list" style="margin-top:12px">${done.map(g => `<li class="row" style="min-height:48px">${ico('ok', 's')}<span class="grow">${esc(goalName(g))}</span><span class="sm dim">${short(g.done)}</span></li>`).join('')}</ul>` : ''}</section>
@@ -71,13 +73,14 @@ let mz = null;
 function jumpSheet() {
   mz = { reach: S.jump.reach ?? 225, touch: Math.round((S.jump.reach ?? 225) + (M.jumpNow(S) ?? 50)) };
   sheet('Mesurer ta détente', () => {
+    const sec = S.jump.kind === 'sec', log = M.jumps(S);
     const cm = Math.round((mz.touch - mz.reach) * 10) / 10;
-    return `<ol class="cues"><li><b>1</b><span>Debout contre un mur, pieds à plat, lève le bras au plus haut : c’est ton allonge.</span></li><li><b>2</b><span>Prends ton élan de smash et touche le plus haut possible. Un peu de magnésie ou un post-it aide à voir la marque.</span></li><li><b>3</b><span>Garde le meilleur de 3 essais, toujours à l’échauffement d’une séance jambes.</span></li></ol>
+    return `${kinds()}<ol class="cues" style="margin-top:10px"><li><b>1</b><span>Debout contre un mur, pieds à plat, lève le bras au plus haut : c’est ton allonge.</span></li><li><b>2</b><span>${sec ? 'Sans aucun pas d’élan : flexion rapide, lance les bras, touche le plus haut possible.' : 'Prends ton élan de smash et touche le plus haut possible.'} Un peu de magnésie aide à voir la marque.</span></li><li><b>3</b><span>Garde le meilleur de 3 essais, toujours à l’échauffement d’une séance jambes.</span></li></ol>
       <div class="two" style="margin-top:14px">${stepper('mreach', 'mreach', fmt(mz.reach), 'allonge, en cm')}${stepper('mtouch', 'mtouch', fmt(mz.touch), 'touche, en cm')}</div>
       <p style="text-align:center;margin:18px 0 6px">Détente<br><strong class="n" style="font-size:54px;line-height:1">${cm > 0 ? fmt(cm) : '–'} cm</strong></p>
       <label class="f">Hauteur de ton filet</label>${seg('mnet', S.jump.net, [[224, '2,24 m'], [235, '2,35 m'], [243, '2,43 m']])}
       <button class="btn w" style="margin-top:18px" data-a="msave" ${cm > 0 && cm < 150 ? '' : 'disabled'}>Enregistrer</button>
-      ${S.jump.log.length ? `<h3 style="margin-top:22px">Mesures</h3><ul class="list">${S.jump.log.slice().reverse().map(x => `<li class="row" style="min-height:50px"><span class="grow">${short(x.d)}</span><b class="n" style="font-size:19px">${fmt(x.cm)} cm</b><button class="ib dim" data-a="mdel" data-d="${x.d}" aria-label="Supprimer la mesure du ${short(x.d)}">${ico('bin', 's')}</button></li>`).join('')}</ul>` : ''}`;
+      ${log.length ? `<h3 style="margin-top:22px">Mesures</h3><ul class="list">${log.slice().reverse().map(x => `<li class="row" style="min-height:50px"><span class="grow">${short(x.d)}</span><b class="n" style="font-size:19px">${fmt(x.cm)} cm</b><button class="ib dim" data-a="mdel" data-d="${x.d}" aria-label="Supprimer la mesure du ${short(x.d)}">${ico('bin', 's')}</button></li>`).join('')}</ul>` : ''}`;
   });
 }
 const mstep = f => ({ d }, el) => { const v = el.tagName === 'INPUT' ? num(el.value) : mz[f] + +d; mz[f] = Math.max(100, Math.min(420, v ?? mz[f])); refill(); };
@@ -93,7 +96,7 @@ export function goalSheet(init = {}) {
     const opts = MUSCU.map(k => `<optgroup label="${TYPES[k].name}">${[...new Set(SEANCES[k].slots.flatMap(s => Array.isArray(s.ex) ? [] : [s.ex, ...(EX[s.ex].alt || [])]))].filter(id => EX[id].kind === 'load').map(id => `<option value="${id}" ${id === gz.ex ? 'selected' : ''}>${EX[id].name}</option>`).join('')}</optgroup>`).join('');
     return `${seg('gtype', gz.type, [['charge', 'Charge'], ['detente', 'Détente'], ['libre', 'Libre']])}
       ${gz.type === 'charge' ? `<label class="f" for="gex">Exercice</label><select class="in" id="gex" data-c="gex">${opts}</select><div class="two kr" style="margin-top:16px">${stepper('gkg', 'gkg', fmt(gz.kg), 'kg')}${stepper('greps', 'greps', gz.reps, 'répétitions', 'numeric')}</div>` : ''}
-      ${gz.type === 'detente' ? `<div style="max-width:220px;margin:18px auto 0">${stepper('gcm', 'gcm', fmt(gz.cm), 'cm de détente')}</div>` : ''}
+      ${gz.type === 'detente' ? `<div style="max-width:220px;margin:18px auto 0">${stepper('gcm', 'gcm', fmt(gz.cm), `cm, ${DET[S.jump.kind].toLowerCase()}`)}</div>` : ''}
       ${gz.type === 'libre' ? `<label class="f" for="gtxt">Ton objectif</label><input class="in" id="gtxt" data-i="gtxt" maxlength="60" value="${esc(gz.txt)}" placeholder="10 tractions d’affilée, dormir 8 h…">` : ''}
       <label class="f" for="gby">Pour quand</label><div class="wrapr">${fins.map(([d, l]) => `<button class="chip" data-a="gfin" data-v="${d}" aria-pressed="${gz.by === d}">${l}</button>`).join('')}</div><input class="in" id="gby" type="date" style="margin-top:8px" data-c="gby" min="${t}" value="${gz.by}">
       ${v ? `<p class="note ${v.k === 'non' ? 'non' : v.k === 'dur' ? 'dur' : 'ok'}" style="margin-top:10px">${ico(v.k === 'non' || v.k === 'dur' ? 'alerte' : 'ok', 's')}<span>${v.txt}${r.est ? ' C’est une estimation tant que tu n’as pas entré ta vraie charge.' : ''}</span></p>` : ''}
@@ -107,11 +110,12 @@ act({
   mnet: ({ v }) => { S.jump.net = +v; commit(); },
   msave: () => {
     const cm = Math.round((mz.touch - mz.reach) * 10) / 10, d = key(), best = M.jumpBest(S), old = JSON.stringify(S.jump);
-    S.jump.reach = mz.reach; S.jump.log = [...S.jump.log.filter(x => x.d !== d), { d, cm }].sort((a, b) => a.d < b.d ? -1 : 1);
+    S.jump.reach = mz.reach; S.jump.log = [...S.jump.log.filter(x => x.d !== d || x.k !== S.jump.kind), { d, cm, k: S.jump.kind }].sort((a, b) => a.d < b.d ? -1 : 1);
     const done = checkGoals(); close(); commit();
     toast(done.length ? `Objectif atteint : ${done[0]}` : best && cm > best ? `Record : +${fmt(Math.round((cm - best) * 10) / 10)} cm` : `${fmt(cm)} cm enregistrés`, 'Annuler', () => { S.jump = JSON.parse(old); commit(); });
   },
-  mdel: ({ d }) => { S.jump.log = S.jump.log.filter(x => x.d !== d); commit(); },
+  mdel: ({ d }) => { S.jump.log = S.jump.log.filter(x => x.d !== d || x.k !== S.jump.kind); commit(); },
+  jkind: ({ v }) => { S.jump.kind = v; if (mz) mz.touch = Math.round(mz.reach + (M.jumpNow(S) ?? (v === 'sec' ? 50 : 60))); commit(); },
   gnew: () => goalSheet(),
   gtype: ({ v }) => { gz.type = v; refill(); },
   gex: (_, el) => { const p = M.paliers(S, el.value, key()).steps[2]; Object.assign(gz, { ex: el.value, kg: p.kg, reps: p.reps }); refill(); },
@@ -125,7 +129,7 @@ act({
       const r = M.refOf(S, gz.ex);
       Object.assign(g, { ex: gz.ex, kg: gz.kg, reps: Math.round(gz.reps), e0: r.e1, p0: M.perfAt(S, EX[gz.ex], r.e1) });
       S.goals = S.goals.filter(x => !(x.type === 'charge' && x.ex === g.ex && !x.done));
-    } else if (g.type === 'detente') { Object.assign(g, { cm: gz.cm, cm0: M.jumpNow(S) ?? gz.cm - 5 }); S.goals = S.goals.filter(x => !(x.type === 'detente' && !x.done)); } else g.txt = gz.txt.trim();
+    } else if (g.type === 'detente') { Object.assign(g, { k: S.jump.kind, cm: gz.cm, cm0: M.jumpNow(S) ?? gz.cm - 5 }); S.goals = S.goals.filter(x => !(x.type === 'detente' && x.k === g.k && !x.done)); } else g.txt = gz.txt.trim();
     S.goals.push(g); close(); commit(); toast('Objectif enregistré');
   },
   gopen: ({ id }) => {
